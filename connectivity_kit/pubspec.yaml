@@ -1,0 +1,21 @@
+name: connectivity_kit
+description: A correct online/offline signal for Flutter apps - radio changes (connectivity_plus) plus reachability probes against YOUR server first, lifecycle-aware, no state-management dependency.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  connectivity_plus: ^7.3.2
+  http: ^1.6.0
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  fake_async: ^1.3.3

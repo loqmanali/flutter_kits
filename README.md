@@ -42,6 +42,7 @@ dependency_overrides:
 | `firebase_kit` | Firebase auth/data-source wrappers |
 | `showcase_kit` | Coach-marks / product tour: spotlight cut-out over any widget, pulsing ring, Skip/Prev/Next bubble, optional auto-play — driven by one hook |
 | `confirm_kit` | Confirmation dialogs/sheets: intents (destructive/success/warning/info), 1..N actions with async loading, custom content, `ConfirmKitTheme` |
+| `connectivity_kit` | Correct online/offline signal: radio (connectivity_plus) + probes of your own server first, request-outcome feed, lifecycle-aware, `ensureReachable`, optional banner widgets |
 | `selection_kit`, `dropdown_menu_kit`, `context_menu_kit`, `system_ui_kit`, `animation_kit`, `commerce_kit`, `force_update_gate` | Smaller focused kits |
 
 ## Rules

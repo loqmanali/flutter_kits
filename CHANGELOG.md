@@ -1,3 +1,7 @@
+## [Unreleased]
+
+- **connectivity_kit** 1.0.0 (new): online/offline signal that probes the app's own server first; see its README.
+
 ## [3.0.0] — 2026-11-24
 
 Flutter 3.50.1 / Dart 3.14 migration of every kit. Every kit that changed gets
