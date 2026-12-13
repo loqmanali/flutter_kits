@@ -244,8 +244,8 @@ if (city != null) applyCity(city);</code></pre>
             </div>
           </div>
           <div class="actions">
-            <span class="ab md outlined">Cancel</span>
-            <span class="ab md filled" style="background:#B3261E">Delete</span>
+            <button type="button" class="ab md outlined">Cancel</button>
+            <button type="button" class="ab md filled" style="background:#B3261E">Delete</button>
           </div>
         </div>
       </div>
@@ -296,7 +296,8 @@ if (confirmed ?? false) await deleteAccount();</code></pre>
 <p>
   Four semantic types. The chrome is toastification's <code>flatColored</code>
   style, which the kit passes by default: a tinted background with a 1.5px
-  border in the type's colour.
+  border in the type's colour. Press a button to fire one — it dismisses itself
+  after two seconds, the kit's own default.
 </p>
 
 <div class="ui demo">
@@ -307,6 +308,13 @@ if (confirmed ?? false) await deleteAccount();</code></pre>
   <div class="ui-panes">
     <div data-pane="u4" data-on>
       <div class="stage stack">
+        <div class="controls" style="border:0;background:none;padding:0 0 .2rem">
+          <button type="button" class="ab sm outlined" data-toast="success" data-title="Saved">Show success</button>
+          <button type="button" class="ab sm outlined" data-toast="error" data-title="Could not save">Show error</button>
+          <button type="button" class="ab sm outlined" data-toast="warning" data-title="Your session expires soon">Show warning</button>
+          <button type="button" class="ab sm outlined" data-toast="" data-title="Order received">Show info</button>
+        </div>
+        <div class="toast-host"></div>
         <div class="toast success">
           <span class="dot"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
           <span class="grow"><span class="t-title">Saved</span></span>

@@ -344,6 +344,8 @@ function route() {
 
   decorate(slug);
   wireMockups();
+  wirePlaygrounds();
+  wireLiveDemos();
   wireCopyButtons();
   buildToc(slug);
   buildPager(slug);
@@ -414,6 +416,143 @@ function decorate(slug) {
 // ── interactive mock-ups ──────────────────────────────────────────────
 // The dashboard replicas respond for real: tabs switch panes, filter buttons
 // toggle, the search box filters rows, column headers sort, and hovering a
+// A playground: controls that restyle the preview and rewrite the snippet
+// beside it, so the code always matches what is on screen.
+//
+// Everything is declared in attributes, because a page body is a JS template
+// literal and cannot contain a script or a raw </scr' + 'ipt> sequence.
+//
+//   [data-play]                     the demo, with data-head / data-tail
+//   [data-target]                   the element whose classes change
+//   [data-out]                      the <pre> the snippet is written into
+//   [data-prop]                     a <select> or checkbox control
+//     option[data-class]            class applied when that option is picked
+//     option[data-omit]             this option is the default; emit no line
+//     [data-code]                   the Dart line, with $ for the value
+//
+// data-head and data-tail are verbatim lines separated by "|"; only the
+// generated middle lines get indented.
+function wirePlaygrounds() {
+  for (const demo of $$('[data-play]', el.article)) {
+    const target = $('[data-target]', demo);
+    const out = $('[data-out]', demo);
+    if (!target || !out) continue;
+
+    const controls = $$('[data-prop]', demo);
+
+    // Every class any control could apply, so a change can clear the previous
+    // selection without knowing which one it was.
+    const vocab = new Set();
+    for (const c of controls) {
+      if (c.tagName === 'SELECT') {
+        for (const o of c.options) if (o.dataset.class) vocab.add(o.dataset.class);
+      } else if (c.dataset.class) {
+        vocab.add(c.dataset.class);
+      }
+    }
+
+    const render = () => {
+      if (vocab.size) target.classList.remove(...vocab);
+      const lines = [];
+
+      for (const c of controls) {
+        if (c.tagName === 'SELECT') {
+          const option = c.options[c.selectedIndex];
+          if (!option) continue;
+          if (option.dataset.class) target.classList.add(option.dataset.class);
+          if (c.dataset.code && !('omit' in option.dataset)) {
+            lines.push(c.dataset.code.replace('$', option.value));
+          }
+        } else if (c.checked) {
+          if (c.dataset.class) target.classList.add(c.dataset.class);
+          if (c.dataset.code) lines.push(c.dataset.code);
+        }
+      }
+
+      const indent = demo.dataset.indent ?? '  ';
+      const split = v => (v || '').split('|').filter(s => s.length);
+      // These are Dart argument lines, so each needs its trailing comma.
+      // Added here rather than in every data-code attribute, where one
+      // omission produces a snippet that does not compile.
+      const arg = l => indent + l.replace(/,\s*$/, '') + ',';
+      out.textContent = [
+        ...split(demo.dataset.head),
+        ...lines.map(arg),
+        ...split(demo.dataset.tail),
+      ].join('\n');
+    };
+
+    demo.addEventListener('change', render);
+    demo.addEventListener('input', render);
+    render();
+  }
+}
+
+// Small behaviours that make a preview respond rather than just sit there.
+// Declared per element so a page adds one by naming it, not by writing script.
+function wireLiveDemos() {
+  // A button that genuinely spins for a moment when pressed.
+  for (const btn of $$('[data-demo="load"]', el.article)) {
+    const label = btn.dataset.label ?? btn.textContent.trim();
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('loading')) return;
+      btn.classList.add('loading');
+      btn.innerHTML = '<span class="spin"></span>';
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.textContent = label;
+      }, 1400);
+    });
+  }
+
+  // A text field you can actually type in: focus and validity track the input.
+  for (const field of $$('.tf[data-live]', el.article)) {
+    const input = $('input', field);
+    const msg = $('.msg', field);
+    if (!input) continue;
+
+    const required = 'required' in field.dataset;
+    const validate = () => {
+      const empty = !input.value.trim();
+      const bad = required && empty && field.dataset.touched === 'true';
+      field.classList.toggle('invalid', bad);
+      if (msg) msg.hidden = !bad;
+      field.classList.toggle('filled', !empty);
+    };
+
+    input.addEventListener('focus', () => field.classList.add('focused'));
+    input.addEventListener('blur', () => {
+      field.classList.remove('focused');
+      field.dataset.touched = 'true';
+      validate();
+    });
+    input.addEventListener('input', validate);
+    validate();
+  }
+
+  // A trigger that shows a toast, which then dismisses itself.
+  for (const trigger of $$('[data-toast]', el.article)) {
+    trigger.addEventListener('click', () => {
+      const host = $('.toast-host', trigger.closest('.stage') || el.article);
+      if (!host) return;
+
+      const toast = document.createElement('div');
+      toast.className = `toast ${trigger.dataset.toast}`;
+      toast.innerHTML =
+        `<span class="dot"></span>` +
+        `<span class="grow"><span class="t-title"></span></span>`;
+      $('.t-title', toast).textContent = trigger.dataset.title || 'Done';
+      host.appendChild(toast);
+
+      // 2 seconds is widget_kit's own default autoCloseDuration.
+      setTimeout(() => {
+        toast.classList.add('leaving');
+        toast.addEventListener('transitionend', () => toast.remove(), { once: true });
+      }, 2000);
+    });
+  }
+}
+
 // Every code block gets a copy button. Added here rather than written into the
 // pages so the markup stays plain <pre><code> and forty copies cannot drift.
 function wireCopyButtons() {

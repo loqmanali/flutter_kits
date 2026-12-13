@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 import 'package:flutter_kits_cli/src/commands/add_command.dart';
+import 'package:flutter_kits_cli/src/commands/create_command.dart';
 import 'package:flutter_kits_cli/src/commands/doctor_command.dart';
 import 'package:flutter_kits_cli/src/commands/ls_command.dart';
 import 'package:flutter_kits_cli/src/commands/remove_command.dart';
@@ -20,6 +21,7 @@ Future<void> main(List<String> arguments) async {
   )
     ..addCommand(LsCommand(logger))
     ..addCommand(AddCommand(logger))
+    ..addCommand(CreateCommand(logger))
     ..addCommand(RemoveCommand(logger))
     ..addCommand(SnippetCommand(logger))
     ..addCommand(StyleCommand(logger))

@@ -18,25 +18,55 @@ DOCS.page({
   loading and disabled states, and haptics are built in.
 </p>
 
-<div class="ui demo">
+<div class="ui demo" data-play
+     data-head="AppButton(|  label: 'Continue',"
+     data-tail="  onPressed: () {},|)">
   <div class="ui-tabs">
     <button data-tab="p1" data-on>Preview</button>
     <button data-tab="c1">Code</button>
   </div>
   <div class="ui-panes">
     <div data-pane="p1" data-on>
+      <div class="controls">
+        <label>Style
+          <select data-prop data-code="style: AppButtonVariant.$">
+            <option value="filled" data-class="filled" data-omit selected>filled</option>
+            <option value="filledTonal" data-class="tonal">filledTonal</option>
+            <option value="elevated" data-class="elevated">elevated</option>
+            <option value="outlined" data-class="outlined">outlined</option>
+            <option value="text" data-class="text">text</option>
+          </select>
+        </label>
+        <label>Size
+          <select data-prop data-code="size: AppButtonSize.$">
+            <option value="large" data-class="lg">large</option>
+            <option value="medium" data-class="md" data-omit selected>medium</option>
+            <option value="small" data-class="sm">small</option>
+          </select>
+        </label>
+        <label>Width
+          <select data-prop data-code="widthMode: AppButtonWidthMode.$">
+            <option value="fill" data-class="fill">fill</option>
+            <option value="hug" selected>hug</option>
+          </select>
+        </label>
+        <label><input type="checkbox" data-prop data-class="loading" data-code="isLoading: true"> Loading</label>
+        <label><input type="checkbox" data-prop data-class="disabled" data-code="isDisabled: true"> Disabled</label>
+      </div>
       <div class="stage">
-        <span class="ab md filled">Continue</span>
+        <button type="button" class="ab md filled" data-target>Continue</button>
       </div>
     </div>
     <div data-pane="c1">
-<pre><code>AppButton(
-  label: 'Continue',
-  onPressed: () =&gt; submit(),
-)</code></pre>
+      <pre data-out></pre>
     </div>
   </div>
 </div>
+
+<p class="ui-muted">
+  Change a control and the snippet under <strong>Code</strong> changes with it,
+  so what you copy is what you are looking at.
+</p>
 
 <div class="callout">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V7l8-4z"/></svg>
@@ -78,8 +108,8 @@ DOCS.page({
 
 <pre><code>AppButton(
   label: 'Continue',
-  style: AppButtonStyleType.filled,
-  size: AdaptiveButtonSize.medium,
+  style: AppButtonVariant.filled,
+  size: AppButtonSize.medium,
   widthMode: AppButtonWidthMode.fill,
   icon: const Icon(Icons.arrow_forward_rounded, size: 20),
   iconAlignment: AppIconAlignment.end,
@@ -118,8 +148,8 @@ DOCS.page({
   <div class="ui-panes">
     <div data-pane="p2" data-on>
       <div class="stage stack" style="max-width:320px;margin-inline:auto">
-        <span class="ab md filled fill">Fills the row</span>
-        <span class="ab md filled" style="align-self:flex-start">Hugs its label</span>
+        <button type="button" class="ab md filled fill">Fills the row</button>
+        <button type="button" class="ab md filled" style="align-self:flex-start">Hugs its label</button>
       </div>
     </div>
     <div data-pane="c2">
@@ -153,11 +183,11 @@ AppButton(
   <div class="ui-panes">
     <div data-pane="p3" data-on>
       <div class="stage">
-        <span class="ab md filled">Filled</span>
-        <span class="ab md tonal">Filled tonal</span>
-        <span class="ab md elevated">Elevated</span>
-        <span class="ab md outlined">Outlined</span>
-        <span class="ab md text">Text</span>
+        <button type="button" class="ab md filled">Filled</button>
+        <button type="button" class="ab md tonal">Filled tonal</button>
+        <button type="button" class="ab md elevated">Elevated</button>
+        <button type="button" class="ab md outlined">Outlined</button>
+        <button type="button" class="ab md text">Text</button>
       </div>
     </div>
     <div data-pane="c3">
@@ -165,25 +195,25 @@ AppButton(
 
 AppButton(
   label: 'Filled tonal',
-  style: AppButtonStyleType.filledTonal,
+  style: AppButtonVariant.filledTonal,
   onPressed: () {},
 )
 
 AppButton(
   label: 'Elevated',
-  style: AppButtonStyleType.elevated,
+  style: AppButtonVariant.elevated,
   onPressed: () {},
 )
 
 AppButton(
   label: 'Outlined',
-  style: AppButtonStyleType.outlined,
+  style: AppButtonVariant.outlined,
   onPressed: () {},
 )
 
 AppButton(
   label: 'Text',
-  style: AppButtonStyleType.text,
+  style: AppButtonVariant.text,
   onPressed: () {},
 )</code></pre>
     </div>
@@ -217,27 +247,27 @@ AppButton(
   <div class="ui-panes">
     <div data-pane="p4" data-on>
       <div class="stage">
-        <span class="ab lg filled">Large</span>
-        <span class="ab md filled">Medium</span>
-        <span class="ab sm filled">Small</span>
+        <button type="button" class="ab lg filled">Large</button>
+        <button type="button" class="ab md filled">Medium</button>
+        <button type="button" class="ab sm filled">Small</button>
       </div>
     </div>
     <div data-pane="c4">
 <pre><code>AppButton(
   label: 'Large',
-  size: AdaptiveButtonSize.large,
+  size: AppButtonSize.large,
   onPressed: () {},
 )
 
 AppButton(
   label: 'Medium',                  // the default
-  size: AdaptiveButtonSize.medium,
+  size: AppButtonSize.medium,
   onPressed: () {},
 )
 
 AppButton(
   label: 'Small',
-  size: AdaptiveButtonSize.small,
+  size: AppButtonSize.small,
   onPressed: () {},
 )</code></pre>
     </div>
@@ -275,14 +305,14 @@ AppButton(
   <div class="ui-panes">
     <div data-pane="p5" data-on>
       <div class="stage">
-        <span class="ab md filled">
+        <button type="button" class="ab md filled">
           <span class="i"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></span>
           Download
-        </span>
-        <span class="ab md outlined">
+        </button>
+        <button type="button" class="ab md outlined">
           Next
           <span class="i"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-        </span>
+        </button>
       </div>
     </div>
     <div data-pane="c5">
@@ -296,7 +326,7 @@ AppButton(
 // Put the icon after the label.
 AppButton(
   label: 'Next',
-  style: AppButtonStyleType.outlined,
+  style: AppButtonVariant.outlined,
   icon: const Icon(Icons.arrow_forward_rounded, size: 20),
   iconAlignment: AppIconAlignment.end,
   widthMode: AppButtonWidthMode.hug,
@@ -336,44 +366,44 @@ AppButton(
   <div class="ui-panes">
     <div data-pane="p6" data-on>
       <div class="stage">
-        <span class="ab md icon only" title="Save to favourites">
+        <button type="button" class="ab md icon only" title="Save to favourites">
           <span class="i"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg></span>
-        </span>
-        <span class="ab md icon-filled only" title="Add item">
+        </button>
+        <button type="button" class="ab md icon-filled only" title="Add item">
           <span class="i"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-        <span class="ab md icon-tonal only" title="Bookmark">
+        </button>
+        <button type="button" class="ab md icon-tonal only" title="Bookmark">
           <span class="i"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span>
-        </span>
-        <span class="ab md icon-outlined only" title="Share">
+        </button>
+        <button type="button" class="ab md icon-outlined only" title="Share">
           <span class="i"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></span>
-        </span>
+        </button>
       </div>
     </div>
     <div data-pane="c6">
 <pre><code>AppButton(
-  style: AppButtonStyleType.icon,
+  style: AppButtonVariant.icon,
   icon: const Icon(Icons.favorite_border_rounded),
   tooltip: 'Save to favourites',
   onPressed: () {},
 )
 
 AppButton(
-  style: AppButtonStyleType.iconFilled,
+  style: AppButtonVariant.iconFilled,
   icon: const Icon(Icons.add_rounded),
   tooltip: 'Add item',
   onPressed: () {},
 )
 
 AppButton(
-  style: AppButtonStyleType.iconFilledTonal,
+  style: AppButtonVariant.iconFilledTonal,
   icon: const Icon(Icons.bookmark_border_rounded),
   tooltip: 'Bookmark',
   onPressed: () {},
 )
 
 AppButton(
-  style: AppButtonStyleType.iconOutlined,
+  style: AppButtonVariant.iconOutlined,
   icon: const Icon(Icons.share_rounded),
   tooltip: 'Share',
   onPressed: () {},
@@ -387,6 +417,7 @@ AppButton(
   Both states swallow taps — you do not need to null out <code>onPressed</code> or
   guard against double submission. <code>isLoading</code> also replaces the label
   with a spinner sized to the icon, so a hugging button shrinks while it loads.
+  Press the first button below to watch it.
 </p>
 
 <div class="ui demo">
@@ -397,8 +428,9 @@ AppButton(
   <div class="ui-panes">
     <div data-pane="p7" data-on>
       <div class="stage">
-        <span class="ab md filled" style="width:150px"><span class="spin"></span></span>
-        <span class="ab md filled disabled" style="width:150px">Unavailable</span>
+        <button type="button" class="ab md filled" style="width:150px"
+                data-demo="load" data-label="Save changes">Save changes</button>
+        <button type="button" class="ab md filled disabled" style="width:150px">Unavailable</button>
       </div>
     </div>
     <div data-pane="c7">
@@ -459,16 +491,16 @@ AppButton(
   <div class="ui-panes">
     <div data-pane="p8" data-on>
       <div class="stage">
-        <span class="ab fab fab-sm" title="Add">
+        <button type="button" class="ab fab fab-sm" title="Add">
           <span class="i"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-        <span class="ab fab" title="Add">
+        </button>
+        <button type="button" class="ab fab" title="Add">
           <span class="i"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-        <span class="ab fab fab-ext">
+        </button>
+        <button type="button" class="ab fab fab-ext">
           <span class="i"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4zM14 6l4 4"/></svg></span>
           Compose
-        </span>
+        </button>
       </div>
     </div>
     <div data-pane="c8">
@@ -524,7 +556,7 @@ AppButton.fab(
   <div class="ui-panes">
     <div data-pane="p9" data-on>
       <div class="stage">
-        <span class="ab md filled" style="background:#B3261E">Delete account</span>
+        <button type="button" class="ab md filled" style="background:#B3261E">Delete account</button>
       </div>
     </div>
     <div data-pane="c9">
@@ -559,8 +591,8 @@ AppButton.fab(
   <tbody>
     <tr><td><code>label</code></td><td><code>String?</code></td><td>required unless <code>child</code> or an icon style</td></tr>
     <tr><td><code>child</code></td><td><code>Widget?</code></td><td>—</td></tr>
-    <tr><td><code>style</code></td><td><code>AppButtonStyleType</code></td><td><code>.filled</code></td></tr>
-    <tr><td><code>size</code></td><td><code>AdaptiveButtonSize</code></td><td><code>.medium</code></td></tr>
+    <tr><td><code>style</code></td><td><code>AppButtonVariant</code></td><td><code>.filled</code></td></tr>
+    <tr><td><code>size</code></td><td><code>AppButtonSize</code></td><td><code>.medium</code></td></tr>
     <tr><td><code>widthMode</code></td><td><code>AppButtonWidthMode?</code></td><td><code>.fill</code> — <code>.hug</code> for icon styles</td></tr>
     <tr><td><code>icon</code></td><td><code>Widget?</code></td><td>—</td></tr>
     <tr><td><code>iconAlignment</code></td><td><code>AppIconAlignment?</code></td><td><code>.start</code> in LTR, <code>.end</code> in RTL</td></tr>
@@ -584,10 +616,10 @@ AppButton.fab(
   <thead><tr><th>Enum</th><th>Values</th></tr></thead>
   <tbody>
     <tr>
-      <td><code>AppButtonStyleType</code></td>
+      <td><code>AppButtonVariant</code></td>
       <td><code>filled</code>, <code>filledTonal</code>, <code>elevated</code>, <code>outlined</code>, <code>text</code>, <code>icon</code>, <code>iconFilled</code>, <code>iconFilledTonal</code>, <code>iconOutlined</code>, <code>fab</code></td>
     </tr>
-    <tr><td><code>AdaptiveButtonSize</code></td><td><code>large</code>, <code>medium</code>, <code>small</code></td></tr>
+    <tr><td><code>AppButtonSize</code></td><td><code>large</code>, <code>medium</code>, <code>small</code></td></tr>
     <tr><td><code>AppButtonWidthMode</code></td><td><code>fill</code>, <code>hug</code></td></tr>
     <tr><td><code>AppIconAlignment</code></td><td><code>start</code>, <code>end</code></td></tr>
     <tr><td><code>FloatingActionButtonType</code></td><td><code>regular</code>, <code>small</code>, <code>large</code>, <code>extended</code></td></tr>

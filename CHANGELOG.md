@@ -3,6 +3,7 @@
 - **connectivity_kit** 1.0.0 (new): online/offline signal that probes the app's own server first; see its README.
 - **calendar_kit** 1.0.0 (new): month calendar, range selection and date fields; see its README.
 - **picker_sheet_kit** 1.0.0 (new): bottom-sheet item pickers, extracted from widget_kit and extended; see its README.
+- **flutter_kits_cli**: `fkit create` writes project-owned wrappers (`primary-button`, `form-field`); the guide's AppButton, text field and toast previews are interactive.
 
 ## [3.0.0] — 2026-11-24
 

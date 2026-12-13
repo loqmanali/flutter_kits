@@ -24,13 +24,14 @@ class TemplateGroupCommand extends Command<int> {
     addSubcommand(TemplateLsCommand(
       templates: templates,
       noun: noun,
-      group: name,
+      createHint: 'fkit $name create <name>',
       logger: logger,
     ));
     addSubcommand(TemplateCreateCommand(
       templates: templates,
       noun: noun,
-      group: name,
+      invocationPath: 'fkit $name create',
+      listHint: 'fkit $name ls',
       logger: logger,
     ));
   }
@@ -50,13 +51,16 @@ class TemplateLsCommand extends Command<int> {
   TemplateLsCommand({
     required this.templates,
     required this.noun,
-    required this.group,
+    required this.createHint,
     required Logger logger,
   }) : _logger = logger;
 
   final List<Template> templates;
   final String noun;
-  final String group;
+
+  /// Printed under the list, e.g. `fkit style create <name>`.
+  final String createHint;
+
   final Logger _logger;
 
   @override
@@ -85,7 +89,7 @@ class TemplateLsCommand extends Command<int> {
     }
     _logger
       ..info('')
-      ..info(darkGray.wrap('  fkit $group create <name> to add one')!)
+      ..info(darkGray.wrap('  $createHint to add one')!)
       ..info('');
 
     return ExitCode.success.code;
@@ -97,8 +101,10 @@ class TemplateCreateCommand extends Command<int> {
   TemplateCreateCommand({
     required this.templates,
     required this.noun,
-    required this.group,
+    required this.invocationPath,
+    required this.listHint,
     required Logger logger,
+    this.name = 'create',
   }) : _logger = logger {
     argParser
       ..addFlag(
@@ -123,20 +129,26 @@ class TemplateCreateCommand extends Command<int> {
 
   final List<Template> templates;
   final String noun;
-  final String group;
+
+  /// e.g. 'fkit style create' — used in usage lines.
+  final String invocationPath;
+
+  /// e.g. 'fkit style ls' — pointed at when a name does not resolve.
+  final String listHint;
+
   final Logger _logger;
 
   @override
-  String get name => 'create';
+  final String name;
 
   @override
-  List<String> get aliases => ['c'];
+  List<String> get aliases => name == 'create' ? const ['c'] : const [];
 
   @override
   String get description => 'Create one or more $noun files.';
 
   @override
-  String get invocation => 'fkit $group create [name...]';
+  String get invocation => '$invocationPath [name...]';
 
   @override
   int run() {
@@ -221,9 +233,12 @@ class TemplateCreateCommand extends Command<int> {
     final found = <Template>[];
 
     for (final name in names) {
-      // Fold case and separators so "AppButton" and "app_button" both resolve.
+      // Fold case and separators so "AppButton" and "app_button" both resolve,
+      // and match declared aliases as well as the canonical name.
       final wanted = _fold(name);
-      final match = templates.where((t) => _fold(t.name) == wanted).firstOrNull;
+      final match = templates
+          .where((t) => [t.name, ...t.aliases].any((n) => _fold(n) == wanted))
+          .firstOrNull;
       if (match == null) {
         unknown.add(name);
       } else if (!found.contains(match)) {
@@ -234,7 +249,7 @@ class TemplateCreateCommand extends Command<int> {
     if (unknown.isNotEmpty) {
       throw CliException(
         'Unknown $noun${unknown.length == 1 ? '' : 's'}: ${unknown.join(', ')}.\n'
-        'Run "fkit $group ls" to see them all.',
+        'Run "$listHint" to see them all.',
       );
     }
 
@@ -248,7 +263,7 @@ class TemplateCreateCommand extends Command<int> {
     if (!stdin.hasTerminal) {
       throw CliException(
         'No $noun named and no terminal to prompt from.\n'
-        'Usage: fkit $group create <name>  —  see "fkit $group ls".',
+        'Usage: $invocationPath <name>  —  see "$listHint".',
       );
     }
 

@@ -18,6 +18,7 @@ DOCS.page({
     <tr><td><code>fkit ls</code></td><td><code>list</code></td><td>List the kits.</td></tr>
     <tr><td><code>fkit add &lt;kit...&gt;</code></td><td><code>a</code></td><td>Add kits to <code>pubspec.yaml</code>.</td></tr>
     <tr><td><code>fkit remove &lt;kit...&gt;</code></td><td><code>rm</code></td><td>Remove kits from <code>pubspec.yaml</code>.</td></tr>
+    <tr><td><code>fkit create &lt;name...&gt;</code></td><td><code>c</code></td><td>Write a project-owned widget wrapping a kit widget.</td></tr>
     <tr><td><code>fkit theme</code></td><td>—</td><td>Generate the theme extensions.</td></tr>
     <tr><td><code>fkit snippet ls</code></td><td><code>sn list</code></td><td>List the snippets.</td></tr>
     <tr><td><code>fkit snippet create &lt;name...&gt;</code></td><td><code>sn c</code></td><td>Copy snippet files in.</td></tr>
@@ -64,6 +65,17 @@ DOCS.page({
     <tr><td><code>--primary &lt;hex&gt;</code>, <code>-p</code></td><td>prompts</td><td>The brand colour.</td></tr>
     <tr><td><code>--output &lt;path&gt;</code>, <code>-o</code></td><td><code>lib/theme/kits_theme.dart</code></td><td>Where to write it.</td></tr>
     <tr><td><code>--force</code>, <code>-f</code></td><td>off</td><td>Overwrite without asking.</td></tr>
+  </tbody>
+</table>
+
+<h3>fkit create</h3>
+<table>
+  <thead><tr><th>Flag</th><th>Default</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--list</code>, <code>-l</code></td><td>off</td><td>List the components and exit.</td></tr>
+    <tr><td><code>--all</code>, <code>-a</code></td><td>off</td><td>Create every component.</td></tr>
+    <tr><td><code>--output &lt;path&gt;</code>, <code>-o</code></td><td>the component's own path</td><td>Where to write it. One component only.</td></tr>
+    <tr><td><code>--force</code>, <code>-f</code></td><td>off</td><td>Overwrite an existing file.</td></tr>
   </tbody>
 </table>
 
@@ -159,6 +171,16 @@ DOCS.page({
     <tr><td><code>async-button</code></td><td><code>lib/widgets/async_button.dart</code></td><td>widget_kit</td></tr>
     <tr><td><code>confirm-dialog</code></td><td><code>lib/widgets/confirm.dart</code></td><td>widget_kit</td></tr>
     <tr><td><code>otp-screen</code></td><td><code>lib/features/auth/otp_screen.dart</code></td><td>otp_kit, hooks_riverpod</td></tr>
+  </tbody>
+</table>
+
+<h2>The components</h2>
+
+<table>
+  <thead><tr><th>Name</th><th>Aliases</th><th>Lands at</th></tr></thead>
+  <tbody>
+    <tr><td><code>primary-button</code></td><td><code>app-button</code>, <code>button</code></td><td><code>lib/widgets/primary_button.dart</code></td></tr>
+    <tr><td><code>form-field</code></td><td><code>text-field</code>, <code>input</code></td><td><code>lib/widgets/form_field.dart</code></td></tr>
   </tbody>
 </table>
 

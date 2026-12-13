@@ -24,6 +24,7 @@ dart pub global activate --source path .
 | `fkit ls` | Every kit, its version and blurb; `●` marks the ones this project uses. `-i` filters to those. |
 | `fkit add <kit...>` | Writes the git dependency block(s) into `pubspec.yaml` and runs `flutter pub get`. No arguments opens a multi-select. |
 | `fkit remove <kit...>` | Drops kits from `pubspec.yaml`. |
+| `fkit create <name...>` | Writes a project-owned widget wrapping a kit widget. `--list` to see them. Accepts the kit widget's name as an alias (`fkit create app-button`). |
 | `fkit theme --primary <hex>` | Generates `lib/theme/kits_theme.dart` — `WidgetKitTheme` **and** `AppButtonThemeExtension`, all ten button styles derived from your brand colour. |
 | `fkit snippet ls` | Lists the ready-made files you can copy in. |
 | `fkit snippet create <name...>` | Copies them into the project. No arguments opens a multi-select. |
@@ -80,22 +81,27 @@ dart run tool/sync_catalog.dart
 That rewrites `lib/src/catalog.g.dart`. Setup notes live in
 `lib/src/kit.dart` and are never touched by regeneration.
 
-## Adding a snippet or style
+## Adding a component, snippet or style
 
 Neither is stored as a string here. Each is a real Dart file under
 `packages/docs/lib/` — `snippets/` or `styles/` — where `flutter analyze`
 compiles it against the actual kits. A template that stops matching a kit's API
 fails the build instead of shipping broken.
 
-1. Add `packages/docs/lib/{snippets,styles}/<name>.dart` with a metadata header:
+1. Add `packages/docs/lib/{components,snippets,styles}/<name>.dart` with a
+   metadata header:
 
    ```dart
    // template: my-thing
-   // description: One line, shown by `fkit snippet ls`.
+   // aliases: other-name, alias    // optional
+   // description: One line, shown by the matching list command.
    // kits: widget_kit
-   // pub: hooks_riverpod        // optional; pub.dev packages it imports
+   // pub: hooks_riverpod           // optional; pub.dev packages it imports
    // output: lib/widgets/my_thing.dart
    ```
+
+   The directory decides the command: `components/` → `fkit create`,
+   `snippets/` → `fkit snippet create`, `styles/` → `fkit style create`.
 
 2. `cd packages/docs && flutter analyze lib` — it must be clean.
 3. `cd packages/flutter_kits_cli && dart run tool/sync_templates.dart`

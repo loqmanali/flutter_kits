@@ -150,9 +150,10 @@ void main() {
   });
 
   group('templates', () {
-    final all = [...kSnippets, ...kStyles];
+    final all = [...kComponents, ...kSnippets, ...kStyles];
 
     test('are present with unique names and non-empty bodies', () {
+      expect(kComponents, isNotEmpty);
       expect(kSnippets, isNotEmpty);
       expect(kStyles, isNotEmpty);
 
@@ -188,6 +189,29 @@ void main() {
         expect(snippet.body, isNot(contains('// template:')), reason: snippet.name);
         expect(snippet.body, isNot(contains('// output:')), reason: snippet.name);
       }
+    });
+
+    // Each command resolves against one set, so a name or alias may only be
+    // claimed once inside it. Across sets it may repeat on purpose:
+    // `fkit create app-button` and `fkit style create app-button` are both
+    // valid and mean different things.
+    test('names and aliases are unique within each set', () {
+      for (final set in [kComponents, kSnippets, kStyles]) {
+        final seen = <String>{};
+        for (final tpl in set) {
+          for (final key in [tpl.name, ...tpl.aliases]) {
+            expect(seen.add(key), isTrue, reason: '"$key" is claimed twice');
+          }
+        }
+      }
+    });
+
+    test('an alias resolves to a template with a different name', () {
+      // The case this was built for: the user types the kit widget's name,
+      // not the component's.
+      final byAlias = kComponents.where((c) => c.aliases.contains('app-button'));
+      expect(byAlias, hasLength(1));
+      expect(byAlias.single.name, 'primary-button');
     });
 
     test('every import of a kit is declared in that snippet\'s kits', () {

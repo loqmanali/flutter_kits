@@ -15,7 +15,8 @@ DOCS.page({
 <p class="lede">
   A <code>TextFormField</code> with an outlined decoration already built, every
   visual property resolvable from your theme, and validation that runs once the
-  user has actually touched the field.
+  user has actually touched the field. Type in the preview below and then clear
+  it — that is the default <code>onUserInteraction</code> behaviour.
 </p>
 
 <div class="ui demo">
@@ -26,11 +27,12 @@ DOCS.page({
   <div class="ui-panes">
     <div data-pane="t1" data-on>
       <div class="stage">
-        <div class="tf">
+        <div class="tf" data-live data-required>
           <div class="box">
             <span class="label">Email</span>
-            <span class="hint grow">you@example.com</span>
+            <input type="email" placeholder="you@example.com" aria-label="Email">
           </div>
+          <p class="msg" hidden>Email is required</p>
         </div>
       </div>
     </div>

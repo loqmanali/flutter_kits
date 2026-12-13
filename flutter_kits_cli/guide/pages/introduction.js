@@ -134,6 +134,7 @@ DOCS.page({
   <li><a href="#/theme"><strong>Generating a theme</strong><span>Why widget_kit needs generated theme code, and what the command produces.</span></a></li>
   <li><a href="#/snippets"><strong>Using snippets</strong><span>Ready-made screens and widgets, copied into your project.</span></a></li>
   <li><a href="#/doctor"><strong>Checking your setup</strong><span>The five problems doctor finds, and how to fix each one.</span></a></li>
+  <li><a href="#/components"><strong>Creating components</strong><span>Project-owned widgets wrapping the kit's, yours to edit.</span></a></li>
   <li><a href="#/styles"><strong>Generating widget styles</strong><span>Per-widget theming boilerplate, every value spelled out.</span></a></li>
   <li><a href="#/widget-kit-app-button"><strong>widget_kit reference</strong><span>Each widget with a live preview, copyable code and its API.</span></a></li>
   <li><a href="#/reference"><strong>Command reference</strong><span>Every command, alias and flag, in one table.</span></a></li>
