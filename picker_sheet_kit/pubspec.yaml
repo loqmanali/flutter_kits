@@ -12,11 +12,6 @@ dependencies:
     sdk: flutter
   material_ui: ^1.11.1
 
-  # Only for the title bar's "Clear" action, so the button matches every other
-  # button in a host app that already themes widget_kit.
-  widget_kit:
-    path: ../widget_kit
-
 dev_dependencies:
   flutter_test:
     sdk: flutter

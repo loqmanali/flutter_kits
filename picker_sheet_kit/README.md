@@ -78,4 +78,5 @@ build it on `PickerSheetScaffold` the way `PickerSheetList` is.
 
 ## Dependencies
 
-`widget_kit`, for the title bar's "Clear" action only.
+`material_ui` only. The title bar's "Clear" action is a `TextButton`, styled by
+the app's `TextButtonThemeData`.

@@ -1,8 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:widget_kit/widget_kit.dart'
-    show AppButton, AppButtonVariant, AppButtonWidthMode;
-
 import 'picker_sheet_text.dart';
 
 /// {@template picker_sheet_title_bar}
@@ -48,12 +45,10 @@ class PickerSheetTitleBar extends StatelessWidget {
           ),
           const Spacer(),
           if (clearLabel != null && onClear != null)
-            AppButton(
-              label: clearLabel,
-              style: AppButtonVariant.text,
-              widthMode: AppButtonWidthMode.hug,
-              onPressed: onClear,
-            ),
+            // A plain TextButton, not widget_kit's AppButton: a relative path
+            // dependency between two git-installed kits resolves to a commit
+            // SHA, which clashes with the app's own `ref:` for widget_kit.
+            TextButton(onPressed: onClear, child: PickerSheetText(clearLabel)),
         ],
       ),
     );
