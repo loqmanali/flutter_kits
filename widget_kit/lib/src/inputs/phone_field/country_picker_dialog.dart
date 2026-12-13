@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_text_form_field.dart';
 import 'countries.dart';
+import 'country_flag_image.dart';
 import 'helpers.dart';
 
 class PickerDialogStyle {
@@ -262,9 +263,8 @@ class _CountryFlag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (kIsWeb) {
-      return Image.asset(
-        'assets/flags/${country.code.toLowerCase()}.png',
-        package: 'flutter_intl_phone_field',
+      return CountryFlagImage(
+        country: country,
         width: 28,
         height: 20,
         fit: BoxFit.cover,

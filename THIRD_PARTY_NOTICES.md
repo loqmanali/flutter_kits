@@ -10,6 +10,7 @@ licence that could not be established; do not assume you may redistribute them.
 | Material | Where | Licence | Status |
 |---|---|---|---|
 | Phone field and country table | `widget_kit/lib/src/inputs/phone_field/` | MIT | established |
+| Country flag images | `widget_kit/assets/flags/` | MIT, as distributed with flutter_intl_phone_field; artwork source not recorded | **unverified** |
 | Pull-to-refresh | `widget_kit/lib/src/effects/refresh_trigger/` | BSD-3-Clause | established |
 | Monotone curve tangents (d3-shape) | `chart_kit/lib/src/chart_kit_shapes.dart` | ISC | established |
 | Guide icons (Tabler) | `flutter_kits_cli/guide/theme-icons.css` | MIT | established |
@@ -20,8 +21,11 @@ licence that could not be established; do not assume you may redistribute them.
 
 `widget_kit`'s international phone field is derived from
 [flutter_intl_phone_field](https://pub.dev/packages/flutter_intl_phone_field)
-(it still loads that package's flag images by name), itself a fork of
-[intl_phone_field](https://pub.dev/packages/intl_phone_field). The country table
+itself a fork of
+[intl_phone_field](https://pub.dev/packages/intl_phone_field). The 256 flag
+images in `widget_kit/assets/flags/` are unchanged copies of that package's
+`assets/flags/` (version 0.0.7), which is published under the first licence
+below. Where the artwork itself came from is not recorded. The country table
 `countries.dart` matches intl_phone_field 3.2.0, with edits to some dial codes
 and number lengths. Its header cites Wikipedia's list of country calling codes.
 

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_text_form_field.dart';
 import 'countries.dart';
+import 'country_flag_image.dart';
 
 export 'countries.dart';
 
@@ -66,11 +67,7 @@ class CountryFlagButton extends StatelessWidget {
             ],
             if (showCountryFlag) ...[
               kIsWeb
-                  ? Image.asset(
-                      'assets/flags/${selectedCountry.code.toLowerCase()}.png',
-                      package: 'flutter_intl_phone_field',
-                      width: 24,
-                    )
+                  ? CountryFlagImage(country: selectedCountry, width: 24)
                   : Text(
                       selectedCountry.flag,
                       style: const TextStyle(fontSize: 16),

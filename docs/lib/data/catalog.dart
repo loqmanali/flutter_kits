@@ -20,7 +20,7 @@ final List<KitEntry> catalog = [
     slug: 'widget_kit',
     title: 'widget_kit',
     blurb: 'Buttons, inputs, dialogs, feedback, media, menus, pickers, effects.',
-    version: 'v2.0.0',
+    version: 'v3.0.1',
     icon: Icons.widgets_rounded,
     landing: () => const widget_kit.WidgetKitOverview(),
     pages: [
@@ -37,7 +37,7 @@ final List<KitEntry> catalog = [
     slug: 'otp_kit',
     title: 'otp_kit',
     blurb: 'OTP input: Riverpod state, validation, resend cooldown, theming, RTL.',
-    version: 'v4.0.0',
+    version: 'v4.0.1',
     icon: Icons.password_rounded,
     landing: () => const OtpKitOverview(),
     pages: [
