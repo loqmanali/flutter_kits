@@ -194,9 +194,11 @@ class AppInputFormatters {
     InputFormatterMessages messages = InputFormatterMessages.english,
   }) =>
       [
-        SmartInputFormatter(
-          allowedPattern: RegExp(r'^[0-9]*$'),
-          errorMessage: messages.numbersOnly,
+        // Filtering, not rejecting: an OTP pasted with a stray space used to
+        // land as no paste at all.
+        _filtering(
+          RegExp(r'[0-9]'),
+          messages.numbersOnly,
           onError: onError,
           callbacks: callbacks,
           validationType: 'number',
@@ -241,10 +243,14 @@ class AppInputFormatters {
     int? maxLength,
     InputFormatterMessages messages = InputFormatterMessages.english,
   }) {
+    // Filtering, not rejecting: one stray char (a keyboard that auto-inserts
+    // a space after ".", a newline or trailing space in a pasted address)
+    // used to revert the entire value — which read as "the dot won't type"
+    // and "Paste does nothing". '+' is legal in a local part, so it stays.
     final formatters = <TextInputFormatter>[
-      SmartInputFormatter(
-        allowedPattern: RegExp(r'^[a-zA-Z0-9@._\-*]*$'),
-        errorMessage: messages.invalidEmailFormat,
+      _filtering(
+        RegExp(r'[a-zA-Z0-9@._\-+*]'),
+        messages.invalidEmailFormat,
         onError: onError,
         callbacks: callbacks,
       ),

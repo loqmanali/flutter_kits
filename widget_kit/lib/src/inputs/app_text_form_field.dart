@@ -221,10 +221,12 @@ class AppTextFormField extends StatelessWidget {
     return TextFormField(
       key: keyName != null ? ValueKey(keyName) : null,
       controller: controller,
-      onTapOutside: onTapOutside ??
-          (event) {
-            FocusScope.of(context).unfocus();
-          },
+      // Use the caller's handler when given; otherwise Flutter's default
+      // (null), which unfocuses on an outside tap but honours
+      // TextFieldTapRegion so the selection/paste toolbar keeps focus.
+      // A hard-coded FocusScope.unfocus() here ate every tap on the paste
+      // menu, making "Paste" appear to do nothing.
+      onTapOutside: onTapOutside,
       focusNode: focusNode,
       initialValue: controller == null ? initialValue : null,
       obscureText: obscureText,
