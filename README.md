@@ -53,6 +53,13 @@ dependency_overrides:
 2. Apps pin a `ref:` and upgrade with `flutter pub upgrade <kit>` when ready.
 3. New kit = new folder here from day one.
 
+## Licence
+
+[MIT](LICENSE). The licence does **not** cover the third-party material listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); some of it, in
+`quran_madina_kit` in particular, restricts commercial use or has no
+established licence. Read that file before shipping the kit.
+
 ## Quality bar
 
 Every kit passes `dart analyze` clean; kits with test suites keep them green

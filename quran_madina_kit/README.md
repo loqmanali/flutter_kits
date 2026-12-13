@@ -323,3 +323,10 @@ The caller owns the page number. Pages stop at 1 and 604. The reader preloads th
 adjacent pages, keeps live Quran widgets at rest and uses temporary snapshots
 only during the fold. OS reduced motion uses an immediate page replacement.
 `QuranMadinaView.onRendered` optionally signals that loaded text has painted.
+
+## Licence
+
+The fonts, databases and ported runtime in this kit are not covered by the
+repository's MIT licence, and one font is free for non-commercial use only. See
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md#quran_madina_kit) before
+shipping it.
