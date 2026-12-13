@@ -4,6 +4,7 @@
 
 - **animation_kit** (`1.0.0` → `2.0.0`): the `burger_specific` widgets have neutral names (`StackDropAnimation`, `DropInAnimation`, `RideAcrossAnimation`, `ConfettiAnimation`); see its CHANGELOG.
 - **api_kit** (`2.0.0` → `3.0.0`): `ApiConfig` is removed; keep endpoint constants in your app.
+- **quran_madina_kit** has left this monorepo and now lives in its own project, with its history. It is not under this repository's MIT licence. To migrate, depend on that project instead of `path: quran_madina_kit`; a git dependency pinned to `v3.0.0` or an earlier commit keeps resolving the old copy (without the later page-curl reader).
 - **widget_kit** (`2.0.0` → `3.0.0`): the picker sheet (`PickerSheet*`, `TypeaheadPickerSheet`, `TypeaheadOptionTile`) moved to **picker_sheet_kit**. Add that kit and import `package:picker_sheet_kit/picker_sheet_kit.dart`.
 
 ### Added and changed
@@ -15,7 +16,6 @@
 - **picker_sheet_kit** 1.0.0 (new): bottom-sheet item pickers, extracted from widget_kit and extended; see its README.
 - **flutter_kits_cli**: `fkit create` writes project-owned wrappers (`primary-button`, `form-field`); the guide's AppButton, text field and toast previews are interactive.
 - **widget_kit**: `AppInputFormatters.email` / `numbersOnly` drop stray characters instead of rejecting the whole edit (email also accepts `+`); `AppTextFormField` leaves tap-outside to Flutter so the paste toolbar works.
-- **quran_madina_kit**: `MadinaPageTurnView` + `MadinaPageTurnController` page-curl reading; the example app is now a reader, the old demo lives at `/technical-demo`.
 
 ### Fixed
 

@@ -43,7 +43,6 @@ dependency_overrides:
 | `deep_link_kit` | Deep-link parsing/dispatch |
 | `map_kit` | Map widgets + OSRM/Nominatim helpers (bring your own server) |
 | `carousel_kit` | Standalone image/content carousel |
-| `quran_madina_kit` | Renders Quran pages identical to the printed Madina Mushaf without images, from pre-computed JSON databases (Flutter port of `quran-madina-html`) |
 | `firebase_kit` | Firebase auth/data-source wrappers |
 | `showcase_kit` | Coach-marks / product tour: spotlight cut-out over any widget, pulsing ring, Skip/Prev/Next bubble, optional auto-play — driven by one hook |
 | `confirm_kit` | Confirmation dialogs/sheets: intents (destructive/success/warning/info), 1..N actions with async loading, custom content, `ConfirmKitTheme` |
@@ -65,9 +64,8 @@ dependency_overrides:
 ## Licence
 
 [MIT](LICENSE). The licence does **not** cover the third-party material listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); some of it, in
-`quran_madina_kit` in particular, restricts commercial use or has no
-established licence. Read that file before shipping the kit.
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); part of it has no
+established licence.
 
 ## Quality bar
 
