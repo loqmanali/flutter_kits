@@ -104,9 +104,10 @@ class UIHelper {
       };
 
   /// Shows a transient message. Backed by [showToast] (toastification) — the
-  /// `context` and snackbar-only styling params ([action], [elevation],
-  /// [margin], [padding], [behavior]) are accepted for source compatibility but
-  /// no longer used. Requires a [ToastificationWrapper] above the app.
+  /// `context` and snackbar-only styling params ([elevation], [margin],
+  /// [padding], [behavior]) are accepted for source compatibility but no
+  /// longer used. [action] is drawn as a button inside the toast; pressing it
+  /// closes the toast. Requires a [ToastificationWrapper] above the app.
   static void showSnackBar(
     BuildContext context, {
     required String message,
@@ -122,6 +123,7 @@ class UIHelper {
       title: message,
       type: _toastTypeFor(type),
       duration: duration,
+      action: action,
     );
   }
 
@@ -145,16 +147,29 @@ class UIHelper {
     // the host app's theme instead of two baked-in greys.
     ProgressIndicatorThemeData? progressBarTheme,
     CloseButtonShowType? closeButtonShowType = CloseButtonShowType.none,
+    SnackBarAction? action,
   }) {
     // A toast is never critical to a flow — if no `ToastificationWrapper` is
     // mounted above the app (e.g. an isolated widget test, or a screen rendered
     // outside the app shell), swallow the error instead of crashing the caller.
     try {
-      toastification.show(
+      late final ToastificationItem item;
+      item = toastification.show(
         type: type ?? ToastificationType.success,
         style: style ?? ToastificationStyle.flatColored,
         title: title != null ? Text(title, style: titleStyle) : null,
-        description: description != null ? Text(description) : null,
+        description: action != null
+            ? _ToastWithAction(
+                message: description,
+                label: action.label,
+                onPressed: () {
+                  toastification.dismiss(item);
+                  action.onPressed();
+                },
+              )
+            : description != null
+                ? Text(description)
+                : null,
         alignment: alignment,
         autoCloseDuration: duration,
         applyBlurEffect: applyBlurEffect,
@@ -194,6 +209,33 @@ class UIHelper {
     } catch (_) {
       // No toast host available — silently skip.
     }
+  }
+}
+
+/// A toast's description with its one action after it.
+class _ToastWithAction extends StatelessWidget {
+  const _ToastWithAction({
+    required this.message,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String? message;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    // The toast is drawn outside any material_ui Material.
+    return Material(
+      type: MaterialType.transparency,
+      child: Row(
+        children: [
+          Expanded(child: Text(message ?? '')),
+          TextButton(onPressed: onPressed, child: Text(label)),
+        ],
+      ),
+    );
   }
 }
 

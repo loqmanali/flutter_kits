@@ -289,14 +289,18 @@ class _AccordionPanel extends HookWidget {
       ),
     );
 
-    final content = SizeTransition(
-      sizeFactor: animation,
-      alignment: const AlignmentDirectional(0, -1),
-      child: Container(
-        width: double.infinity,
-        color: contentBg,
-        padding: contentPadding,
-        child: data.content,
+    // A closed panel is only clipped away: keep the keyboard out of it too.
+    final content = ExcludeFocus(
+      excluding: !isOpen,
+      child: SizeTransition(
+        sizeFactor: animation,
+        alignment: const AlignmentDirectional(0, -1),
+        child: Container(
+          width: double.infinity,
+          color: contentBg,
+          padding: contentPadding,
+          child: data.content,
+        ),
       ),
     );
 

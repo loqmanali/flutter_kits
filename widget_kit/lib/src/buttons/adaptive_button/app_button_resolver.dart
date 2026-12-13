@@ -98,8 +98,12 @@ class AppButtonResolver {
 
     final disabledFg = button.disabledForegroundColor ??
         scheme.onSurface.withValues(alpha: 0.38);
+    // A button with no fill of its own stays unfilled when disabled: a grey
+    // bar under a text button reads as a second, broken action.
     final disabledBg = button.disabledBackgroundColor ??
-        scheme.onSurface.withValues(alpha: 0.12);
+        (t.backgroundColor.a == 0
+            ? t.backgroundColor
+            : scheme.onSurface.withValues(alpha: 0.12));
 
     final radius = button.borderRadius ?? 8.0;
     final shape = button.shape is OutlinedBorder

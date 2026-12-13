@@ -89,7 +89,8 @@ abstract final class SlotDateMath {
     var cur = rangeStart;
     while (!cur.isAfter(rangeEnd)) {
       days.add(cur);
-      cur = cur.add(const Duration(days: 1));
+      // Calendar arithmetic: a day is not always 24 hours (DST).
+      cur = DateTime(cur.year, cur.month, cur.day + 1);
     }
     return days;
   }

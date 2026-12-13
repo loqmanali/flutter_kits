@@ -72,11 +72,8 @@ class _DobPickerSheetState extends State<DobPickerSheet> {
   int get _firstYear => widget.firstYear;
   int get _lastYear => widget.lastDate.year;
 
-  int _daysInMonth(int year, int month) {
-    final DateTime nextMonth =
-        month == 12 ? DateTime(year + 1) : DateTime(year, month + 1);
-    return nextMonth.subtract(const Duration(days: 1)).day;
-  }
+  // Day 0 of the next month is the last day of this one, DST or not.
+  int _daysInMonth(int year, int month) => DateTime(year, month + 1, 0).day;
 
   @override
   void initState() {
