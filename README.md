@@ -9,14 +9,8 @@ dependencies:
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: widget_kit
-      ref: v3.0.0   # tag or commit SHA — bump deliberately, per app
+      ref: v4.0.0   # tag or commit SHA — bump deliberately, per app
 ```
-
-`v3.0.0` does not contain `calendar_kit`, `picker_sheet_kit`,
-`connectivity_kit`, `dev_log_kit`, `chart_kit`, `chip_kit`, `photo_kit`,
-`google_maps_kit` or `offline_sync_kit`, nor the changes under *Unreleased* in
-the [CHANGELOG](CHANGELOG.md). Until the next release is tagged, pin a commit SHA to
-use them.
 
 While actively developing a kit alongside an app, override locally (keep the
 committed pubspec pointing at git):
@@ -59,7 +53,7 @@ dependency_overrides:
 | `google_maps_kit` | Centre-pin location picker and static map preview over `google_maps_flutter` |
 | `offline_sync_kit` | Pure-Dart read-path client for an offline-sync wire contract, with Drift and Dio implementations |
 | `flutter_kits_cli` | `fkit`: list and add kits, generate theme, snippet and component files |
-| `selection_kit`, `dropdown_menu_kit`, `context_menu_kit`, `system_ui_kit`, `animation_kit`, `commerce_kit`, `force_update_gate` | Smaller focused kits |
+| `selection_kit`, `dropdown_menu_kit`, `context_menu_kit`, `system_ui_kit`, `animation_kit`, `force_update_gate` | Smaller focused kits |
 
 ## Rules
 

@@ -12,6 +12,7 @@ dependencies:
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: chart_kit
+      ref: v4.0.0
 ```
 
 A runnable app is in [`example/`](example/lib/main.dart).

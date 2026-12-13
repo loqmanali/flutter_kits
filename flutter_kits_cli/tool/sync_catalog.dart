@@ -121,7 +121,7 @@ String _render(List<_Entry> kits, String ref) {
     ..writeln('/// The newest monorepo release tag.')
     ..writeln('///')
     ..writeln('/// Kits are pinned to this, not to their own package versions:')
-    ..writeln('/// widget_kit 1.2.0 ships *inside* this tag, and no `v1.2.0`')
+    ..writeln('/// widget_kit 3.0.1 ships *inside* this tag, and no `v3.0.1`')
     ..writeln('/// tag exists to pin to.')
     ..writeln("const kDefaultRef = '$ref';")
     ..writeln()

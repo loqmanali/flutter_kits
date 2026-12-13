@@ -90,8 +90,8 @@ DOCS.page({
 <h3>Git cannot resolve the reference</h3>
 <p>
   Almost always a <code>ref:</code> pinned to the kit's own version rather than a
-  release tag — <code>ref: v3.2.0</code> because otp_kit is at 3.2.0, when the tag
-  that contains it is <code>v2.0.0</code>. The error mentions git, so it reads like
+  release tag — <code>ref: v4.0.1</code> because otp_kit is at 4.0.1, when the tag
+  that contains it is <code>v4.0.0</code>. The error mentions git, so it reads like
   a network or permissions problem.
 </p>
 <pre><code>fkit doctor        # names it explicitly

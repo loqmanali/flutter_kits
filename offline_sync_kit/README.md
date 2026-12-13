@@ -15,7 +15,7 @@ dependencies:
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: offline_sync_kit
-      ref: <commit SHA>
+      ref: v4.0.0
 ```
 
 A runnable console example with a scripted server is in

@@ -53,11 +53,6 @@ const kCatalog = <Kit>[
     description: 'One Material + InkWell + Semantics chip and a single-choice group built on it, sized by a metrics value object and coloured by the ambient ColorScheme',
   ),
   Kit(
-    name: 'commerce_kit',
-    version: '2.0.0',
-    description: 'A comprehensive, standalone e-commerce module for Flutter applications.',
-  ),
-  Kit(
     name: 'confirm_kit',
     version: '2.0.0',
     description: 'A project-agnostic confirmation-dialog toolkit for Flutter',

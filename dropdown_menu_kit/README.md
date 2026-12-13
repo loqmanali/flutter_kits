@@ -9,7 +9,7 @@ dependencies:
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: dropdown_menu_kit
-      ref: <tag or commit SHA>
+      ref: v4.0.0
 ```
 
 ```dart

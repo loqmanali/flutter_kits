@@ -12,6 +12,7 @@ dependencies:
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: chip_kit
+      ref: v4.0.0
 ```
 
 | Type | Role |

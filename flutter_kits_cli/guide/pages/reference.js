@@ -132,32 +132,44 @@ DOCS.page({
 
 <h2>The kits</h2>
 <p>
-  Twenty packages. <code>fkit ls</code> prints the current list with versions; this
-  is what shipped with release <code>v2.0.0</code>.
+  Thirty-two packages. <code>fkit ls</code> prints the current list with versions; this
+  is what shipped with release <code>v4.0.0</code>.
 </p>
 
 <table>
   <thead><tr><th>Kit</th><th>What it covers</th></tr></thead>
   <tbody>
+    <tr><td><code>adaptive_kit</code></td><td>Phone, tablet and desktop layout: breakpoints and adaptive builders.</td></tr>
     <tr><td><code>animation_kit</code></td><td>Reusable animation widgets and utilities.</td></tr>
     <tr><td><code>api_kit</code></td><td>Dio-based networking: token refresh, typed failures, error mapping.</td></tr>
+    <tr><td><code>calendar_kit</code></td><td>Month calendar with single-date and range selection, and date fields.</td></tr>
     <tr><td><code>carousel_kit</code></td><td>Image and widget carousels, auto-scroll, indicators, RTL.</td></tr>
-    <tr><td><code>commerce_kit</code></td><td>A standalone e-commerce module.</td></tr>
+    <tr><td><code>chart_kit</code></td><td>CustomPainter charts with touch, tooltips, zoom and pan.</td></tr>
+    <tr><td><code>chip_kit</code></td><td>An accessible chip and a single-choice group.</td></tr>
+    <tr><td><code>confirm_kit</code></td><td>Confirmation dialogs and sheets with intents and async actions.</td></tr>
+    <tr><td><code>connectivity_kit</code></td><td>Online/offline signal that probes your own server first.</td></tr>
     <tr><td><code>context_menu_kit</code></td><td>Tap or long-press menus with screen-aware positioning and submenus.</td></tr>
     <tr><td><code>deep_link_kit</code></td><td>Parses custom-scheme and universal links into structured data.</td></tr>
+    <tr><td><code>dev_log_kit</code></td><td>Tester log for internal builds, with credentials masked.</td></tr>
     <tr><td><code>dropdown_menu_kit</code></td><td>Overlay dropdowns with checkboxes, radios, labels and separators.</td></tr>
     <tr><td><code>firebase_kit</code></td><td>Auth, Firestore CRUD, Firebase AI, Riverpod providers.</td></tr>
     <tr><td><code>force_update_gate</code></td><td>Gates the app behind an update screen when a newer store version exists.</td></tr>
+    <tr><td><code>google_maps_kit</code></td><td>Centre-pin location picker and static map preview.</td></tr>
     <tr><td><code>local_db_kit</code></td><td>Drift/sqlite3 plumbing: migrations, background open, foreign keys.</td></tr>
     <tr><td><code>localization_kit</code></td><td>Locale state, persistence, RTL handling, API-driven language lists.</td></tr>
     <tr><td><code>logging_kit</code></td><td>A small shared logger with level filtering and coloured output.</td></tr>
     <tr><td><code>map_kit</code></td><td>Location picker and delivery tracking with routing.</td></tr>
     <tr><td><code>navigation_kit</code></td><td>A customizable bottom navigation bar with animated indicators.</td></tr>
     <tr><td><code>notify_kit</code></td><td>FCM plus local notifications behind one init, with unified tap routing.</td></tr>
+    <tr><td><code>offline_sync_kit</code></td><td>Pure-Dart read-path client for an offline-sync wire contract.</td></tr>
     <tr><td><code>otp_kit</code></td><td>OTP input: validation, theming, RTL, paste handling, resend cooldown.</td></tr>
+    <tr><td><code>photo_kit</code></td><td>Photo picker field with preview and undo.</td></tr>
+    <tr><td><code>picker_sheet_kit</code></td><td>Bottom sheets for picking one item from a list.</td></tr>
     <tr><td><code>selection_kit</code></td><td>Themable radio and checkbox groups with validation.</td></tr>
+    <tr><td><code>showcase_kit</code></td><td>Coach-marks and product tours.</td></tr>
     <tr><td><code>storage_kit</code></td><td>Key-value storage over SharedPreferences or Hive behind one API.</td></tr>
     <tr><td><code>system_ui_kit</code></td><td>Syncs status and navigation bar colours with your top surfaces.</td></tr>
+    <tr><td><code>toast_kit</code></td><td>Queued, deduplicated, themeable toasts.</td></tr>
     <tr><td><code>widget_kit</code></td><td>Buttons, inputs, dialogs, feedback, media, menus, pickers, effects.</td></tr>
   </tbody>
 </table>

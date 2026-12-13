@@ -101,9 +101,9 @@ DOCS.page({
 </p>
 <p>
   The kits live in one repository, and that repository is tagged as a whole. Tags
-  look like <code>v2.0.0</code>. Each kit <em>also</em> carries its own version in
-  its <code>pubspec.yaml</code> — <code>widget_kit</code> is at <code>1.2.0</code>,
-  <code>otp_kit</code> at <code>3.2.0</code> — and those two numbering schemes are
+  look like <code>v4.0.0</code>. Each kit <em>also</em> carries its own version in
+  its <code>pubspec.yaml</code> — <code>widget_kit</code> is at <code>3.0.1</code>,
+  <code>otp_kit</code> at <code>4.0.1</code> — and those two numbering schemes are
   unrelated.
 </p>
 
@@ -112,13 +112,13 @@ DOCS.page({
   <div>
     <span class="callout-title">A kit's version is not a tag you can pin to</span>
     <p>
-      Writing <code>ref: v3.2.0</code> because otp_kit is at 3.2.0 fails: no such
+      Writing <code>ref: v4.0.1</code> because otp_kit is at 4.0.1 fails: no such
       tag exists. <code>flutter pub get</code> reports that it cannot resolve the
       git reference, which reads like a network or permissions problem rather than
       a typo.
     </p>
     <p>
-      <strong>widget_kit 1.2.0 ships inside the tag <code>v2.0.0</code>.</strong>
+      <strong>widget_kit 3.0.1 ships inside the tag <code>v4.0.0</code>.</strong>
       That tag is what you pin to. <code>fkit add</code> writes it for you, and
       <a href="#/doctor">fkit doctor</a> catches it when something else wrote the
       wrong one.

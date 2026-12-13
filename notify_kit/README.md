@@ -208,7 +208,7 @@ A known-good AppDelegate (trimmed from a production app):
 - [ ] Push Notifications capability + `aps-environment` entitlement.
 - [ ] APNs key uploaded in the Firebase console.
 - [ ] `UIBackgroundModes` includes `remote-notification` in `Info.plist`.
-- [ ] ATS note: raw IP addresses (e.g. `http://192.168.1.6` for a local
+- [ ] ATS note: raw IP addresses (e.g. `http://<notify-hub-ip>` for a local
       notify-hub) are exempt from ATS, so no `Info.plist` exception is needed
       for LAN testing.
 

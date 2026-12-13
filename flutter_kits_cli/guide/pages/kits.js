@@ -19,7 +19,7 @@ fkit ls -i           # same, short</code></pre>
 
 <p>
   The header line names the release the CLI will pin to. If it says
-  <code>pinned at v2.0.0</code>, that is the tag <code>add</code> writes.
+  <code>pinned at v4.0.0</code>, that is the tag <code>add</code> writes.
 </p>
 
 <p>
@@ -48,7 +48,7 @@ fkit add                                  # no names: pick from a list</code></p
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: widget_kit
-      ref: v2.0.0</code></pre>
+      ref: v4.0.0</code></pre>
 
 <div class="callout tip">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.4.9 1 .9 1.6v.5h5.2v-.5c0-.6.3-1.2.9-1.6A6 6 0 0012 3z"/></svg>

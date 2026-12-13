@@ -16,8 +16,6 @@ licence that could not be established; do not assume you may redistribute them.
 | Flutter template files and icons | platform folders of the examples, `docs/web/` | BSD-3-Clause | established |
 | CLI guide page shell | `flutter_kits_cli/guide/index.html`, `docs.css`, `docs.js` | none recorded | **unverified** |
 
-`commerce_kit` is due to be replaced and was not reviewed.
-
 ## Phone field and country table
 
 `widget_kit`'s international phone field is derived from

@@ -35,12 +35,12 @@ DOCS.page({
 
 <p>A project with problems:</p>
 
-<pre><code>  ! otp_kit is pinned to "v3.2.0", which looks like the package version.
-    Tags are monorepo releases — there is no v3.2.0 tag. Use v2.0.0:
+<pre><code>  ! otp_kit is pinned to "v4.0.1", which looks like the package version.
+    Tags are monorepo releases — there is no v4.0.1 tag. Use v4.0.0:
     fkit add otp_kit --force
   ! widget_kit has no ref — it will float on the default branch.
     Pin it: fkit add widget_kit --force
-  ! carousel_kit is declared as "^1.1.4". Kits are not on pub.dev —
+  ! carousel_kit is declared as "^2.0.0". Kits are not on pub.dev —
     use a git dependency, or run "fkit add carousel_kit --force".
   ! widget_kit is installed but no AppButtonThemeExtension was found in
     lib/. AppButton ignores WidgetKitTheme and falls back to
@@ -53,7 +53,7 @@ DOCS.page({
 <h3>A ref that looks like a package version</h3>
 <p>
   The most expensive mistake, because the failure names git rather than the pin.
-  <code>otp_kit</code> is at version <code>3.2.0</code>, so <code>ref: v3.2.0</code>
+  <code>otp_kit</code> is at version <code>4.0.1</code>, so <code>ref: v4.0.1</code>
   looks obviously right — but tags in this repository are monorepo releases, and no
   such tag exists. <code>flutter pub get</code> reports that it cannot resolve the
   reference, which reads like a network or access problem.

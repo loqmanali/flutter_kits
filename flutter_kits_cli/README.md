@@ -41,7 +41,7 @@ open `guide/index.html` in a browser, no server or build step needed.
 
 ```bash
 fkit add widget_kit --dry-run          # print the resulting pubspec, write nothing
-fkit add widget_kit --ref v1.1.13      # pin to a specific tag, branch, or commit
+fkit add widget_kit --ref v4.0.0       # pin to a specific tag, branch, or commit
 fkit add widget_kit --path ../kits     # local path deps, for working on the kits
 fkit add widget_kit --force            # replace an existing entry
 fkit add widget_kit --no-pub-get       # edit only
@@ -49,9 +49,9 @@ fkit add widget_kit --no-pub-get       # edit only
 
 ## Why `ref:` is not the kit's version
 
-Tags in this repo are **monorepo releases** (`v2.0.0`). A kit's own version is
-separate: `widget_kit` is at `1.2.0`, and it ships *inside* the `v2.0.0` tag.
-Pinning `ref: v1.2.0` fails, because no such tag exists.
+Tags in this repo are **monorepo releases** (`v4.0.0`). A kit's own version is
+separate: `widget_kit` is at `3.0.1`, and it ships *inside* the `v4.0.0` tag.
+Pinning `ref: v3.0.1` fails, because no such tag exists.
 
 `fkit add` writes the right tag. `fkit doctor` catches it when something else
 wrote the wrong one.

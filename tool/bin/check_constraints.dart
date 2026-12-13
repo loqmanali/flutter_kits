@@ -27,16 +27,6 @@ const _devSection = 'dev_dependencies';
 /// Packages supplied by the SDK — they carry no version and never conflict.
 const _sdkPackages = {'flutter', 'flutter_test', 'flutter_localizations'};
 
-/// Kits excluded from the check, each with the reason it is exempt.
-///
-/// An entry here is debt, not an exoneration: it is printed on every run so
-/// it stays visible. Remove the entry as soon as the kit is fixed.
-const _excluded = <String, String>{
-  'commerce_kit': 'declares flutter_riverpod ^2.4.9 while the rest of the repo '
-      'is on 3.x, and its sources sit outside lib/ so it is not consumable as '
-      'a package. Needs a real migration, not a constraint bump.',
-};
-
 void main(List<String> args) {
   final root = Directory(args.isEmpty ? '.' : args.first);
 
@@ -48,7 +38,6 @@ void main(List<String> args) {
   for (final entity in root.listSync().whereType<Directory>()) {
     final kit = entity.uri.pathSegments.where((s) => s.isNotEmpty).last;
     if (kit.startsWith('.') || kit == 'tool') continue;
-    if (_excluded.containsKey(kit)) continue;
 
     final pubspec = File('${entity.path}/pubspec.yaml');
     if (!pubspec.existsSync()) continue;
@@ -114,10 +103,6 @@ void main(List<String> args) {
       stderr.writeln('  $line');
     }
     stderr.writeln('');
-  }
-
-  for (final entry in _excluded.entries) {
-    stdout.writeln('SKIPPED ${entry.key}: ${entry.value}\n');
   }
 
   // Hygiene only — never a failure, for the reason documented on _devSection.

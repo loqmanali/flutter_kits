@@ -45,13 +45,13 @@ Run this from inside a Flutter project.</code></pre>
 
 <pre><code>fkit ls</code></pre>
 
-<pre><code>  flutter_kits  pinned at v2.0.0
+<pre><code>  flutter_kits  pinned at v4.0.0
 
-  ○ animation_kit      0.1.1    A comprehensive Flutter animation package…
-  ○ api_kit            1.0.1    A pluggable, project-agnostic API networking layer
-  ○ carousel_kit       1.1.4    A flexible, project-agnostic carousel module
+  ○ adaptive_kit       1.0.1    Unified phone/tablet/desktop layout kit…
+  ○ animation_kit      2.0.0    A comprehensive Flutter animation package…
+  ○ api_kit            3.0.0    A pluggable, project-agnostic API networking layer
   …
-  ○ widget_kit         1.2.0    A project-agnostic collection of reusable widgets
+  ○ widget_kit         3.0.1    A project-agnostic collection of reusable Flutter widgets
 
   ● installed   ○ available   —   fkit add &lt;kit&gt; to install</code></pre>
 
@@ -68,7 +68,7 @@ Run this from inside a Flutter project.</code></pre>
 <p>This writes the dependency, runs <code>flutter pub get</code>, and then tells you
 about anything the kit needs beyond being installed:</p>
 
-<pre><code>Added widget_kit 1.2.0
+<pre><code>Added widget_kit 3.0.1
 
   ! widget_kit
     AppButton reads AppButtonThemeExtension, not WidgetKitTheme; without
@@ -88,7 +88,7 @@ about anything the kit needs beyond being installed:</p>
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: widget_kit
-      ref: v2.0.0</code></pre>
+      ref: v4.0.0</code></pre>
 
 <h2>3. Generate the theme</h2>
 <p>

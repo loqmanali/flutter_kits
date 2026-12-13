@@ -28,7 +28,7 @@ dependencies:
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: carousel_kit
-      ref: <tag or commit SHA>
+      ref: v4.0.0
 ```
 
 ```dart
