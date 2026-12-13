@@ -1,0 +1,27 @@
+name: photo_kit
+description: >-
+  A drop-in photo picker field: a capped grid of thumbnails, a camera/gallery
+  sheet, full-screen preview, and an undo bar with a countdown. Colours come
+  from the host app's ColorScheme. No state-management dependency.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The OS pickers. The kit owns this dependency so the host app does not have
+  # to name it.
+  image_picker: ^1.2.4
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # Swapped into `ImagePickerPlatform.instance` in tests.
+  image_picker_platform_interface: ^2.11.2

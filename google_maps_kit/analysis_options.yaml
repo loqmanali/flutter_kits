@@ -1,0 +1,32 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    use_build_context_synchronously: error
+    avoid_print: error
+    implementation_imports: error
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - build/**
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_single_quotes: true
+    require_trailing_commas: true
+    avoid_print: true
+    prefer_relative_imports: true
+    prefer_final_locals: true
+    prefer_final_fields: true
+    unawaited_futures: true
+    avoid_catches_without_on_clauses: true
+    avoid_catching_errors: true
+    avoid_positional_boolean_parameters: true
+    curly_braces_in_flow_control_structures: true
+    use_super_parameters: true
+    always_declare_return_types: true
