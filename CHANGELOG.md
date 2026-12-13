@@ -6,12 +6,6 @@ release notes.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
-
-### Kits
-
-- **woocommerce_kit** 0.1.0-dev: Pure-Dart WooCommerce Store API client: catalog, cart, checkout and orders.
-
 ## [4.0.0] — 2026-12-13
 
 The repository's history was restarted at this release: it is the first tag, and
@@ -28,6 +22,7 @@ earlier changes are not listed here.
 
 ### Kits
 
+- **woocommerce_kit** 0.1.0-dev: Pure-Dart WooCommerce clients: a keyless Store API client (catalog, cart, checkout, orders) and a keyed admin client (products, orders, refunds, customers, coupons).
 - **adaptive_kit** 1.0.1: Phone, tablet and desktop layout: breakpoints and adaptive builders.
 - **animation_kit** 2.0.0: Reusable animation widgets and utilities.
 - **api_kit** 3.0.0: Dio-based networking: token refresh, typed failures, error mapping.

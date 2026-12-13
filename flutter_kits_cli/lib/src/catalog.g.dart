@@ -177,4 +177,9 @@ const kCatalog = <Kit>[
     version: '3.0.1',
     description: 'A project-agnostic collection of reusable Flutter widgets',
   ),
+  Kit(
+    name: 'woocommerce_kit',
+    version: '0.1.0-dev',
+    description: 'Pure-Dart WooCommerce client. Store API for shopper apps: catalog, cart kept by Cart-Token, checkout and orders, money in minor units. Admin REST A…',
+  ),
 ];
