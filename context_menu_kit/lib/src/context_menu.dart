@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'items/custom_menu_item.dart';
 import 'items/menu_item.dart';
 import 'overlay/menu_overlay_controller.dart';
-import 'positioning/menu_position_calculator.dart';
+import 'positioning/menu_layout.dart';
 import 'widgets/menu_content.dart';
 
 /// How a [ContextMenu] is opened.
@@ -22,9 +22,10 @@ enum MenuTrigger {
 ///   rendering), or
 /// - [customItems] — rows that paint themselves via [CustomMenuItem].
 ///
-/// The menu is positioned at the gesture's global coordinates and then
-/// re-positioned to stay inside the screen using
-/// [MenuPositionCalculator] (constant-time per axis).
+/// The menu opens at the gesture point toward the end edge (mirrored in
+/// right-to-left) and is kept inside the screen, above the keyboard, using
+/// `MenuPositionCalculator` (constant-time per axis). While it is open,
+/// nothing under it receives gestures; a tap outside closes it.
 class ContextMenu extends StatefulWidget {
   /// Creates a context menu wrapping [child].
   const ContextMenu({
@@ -93,7 +94,6 @@ class ContextMenu extends StatefulWidget {
 
 class _ContextMenuState extends State<ContextMenu> {
   final MenuOverlayController _overlay = MenuOverlayController();
-  final GlobalKey _contentKey = GlobalKey();
 
   @override
   void dispose() {
@@ -105,11 +105,14 @@ class _ContextMenuState extends State<ContextMenu> {
   }
 
   void _showAt(Offset position) {
-    final screenSize = MediaQuery.sizeOf(context);
+    final overlayBox =
+        Overlay.of(context).context.findRenderObject()! as RenderBox;
+    final anchor = overlayBox.globalToLocal(position);
+    final direction = Directionality.of(context);
     _overlay.dismissAll();
     _overlay.show(
       context: context,
-      contentBuilder: (_) => _buildOverlay(position, screenSize),
+      contentBuilder: (_) => _buildOverlay(anchor, direction),
       onShown: widget.onMenuShown,
     );
   }
@@ -120,52 +123,34 @@ class _ContextMenuState extends State<ContextMenu> {
     widget.onMenuDismissed?.call();
   }
 
-  Widget _buildOverlay(Offset position, Size screenSize) {
+  Widget _buildOverlay(Offset anchor, TextDirection direction) {
+    // Opaque: while the menu is open nothing under it may take a gesture.
     return GestureDetector(
-      behavior: HitTestBehavior.translucent,
+      behavior: HitTestBehavior.opaque,
       onTap: _dismiss,
-      child: Stack(
-        children: [
-          Positioned(
-            left: position.dx,
-            top: position.dy,
-            child: Builder(
-              builder: (ctx) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  _clampAfterLayout(position, screenSize);
-                });
-                return MenuContent(
-                  key: _contentKey,
-                  items: widget.items,
-                  customItems: widget.customItems,
-                  itemBuilder: widget.itemBuilder,
-                  onDismiss: _dismiss,
-                  menuPadding: widget.menuPadding,
-                  itemPadding: widget.itemPadding,
-                  backgroundColor: widget.backgroundColor,
-                  elevation: widget.elevation,
-                  borderRadius: widget.borderRadius,
-                  showDividers: widget.showDividers,
-                );
-              },
-            ),
+      child: AnchoredMenu(
+        anchor: anchor,
+        textDirection: direction,
+        // A tap on the card that no row takes must not close the menu.
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
+          onTap: () {},
+          child: MenuContent(
+            items: widget.items,
+            customItems: widget.customItems,
+            itemBuilder: widget.itemBuilder,
+            onDismiss: _dismiss,
+            menuPadding: widget.menuPadding,
+            itemPadding: widget.itemPadding,
+            backgroundColor: widget.backgroundColor,
+            elevation: widget.elevation,
+            borderRadius: widget.borderRadius,
+            showDividers: widget.showDividers,
           ),
-        ],
+        ),
       ),
     );
-  }
-
-  void _clampAfterLayout(Offset position, Size screenSize) {
-    if (!mounted) return;
-    final renderBox =
-        _contentKey.currentContext?.findRenderObject() as RenderBox?;
-    if (renderBox == null) return;
-    final clamped = MenuPositionCalculator.calculateAdjustedPosition(
-      position,
-      renderBox.size,
-      screenSize,
-    );
-    if (clamped != position) _showAt(clamped);
   }
 
   @override

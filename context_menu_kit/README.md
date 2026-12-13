@@ -8,11 +8,14 @@ stay inside the screen, with nested submenu support.
 
 - **Two trigger modes** — `tap` (desktop / icon button) or `longPress`
   (mobile gesture).
-- **Screen-aware positioning** — the menu is laid out once, measured, and
-  re-positioned to stay inside the viewport. O(1) clamp per axis.
+- **Screen-aware positioning** — the menu opens toward the end edge
+  (mirrored in right-to-left) and is kept inside the screen, above the
+  keyboard, in a single layout pass. O(1) clamp per axis.
+- **Modal while open** — nothing under the menu receives gestures; a tap
+  outside closes it.
 - **Nested submenus** — `MenuItem.subItems` opens a child menu on hover
-  (desktop) or tap (mobile), positioned to the right with the same
-  clamping logic.
+  (desktop) or tap (mobile), positioned beside the row's end edge with
+  the same clamping logic.
 - **Two item APIs** — pass a `List<MenuItem>` for the built-in row, or a
   `List<CustomMenuItem>` (with your own `build`) for fully custom rows.
 - **Optional dividers** between items, custom backgrounds, elevations,

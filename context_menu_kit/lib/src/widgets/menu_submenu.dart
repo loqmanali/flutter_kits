@@ -2,16 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../items/menu_item.dart';
 import '../overlay/menu_overlay_controller.dart';
-import '../positioning/menu_position_calculator.dart';
+import '../positioning/menu_layout.dart';
 import 'menu_content.dart';
 
 /// A row that opens a nested submenu when entered with the mouse
 /// (desktop) or tapped (mobile).
 ///
-/// The submenu is positioned to the right of this row by default; if
-/// that overflows the screen, the position is clamped via
-/// [MenuPositionCalculator] — a two-pass measure-then-reposition cycle
-/// implemented with a post-frame callback.
+/// The submenu opens beside this row's end edge (its left edge in
+/// right-to-left) and is kept inside the screen, above the keyboard.
 ///
 /// Owns its own [MenuOverlayController]; dismissing this widget also
 /// dismisses the submenu.
@@ -51,7 +49,6 @@ class MenuSubmenu extends StatefulWidget {
 
 class _MenuSubmenuState extends State<MenuSubmenu> {
   final MenuOverlayController _overlay = MenuOverlayController();
-  final GlobalKey _submenuKey = GlobalKey();
 
   @override
   void dispose() {
@@ -62,50 +59,34 @@ class _MenuSubmenuState extends State<MenuSubmenu> {
   void _openSubmenu() {
     final renderBox = context.findRenderObject() as RenderBox?;
     if (renderBox == null) return;
-    final origin = renderBox.localToGlobal(Offset.zero) +
-        Offset(renderBox.size.width, 0);
-    _show(origin);
-  }
-
-  void _show(Offset position) {
-    final screenSize = MediaQuery.sizeOf(context);
+    final direction = Directionality.of(context);
+    final corner = direction == TextDirection.rtl
+        ? Offset.zero
+        : Offset(renderBox.size.width, 0);
+    final overlayBox =
+        Overlay.of(context).context.findRenderObject()! as RenderBox;
+    final anchor = overlayBox.globalToLocal(renderBox.localToGlobal(corner));
     _overlay.dismissAll();
     _overlay.show(
       context: context,
-      contentBuilder: (ctx) => _build(position, screenSize),
+      contentBuilder: (_) => _build(anchor, direction),
     );
   }
 
-  Widget _build(Offset position, Size screenSize) {
-    return Positioned(
-      left: position.dx,
-      top: position.dy,
-      child: Builder(
-        builder: (ctx) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            final renderBox =
-                _submenuKey.currentContext?.findRenderObject() as RenderBox?;
-            if (renderBox == null || !mounted) return;
-            final clamped = MenuPositionCalculator.calculateAdjustedPosition(
-              position,
-              renderBox.size,
-              screenSize,
-            );
-            if (clamped != position) _show(clamped);
-          });
-          return MenuContent(
-            key: _submenuKey,
-            items: widget.parentItem.subItems,
-            onDismiss: _overlay.dismissAll,
-            menuPadding: const EdgeInsets.symmetric(vertical: 8),
-            itemPadding: widget.itemPadding,
-            backgroundColor: widget.backgroundColor,
-            elevation: widget.elevation,
-            borderRadius:
-                widget.borderRadius ?? const BorderRadius.all(Radius.circular(8)),
-            itemBuilder: widget.itemBuilder,
-          );
-        },
+  Widget _build(Offset anchor, TextDirection direction) {
+    return AnchoredMenu(
+      anchor: anchor,
+      textDirection: direction,
+      child: MenuContent(
+        items: widget.parentItem.subItems,
+        onDismiss: _overlay.dismissAll,
+        menuPadding: const EdgeInsets.symmetric(vertical: 8),
+        itemPadding: widget.itemPadding,
+        backgroundColor: widget.backgroundColor,
+        elevation: widget.elevation,
+        borderRadius:
+            widget.borderRadius ?? const BorderRadius.all(Radius.circular(8)),
+        itemBuilder: widget.itemBuilder,
       ),
     );
   }
@@ -154,7 +135,12 @@ class _MenuSubmenuState extends State<MenuSubmenu> {
                       : disabledStyle,
                 ),
               ),
-              const Icon(Icons.arrow_right, size: 20),
+              Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? Icons.arrow_left
+                    : Icons.arrow_right,
+                size: 20,
+              ),
             ],
           ),
         ),
