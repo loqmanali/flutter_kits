@@ -8,6 +8,7 @@ import 'config.dart';
 import 'fcm_service.dart';
 import 'local_service.dart';
 import 'models.dart';
+import 'safe.dart';
 
 /// The single public entry point of notify_kit.
 ///
@@ -28,6 +29,10 @@ class NotifyKit {
   // subscriptions, defeating the "impossible by construction" guarantee.
   static Future<void>? _initializing;
 
+  // FCM subscribes once even when local notifications fail and init() is
+  // retried.
+  static bool _fcmStarted = false;
+
   /// Idempotent. Throws [StateError] if Firebase is not initialized.
   ///
   /// [firebaseReady] is a test seam; production callers never pass it.
@@ -35,6 +40,9 @@ class NotifyKit {
   /// A failed attempt (Firebase not ready, or either service throwing) does
   /// NOT latch [_initialized] — call [init] again (e.g. after login) to
   /// retry. Only a genuinely successful init makes further calls a no-op.
+  ///
+  /// A local-notification failure does not stop FCM: push is started first,
+  /// then the failure is thrown, and a retry only repeats what failed.
   static Future<void> init(
     NotifyConfig config, {
     bool Function()? firebaseReady,
@@ -85,18 +93,36 @@ class NotifyKit {
     // Local taps also report campaign opens (remote taps report inside
     // FcmService); the wrapper stays non-null when only tracking is needed.
     final onTap = config.onTap;
-    await _local.init(
-      config.androidChannel,
-      (onTap == null && config.backend == null)
-          ? null
-          : (message, source) {
-              _fcm.reportOpened(config, message);
-              onTap?.call(message, source);
-            },
-      onError: config.onError,
-    );
-    debugPrint('notify_kit: init: FCM…');
-    await _fcm.init(config);
+    Object? localError;
+    StackTrace? localStack;
+    try {
+      await _local.init(
+        config.androidChannel,
+        (onTap == null && config.backend == null)
+            ? null
+            : (message, source) {
+                _fcm.reportOpened(config, message);
+                onTap?.call(message, source);
+              },
+        onError: config.onError,
+      );
+    } catch (error, stack) {
+      localError = error;
+      localStack = stack;
+      runSafely(
+        'init(local)',
+        () => Error.throwWithStackTrace(error, stack),
+        onError: config.onError,
+      );
+    }
+    if (!_fcmStarted) {
+      debugPrint('notify_kit: init: FCM…');
+      await _fcm.init(config);
+      _fcmStarted = true;
+    }
+    if (localError != null) {
+      Error.throwWithStackTrace(localError, localStack!);
+    }
     debugPrint('notify_kit: init: done');
     _config = config;
   }
@@ -272,6 +298,7 @@ class NotifyKit {
   static void resetForTest({LocalService? local, FcmService? fcm}) {
     _initialized = false;
     _initializing = null;
+    _fcmStarted = false;
     _config = null;
     _local = local ?? LocalService();
     _fcm = fcm ?? FcmService();

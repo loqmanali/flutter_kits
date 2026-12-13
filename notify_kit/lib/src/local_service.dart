@@ -67,6 +67,33 @@ class LocalService {
             importance: Importance.max,
           ),
         );
+
+    await _routeLaunchTap(onTap, onError);
+  }
+
+  /// A tap on a local notification that started the app never reaches the
+  /// response callback; the plugin only keeps it as launch details. Routed
+  /// like any other tap, the local counterpart of FCM's getInitialMessage.
+  Future<void> _routeLaunchTap(
+    NotifyTapHandler? onTap,
+    NotifyErrorHandler? onError,
+  ) async {
+    if (onTap == null) return;
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    final response = launch?.notificationResponse;
+    if (launch == null ||
+        !launch.didNotificationLaunchApp ||
+        response == null) {
+      return;
+    }
+    runSafely(
+      'onTap(local launch)',
+      () => onTap(
+        messageFromLocalPayload(response.payload),
+        NotifyTapSource.local,
+      ),
+      onError: onError,
+    );
   }
 
   Future<void> show({

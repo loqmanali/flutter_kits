@@ -1,3 +1,10 @@
+## 1.0.1
+
+### Fixed
+
+- A tap on a local notification that launched the app now reaches `onTap`.
+- A local-notification init failure no longer stops FCM from starting. `init()` still throws it (and reports it to `onError`); a retry does not subscribe FCM again.
+
 ## 1.0.0
 
 **BREAKING.** Flutter 3.50 / Dart 3.14 migration (monorepo release 2.1.0).

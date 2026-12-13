@@ -203,7 +203,7 @@ void main() {
         throwsStateError,
       );
       expect(flakyLocal.initCalls, 1);
-      expect(fcm.initCalls, 0);
+      expect(fcm.initCalls, 1);
 
       // Retry: the flag must not have latched on the failed attempt.
       await NotifyKit.init(config, firebaseReady: () => true);
@@ -215,6 +215,26 @@ void main() {
       expect(flakyLocal.showCalls, 1);
     },
   );
+
+  test('a local init failure does not stop FCM from starting', () async {
+    final reported = <String>[];
+    NotifyKit.resetForTest(local: _FakeLocal(failInitCalls: 2), fcm: fcm);
+    final reporting = NotifyConfig(
+      androidChannel: config.androidChannel,
+      onError: (context, error, stack) => reported.add(context),
+    );
+
+    Future<void> init() =>
+        NotifyKit.init(reporting, firebaseReady: () => true);
+    await expectLater(init(), throwsStateError);
+    expect(fcm.initCalls, 1);
+    expect(reported, ['init(local)']);
+
+    // Retrying must not subscribe FCM a second time.
+    await expectLater(init(), throwsStateError);
+    await init();
+    expect(fcm.initCalls, 1);
+  });
 
   test(
     'concurrent init calls share one in-flight attempt (no duplicate subscriptions)',
