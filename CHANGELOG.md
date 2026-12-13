@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### BREAKING
+
+- **widget_kit** (`2.0.0` → `3.0.0`): the picker sheet (`PickerSheet*`, `TypeaheadPickerSheet`, `TypeaheadOptionTile`) moved to **picker_sheet_kit**. Add that kit and import `package:picker_sheet_kit/picker_sheet_kit.dart`.
+
+### Added and changed
+
 - **connectivity_kit** 1.0.0 (new): online/offline signal that probes the app's own server first; see its README.
 - **calendar_kit** 1.0.0 (new): month calendar, range selection and date fields; see its README.
 - **picker_sheet_kit** 1.0.0 (new): bottom-sheet item pickers, extracted from widget_kit and extended; see its README.
