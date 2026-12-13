@@ -14,7 +14,7 @@ dependencies:
 # While working on the kit itself, point at your checkout instead:
 dependency_overrides:
   widget_kit:
-    path: ../packages/widget_kit
+    path: ../flutter_kits/widget_kit
 ''';
 
 const kWidgetKitQuickStart = '''

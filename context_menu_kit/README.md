@@ -27,7 +27,10 @@ stay inside the screen, with nested submenu support.
 ```yaml
 dependencies:
   context_menu_kit:
-    path: ../packages/context_menu_kit
+    git:
+      url: https://github.com/loqmanali/flutter_kits.git
+      path: context_menu_kit
+      ref: <tag or commit SHA>
 ```
 
 ```dart

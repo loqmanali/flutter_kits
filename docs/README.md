@@ -3,12 +3,13 @@
 A forui.dev-style documentation & showcase app, built with **Flutter Web**. Every
 kit ships with a live preview and copyable code, organized in a sidebar tree.
 
-Currently documents **otp_kit**; the same shell is reused as more kits are added.
+Currently documents **widget_kit** and **otp_kit** only; the same shell is reused
+as more kits are added.
 
 ## Run it
 
 ```bash
-cd packages/docs
+cd docs
 flutter pub get
 flutter run -d chrome
 ```

@@ -44,7 +44,10 @@ by configuring three adapters at startup.
 ```yaml
 dependencies:
   api_kit:
-    path: ../packages/api_kit
+    git:
+      url: https://github.com/loqmanali/flutter_kits.git
+      path: api_kit
+      ref: <tag or commit SHA>
 ```
 
 ```dart

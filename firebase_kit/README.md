@@ -27,7 +27,10 @@ In the host app's `pubspec.yaml`:
 ```yaml
 dependencies:
   firebase_kit:
-    path: packages/firebase_kit
+    git:
+      url: https://github.com/loqmanali/flutter_kits.git
+      path: firebase_kit
+      ref: <tag or commit SHA>
 ```
 
 Initialize Firebase, then configure the kit at startup:

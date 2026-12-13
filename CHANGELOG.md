@@ -2,9 +2,13 @@
 
 ### BREAKING
 
+- **animation_kit** (`1.0.0` → `2.0.0`): the `burger_specific` widgets have neutral names (`StackDropAnimation`, `DropInAnimation`, `RideAcrossAnimation`, `ConfettiAnimation`); see its CHANGELOG.
+- **api_kit** (`2.0.0` → `3.0.0`): `ApiConfig` is removed; keep endpoint constants in your app.
 - **widget_kit** (`2.0.0` → `3.0.0`): the picker sheet (`PickerSheet*`, `TypeaheadPickerSheet`, `TypeaheadOptionTile`) moved to **picker_sheet_kit**. Add that kit and import `package:picker_sheet_kit/picker_sheet_kit.dart`.
 
 ### Added and changed
+
+- **dev_log_kit** 0.1.0 (new): tester log for internal builds that records HTTP calls, errors and events and masks credentials; see its README.
 
 - **connectivity_kit** 1.0.0 (new): online/offline signal that probes the app's own server first; see its README.
 - **calendar_kit** 1.0.0 (new): month calendar, range selection and date fields; see its README.
@@ -12,6 +16,25 @@
 - **flutter_kits_cli**: `fkit create` writes project-owned wrappers (`primary-button`, `form-field`); the guide's AppButton, text field and toast previews are interactive.
 - **widget_kit**: `AppInputFormatters.email` / `numbersOnly` drop stray characters instead of rejecting the whole edit (email also accepts `+`); `AppTextFormField` leaves tap-outside to Flutter so the paste toolbar works.
 - **quran_madina_kit**: `MadinaPageTurnView` + `MadinaPageTurnController` page-curl reading; the example app is now a reader, the old demo lives at `/technical-demo`.
+
+### Fixed
+
+- **api_kit**: a stale or anonymous 401 no longer logs the user out; queued requests never hang.
+- **otp_kit** (`4.0.1`): resend cooldown after restart, disposed controller, Arabic-Indic digits.
+- **adaptive_kit** (`1.0.1`): 600dp is a tablet in every check.
+- **local_db_kit** (`2.1.0`): an undecryptable database is set aside instead of deleted.
+- **logging_kit** (`0.1.1`): camelCase secrets and string bodies of any length are redacted.
+- **notify_kit** (`1.0.1`): the launch tap is routed; a local init failure no longer blocks FCM.
+- **force_update_gate** (`1.0.1`): an unreachable store is reported instead of doing nothing.
+- **toast_kit** (`1.0.1`): the size transition no longer clips the card shadow.
+- **context_menu_kit** (`2.0.1`): taps under the menu are blocked; keyboard, RTL and screen bounds are respected.
+- **widget_kit** (`3.0.1`): DST date math, disabled text button, snack bar action, closed accordion focus.
+- **picker_sheet_kit**: no longer has a path dependency on widget_kit.
+
+### Repository
+
+- MIT [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Unused source files, client app names and example brand colours removed.
 
 ## [3.0.0] — 2026-11-24
 

@@ -2,7 +2,7 @@
 
 FCM + local notifications behind **one `init()` call**, with unified tap
 routing across foreground / background / terminated states, raw FCM topic
-management, and optional [notify-hub](../../../../backend/notify-hub) device
+management, and optional notify-hub device
 registration with automatic open tracking.
 
 The package is designed to be the **single source of notifications** in the

@@ -289,22 +289,3 @@ lib/core/widgets/
 | `custom_dropdown_menu.dart`   | The widget users interact with. Owns overlay lifecycle and positioning. |
 | `dropdown_panel.dart`         | Renders the visible panel with animation and scroll support.            |
 | `dropdown_item_renderer.dart` | Maps each `CustomDropdownEntry` subtype to its widget representation.   |
-
----
-
-## How to Organize a Widget as a Module
-
-This widget follows the Flutter module pattern documented in detail here:
-
-**[docs/widget-module-guide.md](../../../../../docs/widget-module-guide.md)**
-
-That guide covers:
-
-- When to split a widget into a module
-- Folder and file structure
-- Barrel file rules
-- Dependency direction (no circular imports)
-- Naming conventions
-- Backward compatibility strategy
-- Step-by-step refactoring instructions
-- A quick-reference checklist

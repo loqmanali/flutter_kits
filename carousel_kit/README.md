@@ -25,7 +25,10 @@ configuration required.
 ```yaml
 dependencies:
   carousel_kit:
-    path: ../packages/carousel_kit
+    git:
+      url: https://github.com/loqmanali/flutter_kits.git
+      path: carousel_kit
+      ref: <tag or commit SHA>
 ```
 
 ```dart

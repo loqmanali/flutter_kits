@@ -201,7 +201,7 @@ DOCS.page({
   The kit list, the release tag and the snippets are compiled into the CLI, because
   it runs inside your project and cannot read the monorepo at the time you use it.
   Two generators keep that baked-in copy honest. Run them from
-  <code>packages/flutter_kits_cli</code> after adding a kit or cutting a release:
+  <code>flutter_kits_cli</code> after adding a kit or cutting a release:
 </p>
 
 <pre><code>dart run tool/sync_catalog.dart    # kits + the newest release tag

@@ -13,7 +13,7 @@ dart pub global activate --source git \
 Make sure `~/.pub-cache/bin` is on your `PATH`. While developing the CLI itself:
 
 ```bash
-cd packages/flutter_kits_cli
+cd flutter_kits_cli
 dart pub global activate --source path .
 ```
 
@@ -73,7 +73,7 @@ cannot read the monorepo. Regenerate it from the kits' pubspecs and the newest
 git tag after adding a kit or cutting a release:
 
 ```bash
-cd packages/flutter_kits_cli
+cd flutter_kits_cli
 dart run tool/sync_catalog.dart
 ```
 
@@ -83,11 +83,11 @@ That rewrites `lib/src/catalog.g.dart`. Setup notes live in
 ## Adding a component, snippet or style
 
 Neither is stored as a string here. Each is a real Dart file under
-`packages/docs/lib/` — `snippets/` or `styles/` — where `flutter analyze`
+`docs/lib/` — `snippets/` or `styles/` — where `flutter analyze`
 compiles it against the actual kits. A template that stops matching a kit's API
 fails the build instead of shipping broken.
 
-1. Add `packages/docs/lib/{components,snippets,styles}/<name>.dart` with a
+1. Add `docs/lib/{components,snippets,styles}/<name>.dart` with a
    metadata header:
 
    ```dart
@@ -102,12 +102,12 @@ fails the build instead of shipping broken.
    The directory decides the command: `components/` → `fkit create`,
    `snippets/` → `fkit snippet create`, `styles/` → `fkit style create`.
 
-2. `cd packages/docs && flutter analyze lib` — it must be clean.
-3. `cd packages/flutter_kits_cli && dart run tool/sync_templates.dart`
+2. `cd docs && flutter analyze lib` — it must be clean.
+3. `cd flutter_kits_cli && dart run tool/sync_templates.dart`
 
 ## Tests
 
 ```bash
-cd packages/flutter_kits_cli
+cd flutter_kits_cli
 dart test
 ```

@@ -12,6 +12,11 @@ dependencies:
       ref: v3.0.0   # tag or commit SHA — bump deliberately, per app
 ```
 
+`v3.0.0` does not contain `calendar_kit`, `picker_sheet_kit`,
+`connectivity_kit` or `dev_log_kit`, nor the changes under *Unreleased* in the
+[CHANGELOG](CHANGELOG.md). Until the next release is tagged, pin a commit SHA to
+use them.
+
 While actively developing a kit alongside an app, override locally (keep the
 committed pubspec pointing at git):
 
@@ -45,6 +50,10 @@ dependency_overrides:
 | `connectivity_kit` | Correct online/offline signal: radio (connectivity_plus) + probes of your own server first, request-outcome feed, lifecycle-aware, `ensureReachable`, optional banner widgets |
 | `calendar_kit` | Month calendar with single-date and range selection, tappable date fields, locale-aware weekday and month names |
 | `picker_sheet_kit` | "Pick one item from a list" bottom sheets: draggable scaffold, search header, option rows, server typeahead |
+| `toast_kit` | Queued, deduplicated, themeable toasts with an occlusion-safe auto-dismiss timer |
+| `adaptive_kit` | Phone / tablet / desktop layout: breakpoints, adaptive builder and layout widgets |
+| `dev_log_kit` | Tester log for internal builds: HTTP calls, errors and events, with credentials masked |
+| `flutter_kits_cli` | `fkit`: list and add kits, generate theme, snippet and component files |
 | `selection_kit`, `dropdown_menu_kit`, `context_menu_kit`, `system_ui_kit`, `animation_kit`, `commerce_kit`, `force_update_gate` | Smaller focused kits |
 
 ## Rules
