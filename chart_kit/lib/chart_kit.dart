@@ -1,0 +1,65 @@
+/// Generic, reusable chart toolkit: line, bar, range, pie/donut, radar,
+/// scatter/bubble and candlestick charts, with axes, grid, touch and
+/// tooltips (line charts in four selectable appearances). Values are never
+/// animated.
+library;
+
+export 'src/chart_kit_annotation_labels.dart';
+export 'src/chart_kit_annotations.dart';
+export 'src/chart_kit_appearance.dart';
+export 'src/chart_kit_axes.dart';
+export 'src/chart_kit_axis_label.dart';
+export 'src/chart_kit_axis_titles.dart';
+export 'src/chart_kit_axis_titles_layer.dart';
+export 'src/chart_kit_bar.dart';
+export 'src/chart_kit_bar_chart.dart';
+export 'src/chart_kit_bar_geometry.dart';
+export 'src/chart_kit_bar_group.dart';
+export 'src/chart_kit_bar_painter.dart';
+export 'src/chart_kit_bar_stack.dart';
+export 'src/chart_kit_between_area.dart';
+export 'src/chart_kit_border.dart';
+export 'src/chart_kit_candle_chart.dart';
+export 'src/chart_kit_candle_data.dart';
+export 'src/chart_kit_candle_painter.dart';
+export 'src/chart_kit_candle_style.dart';
+export 'src/chart_kit_day_strip.dart';
+export 'src/chart_kit_grid_painter.dart';
+export 'src/chart_kit_line_chart.dart';
+export 'src/chart_kit_line_painter.dart';
+export 'src/chart_kit_line_series.dart';
+export 'src/chart_kit_line_shape.dart';
+export 'src/chart_kit_look.dart';
+export 'src/chart_kit_motion.dart';
+export 'src/chart_kit_pie_chart.dart';
+export 'src/chart_kit_pie_geometry.dart';
+export 'src/chart_kit_pie_painter.dart';
+export 'src/chart_kit_pie_section.dart';
+export 'src/chart_kit_pie_style.dart';
+export 'src/chart_kit_plot.dart';
+export 'src/chart_kit_plot_layout.dart';
+export 'src/chart_kit_point.dart';
+export 'src/chart_kit_radar_chart.dart';
+export 'src/chart_kit_radar_data_set.dart';
+export 'src/chart_kit_radar_geometry.dart';
+export 'src/chart_kit_radar_painter.dart';
+export 'src/chart_kit_radar_style.dart';
+export 'src/chart_kit_range_chart.dart';
+export 'src/chart_kit_range_painter.dart';
+export 'src/chart_kit_range_series.dart';
+export 'src/chart_kit_scatter_chart.dart';
+export 'src/chart_kit_scatter_index.dart';
+export 'src/chart_kit_scatter_model.dart';
+export 'src/chart_kit_scatter_painter.dart';
+export 'src/chart_kit_scatter_series.dart';
+export 'src/chart_kit_scatter_shape.dart';
+export 'src/chart_kit_scatter_style.dart';
+export 'src/chart_kit_selection_painter.dart';
+export 'src/chart_kit_stop.dart';
+export 'src/chart_kit_theme.dart';
+export 'src/chart_kit_tooltip.dart';
+export 'src/chart_kit_tooltip_layout.dart';
+export 'src/chart_kit_tooltip_style.dart';
+export 'src/chart_kit_touch.dart';
+export 'src/chart_kit_viewport.dart';
+export 'src/chart_kit_viewport_controller.dart';

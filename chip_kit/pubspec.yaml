@@ -1,0 +1,21 @@
+name: chip_kit
+description: >-
+  One Material + InkWell + Semantics chip and a single-choice group built on
+  it, sized by a metrics value object and coloured by the ambient ColorScheme.
+  No state-management dependency.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
