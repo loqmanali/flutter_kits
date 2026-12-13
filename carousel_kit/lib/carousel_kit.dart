@@ -32,9 +32,6 @@ export 'src/config/layout_config.dart';
 export 'src/config/visual_config.dart';
 
 // Models
-// (`carousel_item.dart` already defines ImageCarouselItem and WidgetCarouselItem;
-// the standalone `image_carousel_item.dart`/`widget_carousel_item.dart` files
-// are duplicates kept in src/ for compatibility but not re-exported here.)
 export 'src/models/carousel_item.dart';
 export 'src/models/carousel_overlay.dart';
 export 'src/models/carousel_state.dart';

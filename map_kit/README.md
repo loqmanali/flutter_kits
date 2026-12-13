@@ -174,9 +174,6 @@ Same pattern for `routingServiceProvider`.
   icon) and merging them would just push complexity onto callers. The
   shared part — `latitude`, `longitude`, the `LatLng` conversion — is
   already DRY in practice because both expose the same `latLng` getter.
-- The original modules' `example/` and `examples/` folders are kept in
-  source for reference but excluded from the analyzer (they referenced
-  the old host-app paths).
 - The kit is fully project-agnostic — no `package:<app>/...`
   imports, no host-app coupling. The only configuration surface is
   `MapKitRuntime.use(...)`.
