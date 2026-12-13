@@ -19,3 +19,7 @@ export 'src/theme.dart'
         MadinaTranslateHandler;
 export 'src/webview.dart' show MadinaWebPage, openMadinaWebPage;
 export 'src/widget.dart' show QuranMadinaView;
+
+export 'src/page_turn/madina_page_turn_view.dart' show MadinaPageTurnView;
+export 'src/page_turn/madina_page_turn_controller.dart'
+    show MadinaPageTurnController;

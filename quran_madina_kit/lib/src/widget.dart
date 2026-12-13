@@ -165,6 +165,7 @@ class QuranMadinaView extends StatefulWidget {
     this.inline = MadinaInline.auto,
     this.notitle = false,
     this.loading,
+    this.onRendered,
   });
 
   /// 1-based page number, 1..604.
@@ -203,6 +204,9 @@ class QuranMadinaView extends StatefulWidget {
   /// Shown while the DB and font load.
   final Widget? loading;
 
+  /// Called after the loaded page has painted, for snapshot-based transitions.
+  final VoidCallback? onRendered;
+
   @override
   State<QuranMadinaView> createState() => _QuranMadinaViewState();
 }
@@ -210,6 +214,7 @@ class QuranMadinaView extends StatefulWidget {
 class _QuranMadinaViewState extends State<QuranMadinaView> {
   Future<MadinaDb?>? _ready;
   MadinaConfig? _config;
+  Future<MadinaDb?>? _notified;
 
   /// Boot the DB and font, then pull in the juz' shards this render reads.
   ///
@@ -258,6 +263,14 @@ class _QuranMadinaViewState extends State<QuranMadinaView> {
       builder: (context, snapshot) {
         final db = snapshot.data;
         if (db == null) return widget.loading ?? const SizedBox.shrink();
+        if (snapshot.connectionState == ConnectionState.done &&
+            _notified != _ready) {
+          final rendered = _ready;
+          _notified = rendered;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _ready == rendered) widget.onRendered?.call();
+          });
+        }
         return _build(context, db, scope);
       },
     );

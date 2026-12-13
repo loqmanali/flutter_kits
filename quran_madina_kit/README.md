@@ -298,3 +298,28 @@ Pure Dart, no Flutter widget imports: `models`, `source`, `repository`, `interpo
 Each visual line is **one `Text.rich` with one `TextSpan` per whitespace token**. Words outside a
 `words` selection are painted transparent rather than removed, so the pre-computed Madina
 justification survives untouched — the same trick the web version plays with `visibility:hidden`.
+
+### Paper-curl reader
+
+The `example` app includes the direction-A Arabic reader with a native corner curl,
+light/dark appearance and access to the original technical demo. The same page
+transition is available as an additive component:
+
+```dart
+final turns = MadinaPageTurnController(); // own one per mounted reader
+
+// Inside a bounded area under your existing MadinaScope:
+MadinaPageTurnView(
+  page: currentPage,
+  onPageChanged: (page) => updateCurrentPage(page),
+  controller: turns,
+  paperColor: Theme.of(context).colorScheme.surface,
+  reverseColor: Theme.of(context).colorScheme.surfaceContainerLow,
+)
+// From navigation callbacks: turns.next() / turns.previous().
+```
+
+The caller owns the page number. Pages stop at 1 and 604. The reader preloads the
+adjacent pages, keeps live Quran widgets at rest and uses temporary snapshots
+only during the fold. OS reduced motion uses an immediate page replacement.
+`QuranMadinaView.onRendered` optionally signals that loaded text has painted.
