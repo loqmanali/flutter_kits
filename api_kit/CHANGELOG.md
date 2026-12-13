@@ -7,6 +7,12 @@
 - A throwing `onLogout` or `clearAuthData` no longer leaves requests hanging.
 - Requests queued behind a failed refresh are rejected with their own `requestOptions`.
 
+## 3.0.0
+
+**BREAKING.** `ApiConfig` is removed. It was one app's endpoint table and base
+URL, not part of the kit: keep your own endpoint constants in your app and pass
+the base URL to `ApiKitRuntime.use(baseUrl: …)`.
+
 ## 2.0.0
 
 **BREAKING.** Flutter 3.50 / Dart 3.14 migration (monorepo release 2.1.0).
@@ -42,5 +48,5 @@
 * `ApiClient.post`'s `odooToken:` parameter is renamed `bearerTokenOverride:`.
 * `ApiHelper` no longer depends on Riverpod — pass an `ApiClientResolver`
   function instead.
-* `ApiConfig` (Burger Republic-specific endpoint constants) deliberately
+* `ApiConfig` (app-specific endpoint constants) deliberately
   **stays in the host app** — every project has its own endpoints.

@@ -39,7 +39,6 @@ export 'src/adapters/auth_callbacks.dart';
 export 'src/adapters/auth_token_storage_adapter.dart';
 export 'src/adapters/language_code_provider.dart';
 // Core API surface
-export 'src/api_config.dart';
 export 'src/api_helper.dart';
 export 'src/api_token_type.dart';
 // Errors
