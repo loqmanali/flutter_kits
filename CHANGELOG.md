@@ -6,6 +6,12 @@ release notes.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Kits
+
+- **woocommerce_kit** 0.1.0-dev: Pure-Dart WooCommerce Store API client: catalog, cart, checkout and orders.
+
 ## [4.0.0] — 2026-12-13
 
 The repository's history was restarted at this release: it is the first tag, and

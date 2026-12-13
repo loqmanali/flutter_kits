@@ -8,6 +8,10 @@ import '../content/otp_kit/sections/themes_section.dart';
 import '../content/otp_kit/sections/validation_section.dart';
 import '../content/widget_kit/sections/app_button_section.dart';
 import '../content/widget_kit/sections/overview_section.dart' as widget_kit;
+import '../content/woocommerce_kit/sections/admin_section.dart';
+import '../content/woocommerce_kit/sections/errors_section.dart';
+import '../content/woocommerce_kit/sections/overview_section.dart' as woo_kit;
+import '../content/woocommerce_kit/sections/shopper_section.dart';
 import 'docs_catalog.dart';
 
 /// The complete docs catalog — every kit and every page, in display order.
@@ -19,7 +23,8 @@ final List<KitEntry> catalog = [
   KitEntry(
     slug: 'widget_kit',
     title: 'widget_kit',
-    blurb: 'Buttons, inputs, dialogs, feedback, media, menus, pickers, effects.',
+    blurb:
+        'Buttons, inputs, dialogs, feedback, media, menus, pickers, effects.',
     version: 'v3.0.1',
     icon: Icons.widgets_rounded,
     landing: () => const widget_kit.WidgetKitOverview(),
@@ -36,7 +41,8 @@ final List<KitEntry> catalog = [
   KitEntry(
     slug: 'otp_kit',
     title: 'otp_kit',
-    blurb: 'OTP input: Riverpod state, validation, resend cooldown, theming, RTL.',
+    blurb:
+        'OTP input: Riverpod state, validation, resend cooldown, theming, RTL.',
     version: 'v4.0.1',
     icon: Icons.password_rounded,
     landing: () => const OtpKitOverview(),
@@ -44,7 +50,8 @@ final List<KitEntry> catalog = [
       PageEntry(
         slug: 'text-field',
         title: 'OTPTextField',
-        description: 'The core input — length, input types, obscure, expand, RTL, error.',
+        description:
+            'The core input — length, input types, obscure, expand, RTL, error.',
         build: () => const OtpTextFieldSection(),
       ),
       PageEntry(
@@ -68,8 +75,42 @@ final List<KitEntry> catalog = [
       PageEntry(
         slug: 'programmatic',
         title: 'Programmatic control',
-        description: 'Fill, error, clear, validate via OTPController + selectors.',
+        description:
+            'Fill, error, clear, validate via OTPController + selectors.',
         build: () => const ProgrammaticSection(),
+      ),
+    ],
+  ),
+  // spec: WOO-7
+  KitEntry(
+    slug: 'woocommerce_kit',
+    title: 'woocommerce_kit',
+    blurb:
+        'Pure-Dart WooCommerce client: Store API for shoppers, admin REST API for owners.',
+    version: 'v0.1.0',
+    icon: Icons.shopping_cart_rounded,
+    landing: () => const woo_kit.WooKitOverview(),
+    pages: [
+      PageEntry(
+        slug: 'shopper',
+        title: 'Shopper (Store API)',
+        description:
+            'Catalog, cart kept by Cart-Token, checkout and orders. No keys.',
+        build: () => const WooShopperSection(),
+      ),
+      PageEntry(
+        slug: 'admin',
+        title: 'Admin (wc/v3)',
+        description:
+            'Products, orders, refunds and notes for the store owner or a server.',
+        build: () => const WooAdminSection(),
+      ),
+      PageEntry(
+        slug: 'errors',
+        title: 'Errors',
+        description:
+            'One sealed WooException: network, auth, validation, conflict and more.',
+        build: () => const WooErrorsSection(),
       ),
     ],
   ),
