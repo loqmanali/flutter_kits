@@ -43,6 +43,16 @@ const kCatalog = <Kit>[
     description: 'A flexible, project-agnostic carousel module for Flutter',
   ),
   Kit(
+    name: 'chart_kit',
+    version: '1.0.0',
+    description: 'CustomPainter charts for Flutter: line, bar, range, pie/donut, radar, scatter/bubble and candlestick, with axes, touch, tooltips, zoom and pan',
+  ),
+  Kit(
+    name: 'chip_kit',
+    version: '1.0.0',
+    description: 'One Material + InkWell + Semantics chip and a single-choice group built on it, sized by a metrics value object and coloured by the ambient ColorScheme',
+  ),
+  Kit(
     name: 'commerce_kit',
     version: '2.0.0',
     description: 'A comprehensive, standalone e-commerce module for Flutter applications.',
@@ -88,6 +98,11 @@ const kCatalog = <Kit>[
     description: 'A drop-in Flutter widget that gates your app behind a force-update screen when a newer version is published on the App Store / Play Store',
   ),
   Kit(
+    name: 'google_maps_kit',
+    version: '0.1.0',
+    description: 'A centre-pin location picker and a static map preview over google_maps_flutter',
+  ),
+  Kit(
     name: 'local_db_kit',
     version: '2.1.0',
     description: 'A pluggable, project-agnostic local relational-database kit for Flutter',
@@ -123,14 +138,14 @@ const kCatalog = <Kit>[
     description: 'A comprehensive, high-performance OTP input solution for Flutter',
   ),
   Kit(
+    name: 'photo_kit',
+    version: '1.0.0',
+    description: 'A drop-in photo picker field: a capped grid of thumbnails, a camera/gallery sheet, full-screen preview, and an undo bar with a countdown',
+  ),
+  Kit(
     name: 'picker_sheet_kit',
     version: '1.0.0',
     description: 'A project-agnostic "pick one item from a list" bottom-sheet toolkit for Flutter',
-  ),
-  Kit(
-    name: 'quran_madina_kit',
-    version: '1.0.0',
-    description: 'Renders Quran pages visually identical to the printed Madina Mushaf without images, driven by pre-computed JSON databases',
   ),
   Kit(
     name: 'selection_kit',
@@ -144,7 +159,7 @@ const kCatalog = <Kit>[
   ),
   Kit(
     name: 'storage_kit',
-    version: '2.0.0',
+    version: '3.0.0',
     description: 'A pluggable, project-agnostic key-value storage facade for Flutter',
   ),
   Kit(
