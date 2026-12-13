@@ -6,6 +6,7 @@ analyzer:
     # (CarouselController, ControlledCarousel, carouselIndexProvider) that
     # were never part of the module's public API — kept for reference only.
     - lib/src/examples/**
+    - build/**
 
 linter:
   rules:

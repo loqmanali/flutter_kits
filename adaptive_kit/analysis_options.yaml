@@ -6,6 +6,8 @@ analyzer:
     strict-raw-types: true
   errors:
     use_build_context_synchronously: error
+  exclude:
+    - build/**
 
 linter:
   rules:

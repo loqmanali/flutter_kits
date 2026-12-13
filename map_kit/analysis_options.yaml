@@ -7,6 +7,7 @@ analyzer:
     # package source for reference but excluded from the analyzer.
     - lib/src/picker/examples/**
     - lib/src/tracking/example/**
+    - build/**
 
 linter:
   rules:
