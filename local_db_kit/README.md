@@ -137,6 +137,27 @@ Encryption is **opt-in per database**. Two steps:
 If you request encryption but forget the `hooks:` block, the kit **throws** on
 open rather than silently writing plaintext.
 
+### When a database cannot be decrypted
+
+A lost or changed key, or a plaintext file left from before encryption was
+enabled, does not delete anything. The file and its `-wal`, `-shm` and
+`-journal` files are renamed into `<name>.quarantine-<UTC stamp>/` in the same
+directory, and a fresh, empty database is opened. This is the default.
+
+```dart
+final kept = await LocalDbKit.quarantinedFileCount(options); // 0 = none
+```
+
+- The app decides what to tell the user. Unsynced rows are in the copy, not in
+  the new database, and the copy is only readable with its original key (a
+  plaintext original stays plaintext).
+- Opening never removes a copy. An explicit `LocalDbKit.deleteDatabase(options)`
+  (logout wipe) removes the database, its side files and every copy of that
+  database, leaving other databases alone.
+- Only SQLite's "file is not a database" triggers this. A locked, unreadable or
+  otherwise failing database makes the open throw with every file untouched, as
+  does a rename that fails.
+
 > **Why not `sqlcipher_flutter_libs`?** With `sqlite3` v3 the old runtime
 > `open.overrideFor` mechanism was removed in favour of build hooks, and
 > `sqlcipher_flutter_libs` is obsolete. SQLite3MultipleCiphers is the supported
@@ -289,7 +310,8 @@ final engineProvider = syncEngineProvider(
 ```
 
 > Auto-sync fires on an offline→online **transition**, not at startup. For a
-> launch-time pull, call `syncNow()` yourself when the app starts.
+> launch-time pull, call `syncNow()` yourself when the app starts. The monitor
+> reports the current state first, so starting offline counts as offline.
 
 ## Testing
 
@@ -309,15 +331,17 @@ test('inserts a user', () async {
 });
 ```
 
-The kit itself ships **83 host unit tests** (`flutter test` in the package root)
+The kit itself ships **103 host unit tests** (`flutter test` in the package root)
 covering the outbox, sync engine, conflict resolvers, encryption resolver,
-connectivity monitors, and migration builder — all against in-memory databases.
+connectivity monitors, and migration builder against in-memory databases, and
+undecryptable-file recovery against real files in a temporary directory.
 
 ### Integration tests (device/desktop — real filesystem)
 
-On-disk persistence, encryption at rest, and the path/`path_provider` behaviour
-can't run on the host VM. The example app carries an integration suite for them
-under `example/integration_test/`:
+The host tests already run on-disk encryption against this package's cipher
+build, with `path_provider` faked. The real platform paths, secure storage and
+each platform's native library need a device or desktop run. The example app
+carries an integration suite for them under `example/integration_test/`:
 
 ```bash
 cd example

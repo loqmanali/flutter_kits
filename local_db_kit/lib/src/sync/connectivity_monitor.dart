@@ -37,9 +37,25 @@ class ConnectivityPlusMonitor implements ConnectivityMonitor {
   static bool _isOnline(List<ConnectivityResult> results) =>
       results.any((r) => r != ConnectivityResult.none);
 
+  /// Emits the current state first, then every change. A change that lands
+  /// before the initial check answers wins over it; a failing check leaves the
+  /// stream change-only.
   @override
-  Stream<bool> get onlineChanges =>
-      _connectivity.onConnectivityChanged.map(_isOnline).distinct();
+  Stream<bool> get onlineChanges => Stream<bool>.multi((out) {
+    var changed = false;
+    final sub = _connectivity.onConnectivityChanged.listen(
+      (results) {
+        changed = true;
+        out.add(_isOnline(results));
+      },
+      onError: out.addError,
+      onDone: out.close,
+    );
+    out.onCancel = sub.cancel;
+    isOnline.then((value) {
+      if (!changed && !out.isClosed) out.add(value);
+    }, onError: (Object _) {});
+  }, isBroadcast: true).distinct();
 
   @override
   Future<bool> get isOnline async =>

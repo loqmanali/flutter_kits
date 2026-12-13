@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:local_db_kit/src/encryption/encryption_resolver.dart';
 import 'package:local_db_kit/src/local_db_options.dart';
+import 'package:local_db_kit/src/recovery/set_aside.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -35,6 +36,12 @@ abstract final class LocalDbKit {
   /// run on first query via [LazyDatabase] — not in your database constructor.
   /// The native sqlite work runs on a background isolate so it stays off the UI
   /// thread.
+  ///
+  /// An encrypted database that cannot be decrypted is renamed into a
+  /// `<name>.quarantine-<UTC stamp>` directory beside it and a fresh, empty one
+  /// is opened. Nothing is deleted (only [deleteDatabase] removes the copy);
+  /// see [quarantinedFileCount]. If the rename
+  /// fails the open fails with a [FileSystemException].
   static QueryExecutor openExecutor(LocalDbOptions options) {
     return LazyDatabase(() async {
       final file = await _resolveFile(options);
@@ -47,17 +54,16 @@ abstract final class LocalDbKit {
 
       final passphrase = await EncryptionResolver().resolve(options.encryption);
 
-      // Opening an encrypted database over a file that isn't encrypted with
-      // this key (e.g. a plaintext DB left by a pre-encryption app version, or
-      // a key that was rotated/lost from the keychain) can't be decrypted by
-      // SQLCipher. When encryption is on and a stale file blocks the open,
-      // discard the file and start a fresh encrypted database. Safe because
-      // callers that enable encryption treat this store as a re-syncable
-      // cache, not the source of truth. Probed synchronously here (off the UI
-      // thread already, inside LazyDatabase) so the failure surfaces now, not
-      // on the first real query.
+      // Before any probe or open: a set-aside the last launch did not finish
+      // leaves the main file beside side files it no longer has.
+      finishInterruptedSetAside(file);
+
+      // A file this key cannot decrypt (a plaintext database from before
+      // encryption was enabled, or a key lost from the keychain) is renamed
+      // aside, never deleted, so a fresh database can take its place. Probed
+      // here so the failure surfaces now, not on the first real query.
       if (passphrase != null && file.existsSync()) {
-        _wipeIfUndecryptable(file, passphrase);
+        _setAsideIfUndecryptable(file, options, passphrase);
       }
 
       // Encrypted databases open on the CURRENT isolate, not a background one.
@@ -66,7 +72,7 @@ abstract final class LocalDbKit {
       // native-asset mapping to the bundled SQLite3MultipleCiphers build — so
       // there the connection resolves to a plain SQLite with no cipher support,
       // and the key pragmas throw. Opening here keeps the mc library that the
-      // main isolate (and the wipe probe above) already sees. The open is a
+      // main isolate (and the decryption probe above) already sees. The open is a
       // one-time cost at boot, not per-query, so the UI-thread impact is
       // negligible. Plain (unencrypted) databases keep the background open.
       if (passphrase != null) {
@@ -95,11 +101,52 @@ abstract final class LocalDbKit {
     );
   }
 
-  /// Deletes the on-disk file for [options], if it exists. Useful for "log out
-  /// and wipe local data" flows. The database must be closed first.
-  static Future<void> deleteDatabase(LocalDbOptions options) async {
-    final file = await _resolveFile(options);
-    if (file.existsSync()) await file.delete();
+  /// Wipes everything on disk for [options]: the database file, its `-wal`,
+  /// `-shm` and `-journal` files and every copy set aside as undecryptable.
+  /// Other databases are untouched. Useful for "log out and wipe local data"
+  /// flows. The database must be closed first.
+  static Future<void> deleteDatabase(LocalDbOptions options) async =>
+      wipeDatabase(await _resolveFile(options));
+
+  /// Number of files kept from databases that could not be decrypted (each copy
+  /// is the database file plus any `-wal`, `-shm` and `-journal` beside it).
+  /// Zero means nothing was ever set aside. See [openExecutor].
+  static Future<int> quarantinedFileCount(LocalDbOptions options) async =>
+      setAsideFileCount(await _resolveFile(options));
+
+  /// sqlite's "file is not a database": what an encrypted file answers when the
+  /// key is wrong.
+  static const int _sqliteNotADb = 26;
+
+  /// Sets [file] aside if [passphrase] cannot decrypt it.
+  ///
+  /// Only [_sqliteNotADb] counts. Anything else (locked, unreadable, disk
+  /// error, no cipher support) is rethrown with every file untouched.
+  static void _setAsideIfUndecryptable(
+    File file,
+    LocalDbOptions options,
+    String passphrase,
+  ) {
+    Database? probe;
+    try {
+      // Read-only and immutable: a plain open would delete an unreadable
+      // -journal and remove -wal/-shm on close, destroying the side files the
+      // set-aside copy must keep.
+      probe = sqlite3.open(
+        Uri.file(file.path).replace(query: 'immutable=1').toString(),
+        uri: true,
+        mode: OpenMode.readOnly,
+      );
+      _configureConnection(probe, options, passphrase);
+      // The key is only verified by reading a page.
+      probe.select('PRAGMA user_version;');
+      return;
+    } on SqliteException catch (e) {
+      if (e.resultCode != _sqliteNotADb) rethrow;
+    } finally {
+      probe?.close();
+    }
+    setAside(file);
   }
 
   /// Runs the per-connection setup: applies the encryption key (when present)
@@ -143,40 +190,6 @@ abstract final class LocalDbKit {
     }
 
     return db.select('PRAGMA cipher;').isNotEmpty;
-  }
-
-  /// Probes [file] with [passphrase]; deletes it if it can't be decrypted.
-  ///
-  /// Opens the file directly with sqlite3, applies the SQLCipher key pragmas,
-  /// and runs a trivial read. A wrong key (or a plaintext file) makes that read
-  /// throw — in which case the file is unusable with this key and is removed so
-  /// the caller can start fresh. A clean open is closed again untouched.
-  ///
-  // ponytail: exercised only on a real sqlite3mc build (device/integration
-  // test), not the host VM which has no cipher support — verify in the example
-  // app's integration_test, not a unit test that would silently no-op.
-  static void _wipeIfUndecryptable(File file, String passphrase) {
-    Database? probe;
-    try {
-      probe = sqlite3.open(file.path);
-      final escaped = passphrase.replaceAll("'", "''");
-      probe
-        ..execute("PRAGMA cipher = 'sqlcipher';")
-        ..execute('PRAGMA legacy = 4;')
-        ..execute("PRAGMA key = '$escaped';")
-        // Forces sqlite to read page 1 with the key; throws on a bad key.
-        ..select('PRAGMA user_version;');
-    } catch (_) {
-      try {
-        probe?.close();
-      } catch (_) {
-        // Already dead — nothing to release.
-      }
-      probe = null;
-      file.deleteSync();
-      return;
-    }
-    probe.close();
   }
 
   static Future<File> _resolveFile(LocalDbOptions options) async {

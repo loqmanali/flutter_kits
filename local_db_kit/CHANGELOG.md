@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.1.0
+
+- **Data loss fix.** An encrypted database that cannot be decrypted is no longer
+  deleted. It is renamed, with its `-wal`, `-shm` and `-journal` files, into a
+  `<name>.quarantine-<UTC stamp>` directory and a fresh database is opened. No
+  app change is needed. The move is finished on the next open if interrupted.
+- Only `SQLITE_NOTADB` counts as "cannot be decrypted". Previously any error
+  from the probe (locked, unreadable, no cipher support) deleted the file; those
+  now fail the open with every file untouched.
+- `LocalDbKit.quarantinedFileCount(options)` reports how many files are kept.
+- `LocalDbKit.deleteDatabase(options)` now wipes everything of that database:
+  the file, `-wal`, `-shm`, `-journal` and every set-aside copy. Previously it
+  removed the main file only.
+- `ConnectivityPlusMonitor.onlineChanges` now emits the current state first, so
+  a device that starts offline syncs when the network returns.
+
 ## 2.0.0
 
 **BREAKING.** Flutter 3.50 / Dart 3.14 migration (monorepo release 2.1.0).

@@ -1,9 +1,61 @@
 import 'dart:async';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_db_kit/local_db_kit.dart';
 
+class _FakeConnectivity implements Connectivity {
+  _FakeConnectivity(this.current);
+
+  final Future<List<ConnectivityResult>> current;
+  final changes = StreamController<List<ConnectivityResult>>.broadcast();
+
+  @override
+  Future<List<ConnectivityResult>> checkConnectivity() => current;
+
+  @override
+  Stream<List<ConnectivityResult>> get onConnectivityChanged => changes.stream;
+}
+
 void main() {
+  group('ConnectivityPlusMonitor', () {
+    test('onlineChanges emits the current state, then changes', () async {
+      final fake = _FakeConnectivity(
+        Future.value([ConnectivityResult.none]),
+      );
+      final seen = <bool>[];
+      final sub = ConnectivityPlusMonitor(connectivity: fake)
+          .onlineChanges
+          .listen(seen.add);
+      await Future<void>.delayed(Duration.zero);
+
+      fake.changes.add([ConnectivityResult.wifi]);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(seen, [false, true]);
+      await sub.cancel();
+      await fake.changes.close();
+    });
+
+    test('a change that beats the initial check wins', () async {
+      final check = Completer<List<ConnectivityResult>>();
+      final fake = _FakeConnectivity(check.future);
+      final seen = <bool>[];
+      final sub = ConnectivityPlusMonitor(connectivity: fake)
+          .onlineChanges
+          .listen(seen.add);
+
+      fake.changes.add([ConnectivityResult.wifi]);
+      await Future<void>.delayed(Duration.zero);
+      check.complete([ConnectivityResult.none]);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(seen, [true]);
+      await sub.cancel();
+      await fake.changes.close();
+    });
+  });
+
   group('ManualConnectivityMonitor', () {
     test('reports its initial state', () async {
       final online = ManualConnectivityMonitor(initial: true);
