@@ -216,17 +216,12 @@ class AppButtonSection extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           const Callout(
-            title: 'Out of the box the colours are brand red and orange, not '
-                'your ColorScheme',
-            tone: CalloutTone.warning,
+            title: 'Out of the box the colours come from your ColorScheme',
             child: Text(
-              'AppButtonStyle ships hardcoded defaults — filled is #DC1213, '
-              'filledTonal and fab are #F49B25, elevated sits on an opaque '
-              'white background that stays white in dark mode. They come from '
-              'the app this kit was extracted from, and they do not follow '
-              'Theme.of(context).colorScheme. Register an '
-              'AppButtonThemeExtension before shipping, or every button in the '
-              'app is red.',
+              'With no AppButtonThemeExtension registered, every variant is '
+              'derived from Theme.of(context).colorScheme: filled is primary, '
+              'filledTonal is secondary, in light and dark. Register the '
+              'extension only to override that.',
             ),
           ),
           const SizedBox(height: 16),
@@ -569,7 +564,7 @@ class _CustomColors extends StatelessWidget {
 class _ThemedPreview extends StatelessWidget {
   const _ThemedPreview();
 
-  static const _brand = Color(0xFF104C65);
+  static const _brand = Color(0xFF1565C0);
 
   @override
   Widget build(BuildContext context) {
@@ -583,25 +578,25 @@ class _ThemedPreview extends StatelessWidget {
             filled: AppButtonStyle(
               backgroundColor: _brand,
               foregroundColor: Colors.white,
-              overlayColor: Color(0x14104C65),
+              overlayColor: Color(0x141565C0),
             ),
             filledTonal: AppButtonStyle(
               backgroundColor: Color(0xFFD7E7EE),
               foregroundColor: _brand,
-              overlayColor: Color(0x1A104C65),
+              overlayColor: Color(0x1A1565C0),
             ),
             elevated: defaults.elevated,
             outlined: AppButtonStyle(
               backgroundColor: Color(0x00000000),
               foregroundColor: _brand,
-              overlayColor: Color(0x0F104C65),
+              overlayColor: Color(0x0F1565C0),
               borderColor: _brand,
               borderSide: BorderSide(color: _brand),
             ),
             text: AppButtonStyle(
               backgroundColor: Color(0x00000000),
               foregroundColor: _brand,
-              overlayColor: Color(0x0F104C65),
+              overlayColor: Color(0x0F1565C0),
             ),
             icon: defaults.icon,
             iconFilled: defaults.iconFilled,

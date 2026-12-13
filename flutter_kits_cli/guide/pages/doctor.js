@@ -43,8 +43,8 @@ DOCS.page({
   ! carousel_kit is declared as "^1.1.4". Kits are not on pub.dev —
     use a git dependency, or run "fkit add carousel_kit --force".
   ! widget_kit is installed but no AppButtonThemeExtension was found in
-    lib/. AppButton ignores WidgetKitTheme and falls back to its built-in
-    brand red. Generate one: fkit theme --primary &lt;hex&gt;</code></pre>
+    lib/. AppButton ignores WidgetKitTheme and falls back to
+    your ColorScheme. Generate one: fkit theme --primary &lt;hex&gt;</code></pre>
 
 <p>Every finding names the command that fixes it.</p>
 
@@ -96,10 +96,9 @@ DOCS.page({
 <p>
   The quiet one. doctor scans every <code>.dart</code> file under <code>lib/</code>
   for the text <code>AppButtonThemeExtension</code>. If widget_kit is installed and
-  the extension appears nowhere, every <code>AppButton</code> in the app is using
-  the kit's built-in defaults — filled buttons in <code>#DC1213</code> red, tonal
-  buttons and the FAB in <code>#F49B25</code> orange. Nothing errors. The buttons
-  are simply the wrong colour, and the reason is not visible from any of your code.
+  the extension appears nowhere, every <code>AppButton</code> in the app takes its
+  colours from your <code>ColorScheme</code> and ignores the colours you set on
+  <code>WidgetKitTheme</code>.
 </p>
 <p><strong>Fix:</strong> <code>fkit theme --primary &lt;hex&gt;</code>, then wire the result into your <code>MaterialApp</code>. See <a href="#/theme">Generating a theme</a>.</p>
 

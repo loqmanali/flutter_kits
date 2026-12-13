@@ -71,9 +71,9 @@ about anything the kit needs beyond being installed:</p>
 <pre><code>Added widget_kit 1.2.0
 
   ! widget_kit
-    AppButton reads AppButtonThemeExtension, not WidgetKitTheme, and its
-    defaults are the brand red/orange of the app it was extracted from.
-    Run 'fkit theme' to generate both extensions, or every button ships red.
+    AppButton reads AppButtonThemeExtension, not WidgetKitTheme; without
+    one it takes its colours from your ColorScheme.
+    Run 'fkit theme' to generate both extensions.
 
 ✓ flutter pub get</code></pre>
 
@@ -92,16 +92,15 @@ about anything the kit needs beyond being installed:</p>
 
 <h2>3. Generate the theme</h2>
 <p>
-  Take that warning seriously — it is the single most common surprise with this kit.
   <code>AppButton</code> gets its colours from a theme extension called
-  <code>AppButtonThemeExtension</code>, and its built-in defaults are the brand
-  colours of the app the kit was originally extracted from. Install the kit, put a
-  button on screen, and the button is red.
+  <code>AppButtonThemeExtension</code>. Without one they are derived from your
+  <code>ColorScheme</code>; generate one to drive buttons and the other widgets
+  from a single brand colour.
 </p>
 
 <p>Generate a real one from your own brand colour:</p>
 
-<pre><code>fkit theme --primary 104C65</code></pre>
+<pre><code>fkit theme --primary 1565C0</code></pre>
 
 <pre><code>✓ Created lib/theme/kits_theme.dart
 
@@ -168,7 +167,7 @@ class App extends StatelessWidget {
 <pre><code>flutter run</code></pre>
 
 <p>
-  The button should be your colour. If it is red, the extensions did not reach
+  The button should be your colour. If it is not, the extensions did not reach
   <code>ThemeData</code>. Rather than hunting for it by eye:
 </p>
 

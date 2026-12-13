@@ -75,7 +75,7 @@ DOCS.page({
     <span class="callout-title">This one follows your theme</span>
     <p>
       Unlike <a href="#/widget-kit-app-button">AppButton</a>, which reads only its
-      own extension and ships brand red, <code>AppTextFormField</code> resolves
+      own extension, <code>AppTextFormField</code> resolves
       every colour through <code>WidgetKitTheme</code> and then falls back to
       <code>Theme.of(context).colorScheme</code>. Register nothing at all and it
       already matches your app.
@@ -377,7 +377,7 @@ AppTextFormField(
         inputBorderWidth: 1,
         inputFocusedBorderWidth: 2,
         inputBackgroundColor: Color(0xFFF6F8F9),
-        inputFocusedBorderColor: Color(0xFF104C65),
+        inputFocusedBorderColor: Color(0xFF1565C0),
         inputFontSize: 15,
         inputHintFontSize: 13,
       ),

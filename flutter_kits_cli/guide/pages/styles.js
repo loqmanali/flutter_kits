@@ -129,7 +129,7 @@ import 'theme/styles/feedback_style.dart';
 import 'theme/styles/input_style.dart';
 import 'theme/styles/surface_style.dart';
 
-const brand = Color(0xFF104C65);
+const brand = Color(0xFF1565C0);
 
 ThemeData buildTheme() =&gt; ThemeData.light().copyWith(
       extensions: &lt;ThemeExtension&lt;dynamic&gt;&gt;[
@@ -144,8 +144,8 @@ ThemeData buildTheme() =&gt; ThemeData.light().copyWith(
         appButtonTheme(
           primary: brand,
           onPrimary: Colors.white,
-          tonal: const Color(0xFFDEE6E9),
-          onTonal: const Color(0xFF0D3E53),
+          tonal: const Color(0xFFDEE9F6),
+          onTonal: const Color(0xFF11539D),
         ),
       ],
     );</code></pre>

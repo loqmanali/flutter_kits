@@ -89,10 +89,9 @@ class WidgetKitOverview extends StatelessWidget {
                 tone: CalloutTone.warning,
                 child: Text(
                   'AppButton does not read WidgetKitTheme. Its colours come '
-                  'from AppButtonThemeExtension, and its defaults are the brand '
-                  'red and orange of the app this kit came from — not your '
-                  'ColorScheme. Register that extension too, or every button '
-                  'ships red.',
+                  'from AppButtonThemeExtension, or from your ColorScheme when '
+                  'none is registered. Register that extension too if buttons '
+                  'must match WidgetKitTheme.',
                 ),
               ),
             ],

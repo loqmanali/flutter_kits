@@ -12,7 +12,7 @@
 ///     extensions: const [
 ///       WidgetKitTheme(
 ///         inputBorderRadius: 12,
-///         primaryButtonColor: Color(0xFF104C65),
+///         primaryButtonColor: Color(0xFF1565C0),
 ///       ),
 ///     ],
 ///   ),

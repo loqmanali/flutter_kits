@@ -14,7 +14,7 @@ class ExampleApp extends StatelessWidget {
       title: 'confirm_kit example',
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF104C65),
+        colorSchemeSeed: const Color(0xFF1565C0),
         // App-wide defaults for every confirmation. Anything passed on a
         // single dialog still wins.
         extensions: const [
@@ -28,7 +28,7 @@ class ExampleApp extends StatelessWidget {
       darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
-        colorSchemeSeed: const Color(0xFF104C65),
+        colorSchemeSeed: const Color(0xFF1565C0),
         extensions: const [
           ConfirmKitTheme(borderRadius: 20, actionBorderRadius: 12),
         ],

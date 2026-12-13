@@ -9,9 +9,9 @@
 
 * Initial release as a standalone, project-agnostic package extracted from
   `lib/core/deep_linking`.
-* `DeepLinkKitRuntime` replaces the hardcoded `lekbox` scheme + `lekbox.com`
+* `DeepLinkKitRuntime` replaces the hardcoded app scheme and
   hosts — both are now configurable lists.
-* `RouteParser.isValidLekboxLink` renamed to `RouteParser.isAppLink`.
+* The app-named link check is now `RouteParser.isAppLink`.
 * New `LinkType.custom` case + `LinkData.rawType` field — unknown but
   well-formed link types are surfaced rather than collapsed into `unknown`,
   so apps can route on `rawType` without having to extend the enum.

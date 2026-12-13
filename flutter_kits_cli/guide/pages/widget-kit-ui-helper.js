@@ -284,10 +284,10 @@ if (confirmed ?? false) await deleteAccount();</code></pre>
     <p>
       Cancel is an <code>AppButton</code> with the outlined style, so in a
       project that has not registered an
-      <code>AppButtonThemeExtension</code> it renders in widget_kit's brand red
-      — next to a red confirm button. Generate the button theme
-      (<code>fkit style create app-button</code>) and the dialog looks right for
-      free. See <a href="#/widget-kit-app-button">AppButton</a>.
+      <code>AppButtonThemeExtension</code> it takes the
+      <code>ColorScheme</code>'s primary. Generate the button theme
+      (<code>fkit style create app-button</code>) to change it.
+      See <a href="#/widget-kit-app-button">AppButton</a>.
     </p>
   </div>
 </div>
@@ -510,10 +510,10 @@ UIHelper.showSnackBar(
   yourself, or give the sheet a light background.
 </p>
 
-<h3>The dialog's Cancel button is red</h3>
+<h3>The dialog's Cancel button is not my brand colour</h3>
 <p>
   <code>AppWarningDialog</code> builds it from <code>AppButton</code>, which
-  defaults to widget_kit's brand red until you register an
+  follows your <code>ColorScheme</code> until you register an
   <code>AppButtonThemeExtension</code>. Run
   <code>fkit style create app-button</code>.
 </p>

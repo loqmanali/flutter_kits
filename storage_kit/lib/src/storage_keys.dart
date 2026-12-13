@@ -19,7 +19,7 @@ class StorageKeys {
   static const String hasSeenOnboarding = 'has_seen_onboarding';
   static const String onboardingVersion = 'onboarding_version';
 
-  // Intro / guided setup flow (OMRON-style)
+  // Intro / guided setup flow
   static const String introTermsAccepted = 'intro_terms_accepted';
   static const String introWelcomeSeen = 'intro_welcome_seen';
   static const String introProfileSetupDone = 'intro_profile_setup_done';

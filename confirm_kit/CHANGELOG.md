@@ -9,7 +9,7 @@
 
 ## 1.0.0
 
-- Initial release, generalized from `lekbox`'s `ActionConfirmationDialog`.
+- Initial release, generalized from an app's confirmation dialog.
 - `ConfirmDialog<T>` — icon + title + message + optional content + 1..N actions.
 - `ConfirmIntent` (neutral / primary / destructive / success / warning / info)
   drives the accent color, the default icon and the default confirm label.

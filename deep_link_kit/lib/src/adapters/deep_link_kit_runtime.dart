@@ -1,7 +1,7 @@
 /// Process-wide configuration for deep_link_kit.
 ///
 /// Tells the kit which links belong to your app:
-/// - Which custom URL schemes to accept (e.g. `'lekbox'`, `'myapp'`).
+/// - Which custom URL schemes to accept (e.g. `'myapp'`).
 /// - Which universal-link hosts to accept (e.g. `'example.com'`,
 ///   `'www.example.com'`).
 ///

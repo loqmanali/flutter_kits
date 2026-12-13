@@ -13,8 +13,8 @@ import '../project.dart';
 /// The checks are the mistakes that actually happen: pinning `ref:` to a kit's
 /// own version (there is no such tag, so `pub get` fails), leaving a local
 /// `path:` dependency in a committed pubspec, and using widget_kit without
-/// registering `AppButtonThemeExtension` — which silently ships every button in
-/// the kit's built-in brand red.
+/// registering `AppButtonThemeExtension` — which leaves every button on the
+/// `ColorScheme` fallback.
 class DoctorCommand extends Command<int> {
   DoctorCommand(this._logger);
 
@@ -140,7 +140,7 @@ class DoctorCommand extends Command<int> {
     return [
       'widget_kit is installed but no AppButtonThemeExtension was found in '
           'lib/. AppButton ignores WidgetKitTheme and falls back to its '
-          'built-in brand red. Generate one: fkit theme --primary <hex>',
+          'your ColorScheme. Generate one: fkit theme --primary <hex>',
     ];
   }
 }

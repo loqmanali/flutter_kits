@@ -8,18 +8,17 @@ import '../project.dart';
 
 /// `fkit theme` — generates the theme extensions widget_kit expects.
 ///
-/// Without this file, widget_kit's buttons render in the brand red and orange
-/// of the app the kit was extracted from: `AppButton` reads
-/// `AppButtonThemeExtension`, whose defaults are hardcoded colours, and it
-/// never consults `ColorScheme`. Registering both extensions is the fix, and
-/// writing all ten button styles by hand is the reason nobody does it.
+/// Without this file, `AppButton` colours itself from the `ColorScheme` and
+/// ignores `WidgetKitTheme`. Registering both extensions keeps buttons and the
+/// other widgets on one brand colour, without writing all ten button styles by
+/// hand.
 class ThemeCommand extends Command<int> {
   ThemeCommand(this._logger) {
     argParser
       ..addOption(
         'primary',
         abbr: 'p',
-        help: 'Brand colour as a hex value, e.g. 104C65 or #104C65.',
+        help: 'Brand colour as a hex value, e.g. 1565C0 or #1565C0.',
       )
       ..addOption(
         'output',
@@ -94,12 +93,12 @@ class ThemeCommand extends Command<int> {
     if (!stdin.hasTerminal) {
       throw CliException(
         'No --primary given and no terminal to prompt from.\n'
-        'Usage: fkit theme --primary 104C65',
+        'Usage: fkit theme --primary 1565C0',
       );
     }
     return _logger.prompt(
       'Brand colour (hex):',
-      defaultValue: '104C65',
+      defaultValue: '1565C0',
     );
   }
 
@@ -119,7 +118,7 @@ class ThemeCommand extends Command<int> {
 //   • AppButtonThemeExtension — AppButton's ten styles
 //
 // AppButton reads only the second one. Drop it and every button falls back to
-// widget_kit's built-in brand red.
+// colours derived from your ColorScheme.
 import 'package:material_ui/material_ui.dart';
 import 'package:widget_kit/widget_kit.dart';
 
@@ -224,7 +223,7 @@ class _Rgb {
     }
     if (hex.length != 6 || !RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(hex)) {
       throw CliException(
-        'Could not read "$input" as a colour. Use a hex value like 104C65.',
+        'Could not read "$input" as a colour. Use a hex value like 1565C0.',
       );
     }
     final value = int.parse(hex, radix: 16);

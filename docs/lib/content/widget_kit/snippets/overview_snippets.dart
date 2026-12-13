@@ -35,11 +35,11 @@ MaterialApp(
       // Styling for inputs, dialogs, sheets and spacing.
       WidgetKitTheme(
         inputBorderRadius: 12,
-        primaryButtonColor: Color(0xFF104C65),
+        primaryButtonColor: Color(0xFF1565C0),
       ),
       // Button colours live in their own extension — see the AppButton page.
       AppButtonThemeExtension.fromScheme(
-        ColorScheme.fromSeed(seedColor: Color(0xFF104C65)),
+        ColorScheme.fromSeed(seedColor: Color(0xFF1565C0)),
       ),
     ],
   ),

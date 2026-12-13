@@ -32,7 +32,7 @@ class GalleryApp extends StatelessWidget {
         title: 'widget_kit gallery',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorSchemeSeed: const Color(0xFFDC1213),
+          colorSchemeSeed: const Color(0xFF6750A4),
           useMaterial3: true,
           extensions: const [
             WidgetKitTheme(inputBorderRadius: 12, buttonHeight: 52),

@@ -49,7 +49,7 @@ a MAJOR bump (pre-1.0 kits go to 1.0.0).
 - `widget_kit`: cached_network_image 4, flutter_hooks 0.21.4, toastification 3.2, xml 7.
 - Every other kit's dependencies were raised to the latest that resolves.
 
-### Notes for apps (zone_app)
+### Notes for apps
 
 - Rename widget_kit identifiers as above, move `ThemeData` to material_ui, and
   use `Localization.localizationDelegates` / material_ui's
@@ -89,7 +89,7 @@ Versions:
 
 ## confirm_kit 1.0.0
 
-New kit, generalized from `lekbox`'s `ActionConfirmationDialog` (a hard-coded
+New kit, generalized from an app's confirmation dialog (a hard-coded
 SVG + two buttons + a `isDestructive` bool) into something reusable.
 
 - `ConfirmDialog<T>`: intent-driven accent/icon/label, 1..N `ConfirmAction<T>`s
@@ -138,7 +138,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## showcase_kit 1.0.0
 
 New kit, ported from a coach-marks widget that had been sitting unused in two
-app repos (`cardfiy`, `hayakum_app_v2`) as a near-duplicate copy.
+app repos as a near-duplicate copy.
 
 - `useShowcaseTour(steps)` returns a `ShowcaseController` (`start` / `stop` /
   `isRunning`); the tour is owned by the calling widget and disposed with it.
@@ -238,9 +238,9 @@ source rather than inferred:
 
 - `AppButton` reads `AppButtonThemeExtension` only. `WidgetKitTheme`'s
   `primaryButtonColor` / `buttonBorderRadius` have no effect on it, and its
-  corner radius is a fixed `8.0`. Its built-in colours are brand red and
-  orange rather than the `ColorScheme`, so an app that registers no extension
-  ships red buttons.
+  corner radius is a fixed `8.0`. Its built-in colours are a hardcoded
+  palette rather than the `ColorScheme`, so an app that registers no extension
+  does not get its own colours.
 - `UIHelper.showToast` — and `showSnackBar`, which forwards to it — swallows
   its failure, so with no `ToastificationWrapper` mounted nothing appears and
   nothing is logged. `showSnackBar`'s snackbar-only arguments (`action`,

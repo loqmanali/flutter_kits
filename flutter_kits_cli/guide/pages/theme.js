@@ -44,11 +44,9 @@ DOCS.page({
       <code>8.0</code> unless you pass <code>borderRadius</code> per button.
     </p>
     <p>
-      <strong>Its defaults are hardcoded brand colours, not your ColorScheme.</strong>
-      Filled buttons are <code>#DC1213</code> red, tonal buttons and the FAB are
-      <code>#F49B25</code> orange, and elevated buttons sit on an opaque white that
-      stays white in dark mode. They come from the app widget_kit was extracted
-      from. Nothing warns you; the buttons simply come out red.
+      <strong>Without it the colours come from your ColorScheme.</strong>
+      Filled buttons use <code>primary</code> and tonal buttons
+      <code>secondary</code>, in light and dark.
     </p>
   </div>
 </div>
@@ -63,17 +61,17 @@ DOCS.page({
 
 <h2>Running it</h2>
 
-<pre><code>fkit theme --primary 104C65
-fkit theme -p "#104C65"
+<pre><code>fkit theme --primary 1565C0
+fkit theme -p "#1565C0"
 fkit theme                     # prompts for the colour</code></pre>
 
 <p>
-  The colour is any hex form: <code>104C65</code>, <code>#104C65</code>,
-  <code>0xFF104C65</code>, or the three-digit shorthand <code>1AB</code>. A leading
+  The colour is any hex form: <code>1565C0</code>, <code>#1565C0</code>,
+  <code>0xFF1565C0</code>, or the three-digit shorthand <code>1AB</code>. A leading
   alpha channel is ignored. Anything unparseable stops the command before it writes:
 </p>
 
-<pre><code>Could not read "octarine" as a colour. Use a hex value like 104C65.</code></pre>
+<pre><code>Could not read "octarine" as a colour. Use a hex value like 1565C0.</code></pre>
 
 <h3>Flags</h3>
 
@@ -93,10 +91,10 @@ fkit theme                     # prompts for the colour</code></pre>
   runtime and every value is greppable:
 </p>
 
-<pre><code>const brandPrimary = Color(0xFF104C65);
+<pre><code>const brandPrimary = Color(0xFF1565C0);
 const brandOnPrimary = Color(0xFFFFFFFF);
-const brandTonal = Color(0xFFDEE6E9);
-const brandOnTonal = Color(0xFF0D3E53);
+const brandTonal = Color(0xFFDEE9F6);
+const brandOnTonal = Color(0xFF11539D);
 
 /// Pass to ThemeData.extensions.
 const kitsThemeExtensions = &lt;ThemeExtension&lt;dynamic&gt;&gt;[
@@ -168,7 +166,7 @@ MaterialApp(
   second time into another file and pass each to the matching <code>ThemeData</code>:
 </p>
 
-<pre><code>fkit theme --primary 104C65 -o lib/theme/kits_theme.dart
+<pre><code>fkit theme --primary 1565C0 -o lib/theme/kits_theme.dart
 fkit theme --primary 5FB2D1 -o lib/theme/kits_theme_dark.dart</code></pre>
 
 <p>Then rename the constants in the second file so they do not collide.</p>

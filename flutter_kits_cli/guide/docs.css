@@ -848,14 +848,14 @@ html[dir="rtl"] .ui .num { direction: ltr; unicode-bidi: isolate; }
      _AppButtonState         → the 8.0 corner radius and the 8px icon gap
 
    The colours are the kit's built-in defaults, so these previews show what you
-   get *before* registering AppButtonThemeExtension — brand red and orange.
+   get *before* registering AppButtonThemeExtension — the ColorScheme fallback,
+   drawn here with Material's baseline scheme.
    That is deliberate; it is the page's main warning made visible.
    ══════════════════════════════════════════════════════════════════════ */
 
 /* The stage a preview sits on: Material's own surfaces, so the buttons are
-   seen against what they will actually sit on in an app. The kit's defaults
-   are not theme-aware, so the buttons themselves do NOT change in dark mode —
-   which is exactly how they behave in a real app, elevated included. */
+   seen against what they will actually sit on in an app. The buttons are drawn
+   with the light scheme only. */
 .stage {
   --stage-surface: #ffffff;
   --stage-line:    #e2e8f0;
@@ -896,14 +896,14 @@ html[dir="rtl"] .ui .num { direction: ltr; unicode-bidi: isolate; }
 .ab.fill { display: flex; width: 100%; }
 
 /* the ten styles */
-.ab.filled       { background: #DC1213; color: #fff; }
-.ab.tonal        { background: #F49B25; color: #fff; }
-.ab.elevated     { background: #fff; color: #DC1213; box-shadow: 0 1px 3px rgb(0 0 0 / .28); }
-.ab.outlined     { background: transparent; color: #DC1213; box-shadow: inset 0 0 0 1px #DC1213; }
-.ab.text         { background: transparent; color: #DC1213; }
+.ab.filled       { background: #6750A4; color: #fff; }
+.ab.tonal        { background: #625B71; color: #fff; }
+.ab.elevated     { background: #fff; color: #6750A4; box-shadow: 0 1px 3px rgb(0 0 0 / .28); }
+.ab.outlined     { background: transparent; color: #6750A4; box-shadow: inset 0 0 0 1px #6750A4; }
+.ab.text         { background: transparent; color: #6750A4; }
 .ab.icon         { background: transparent; color: #94A3B8; }
-.ab.icon-filled  { background: #DC1213; color: #fff; }
-.ab.icon-tonal   { background: #F49B25; color: #fff; }
+.ab.icon-filled  { background: #6750A4; color: #fff; }
+.ab.icon-tonal   { background: #625B71; color: #fff; }
 .ab.icon-outlined{ background: transparent; color: #94A3B8; box-shadow: inset 0 0 0 1px #E2E8F0; }
 
 /* icon styles hug and are square — _widthMode returns hug for these */
@@ -930,7 +930,7 @@ html[dir="rtl"] .ui .num { direction: ltr; unicode-bidi: isolate; }
 
 /* FAB — FloatingActionButtonType: regular 56, small 40, large 96 */
 .ab.fab {
-  border-radius: 16px; background: #F49B25; color: #fff;
+  border-radius: 16px; background: #625B71; color: #fff;
   box-shadow: 0 3px 6px rgb(0 0 0 / .28);
   width: 56px; height: 56px; padding-inline: 0;
 }

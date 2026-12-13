@@ -63,9 +63,8 @@ wrote the wrong one.
 - A kit declared as a pub.dev version constraint; these are not published.
 - A local `path:` dependency, which breaks for everyone else once committed.
 - `widget_kit` installed with no `AppButtonThemeExtension` anywhere in `lib/`.
-  `AppButton` does **not** read `WidgetKitTheme`, and its built-in defaults are
-  the brand red and orange of the app the kit was extracted from — so without
-  that extension every button in your app ships red. `fkit theme` fixes it.
+  `AppButton` does **not** read `WidgetKitTheme`; without that extension it
+  takes its colours from your `ColorScheme`. `fkit theme` generates both.
 
 ## Keeping the catalog current
 

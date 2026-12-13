@@ -26,9 +26,9 @@ class Kit {
 /// from pubspecs must never wipe these.
 const kitSetupNotes = <String, String>{
   'widget_kit':
-      'AppButton reads AppButtonThemeExtension, not WidgetKitTheme, and its '
-          'defaults are the brand red/orange of the app it was extracted from. '
-          "Run 'fkit theme' to generate both extensions, or every button ships red.",
+      'AppButton reads AppButtonThemeExtension, not WidgetKitTheme; without '
+          'one it takes its colours from your ColorScheme. '
+          "Run 'fkit theme' to generate both extensions.",
   'otp_kit':
       'Built on hooks_riverpod — wrap your app in a ProviderScope before using it.',
   'notify_kit':

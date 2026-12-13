@@ -19,10 +19,10 @@ import 'package:widget_kit/widget_kit.dart';
 ///   theme: ThemeData.light().copyWith(
 ///     extensions: [
 ///       appButtonTheme(
-///         primary: const Color(0xFF104C65),
+///         primary: const Color(0xFF1565C0),
 ///         onPrimary: Colors.white,
-///         tonal: const Color(0xFFDEE6E9),
-///         onTonal: const Color(0xFF0D3E53),
+///         tonal: const Color(0xFFDEE9F6),
+///         onTonal: const Color(0xFF11539D),
 ///       ),
 ///     ],
 ///   ),

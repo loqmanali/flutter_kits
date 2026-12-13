@@ -14,7 +14,7 @@ import 'widget_kit_tokens.dart';
 ///       WidgetKitTheme(
 ///         inputBorderRadius: 12,
 ///         inputBorderColor: Color(0xFFE0E0E0),
-///         primaryButtonColor: Color(0xFF104C65),
+///         primaryButtonColor: Color(0xFF1565C0),
 ///       ),
 ///     ],
 ///   ),

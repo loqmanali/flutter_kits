@@ -107,17 +107,16 @@ fkit add otp_kit --force</code></pre>
 
 <h2>Theme problems</h2>
 
-<h3>The buttons are red</h3>
+<h3>The buttons are not my brand colour</h3>
 <p>
-  The most common report, and it is not a bug. <code>AppButton</code> reads
-  <code>AppButtonThemeExtension</code>, whose built-in defaults are the brand
-  colours of the app widget_kit came from. Without that extension on your
-  <code>ThemeData</code>, filled buttons are <code>#DC1213</code>.
+  <code>AppButton</code> reads <code>AppButtonThemeExtension</code>, not
+  <code>WidgetKitTheme</code>. Without the extension on your
+  <code>ThemeData</code>, the colours come from your <code>ColorScheme</code>.
 </p>
 <pre><code>fkit theme --primary &lt;hex&gt;</code></pre>
 <p>Then pass <code>extensions: kitsThemeExtensions</code> to your <code>ThemeData</code>.</p>
 
-<h3>The buttons are still red after generating the theme</h3>
+<h3>The buttons did not change after generating the theme</h3>
 <p>Work down this list:</p>
 <ol class="steps">
   <li>

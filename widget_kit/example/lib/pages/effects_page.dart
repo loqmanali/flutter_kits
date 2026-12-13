@@ -23,7 +23,7 @@ class EffectsPage extends StatelessWidget {
               'An animated gradient border that travels around the '
               'child — great for highlighting a focused element.',
           demo: TravelingBorderWidget(
-            borderColor: Color(0xFFDC1213),
+            borderColor: Color(0xFF6750A4),
             borderRadius: 16,
             child: SizedBox(
               width: 160,
@@ -33,7 +33,7 @@ class EffectsPage extends StatelessWidget {
           ),
           code: '''
 TravelingBorderWidget(
-  borderColor: Color(0xFFDC1213),
+  borderColor: Color(0xFF6750A4),
   borderRadius: 16,
   child: MyCard(),
 )''',

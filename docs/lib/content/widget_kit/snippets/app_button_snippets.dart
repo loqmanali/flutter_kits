@@ -191,7 +191,7 @@ const kAppButtonThemeExtension = '''
 // AppButton reads its colours from AppButtonThemeExtension — register one on
 // your ThemeData and every AppButton in the app follows it.
 final defaults = AppButtonThemeExtension.fromScheme(
-  ColorScheme.fromSeed(seedColor: const Color(0xFF104C65)),
+  ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
 );
 
 MaterialApp(
@@ -199,9 +199,9 @@ MaterialApp(
     extensions: [
       AppButtonThemeExtension(
         filled: AppButtonStyle(
-          backgroundColor: Color(0xFF104C65),
+          backgroundColor: Color(0xFF1565C0),
           foregroundColor: Colors.white,
-          overlayColor: Color(0x14104C65),
+          overlayColor: Color(0x141565C0),
         ),
         // The other nine styles are required too; start from the scheme-derived
         // defaults and keep the ones you don't override:

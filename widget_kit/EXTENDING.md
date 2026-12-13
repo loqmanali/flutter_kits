@@ -36,9 +36,9 @@ MaterialApp(
   theme: ThemeData.light().copyWith(
     extensions: const [
       WidgetKitTheme(
-        primaryButtonColor: Color(0xFF104C65),
+        primaryButtonColor: Color(0xFF1565C0),
         dialogBorderRadius: 20,
-        loadingColor: Color(0xFF104C65),
+        loadingColor: Color(0xFF1565C0),
       ),
     ],
   ),

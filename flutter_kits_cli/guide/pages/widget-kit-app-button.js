@@ -77,7 +77,7 @@ DOCS.page({
       font sizes and corner radius are the values in widget_kit's source, not
       approximations. The colours are the kit's <strong>built-in defaults</strong>,
       so what you see is what you get <em>before</em> registering
-      <code>AppButtonThemeExtension</code>: brand red and orange.
+      <code>AppButtonThemeExtension</code>, shown with Material's baseline scheme.
       <a href="#/theme">fkit theme</a> replaces them with yours.
     </p>
   </div>
@@ -577,7 +577,7 @@ AppButton.fab(
   generating it is easier than writing it:
 </p>
 
-<pre><code>fkit theme --primary 104C65</code></pre>
+<pre><code>fkit theme --primary 1565C0</code></pre>
 
 <p>
   That writes <code>lib/theme/kits_theme.dart</code> with both extensions filled
@@ -628,11 +628,11 @@ AppButton.fab(
 
 <h2>Things that go wrong</h2>
 
-<h3>The button is red and I never asked for red</h3>
+<h3>The button is not my brand colour</h3>
 <p>
-  No <code>AppButtonThemeExtension</code> is registered, so the kit's built-in
-  defaults apply. Run <code>fkit theme --primary &lt;hex&gt;</code> and pass the
-  result to <code>ThemeData.extensions</code>.
+  No <code>AppButtonThemeExtension</code> is registered, so the colours come from
+  your <code>ColorScheme</code>. Run <code>fkit theme --primary &lt;hex&gt;</code>
+  and pass the result to <code>ThemeData.extensions</code>.
   <code>fkit doctor</code> reports this too.
 </p>
 

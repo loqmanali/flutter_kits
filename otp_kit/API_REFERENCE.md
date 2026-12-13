@@ -1,6 +1,6 @@
-# OTP Module — API Reference
+# otp_kit — API Reference
 
-Public surface exported from `package:client_app/core/otp_module/otp_module.dart`.
+Public surface exported from `package:otp_kit/otp_kit.dart`.
 
 ---
 

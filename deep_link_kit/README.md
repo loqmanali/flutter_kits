@@ -123,7 +123,7 @@ Out of the box, the parser recognises these types:
 | `profile` | `myapp://profile` |
 | `orders` | `myapp://orders` |
 | `notifications` | `myapp://notifications` |
-| `search` | `myapp://search?query=burger` |
+| `search` | `myapp://search?query=shoes` |
 
 Anything else (e.g. `myapp://settings/2fa`) falls through to
 `LinkType.custom` with the raw type preserved on `LinkData.rawType`:

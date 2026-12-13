@@ -117,7 +117,7 @@ test suite, and widget previews.
   screen auto-submits and you want to suppress duplicate API calls.
 - **Feature-layer `OTPTextField` adapter and `OTPTimerWidget` deleted.**
   Screens import `OTPTextField` and `OTPResendButton` from
-  `package:client_app/core/otp_module/otp_module.dart` directly.
+  `package:otp_kit/otp_kit.dart` directly.
 - **Resend cooldown defaults updated** (industry-standard for SMS OTP):
   - `initialCountdownSeconds`: `59` → `60`
   - `shortCooldownSeconds`: `10` → `60`
@@ -180,8 +180,8 @@ test suite, and widget previews.
 
 | v1 | v2 |
 |---|---|
-| `import '...presentation/widgets/otp_text_field.dart';` | `import 'package:client_app/core/otp_module/otp_module.dart';` |
-| `import '...presentation/widgets/otp_timer_widget.dart';` | `import 'package:client_app/core/otp_module/otp_module.dart';` |
+| `import '...presentation/widgets/otp_text_field.dart';` | `import 'package:otp_kit/otp_kit.dart';` |
+| `import '...presentation/widgets/otp_timer_widget.dart';` | `import 'package:otp_kit/otp_kit.dart';` |
 | `OTPTimerWidget(attempts: n, onResendPressed: ..., onTimerComplete: ...)` | `OTPResendButton(config: ResendCooldownConfig(namespace: ...), labels: ..., onResend: ..., buttonBuilder: ...)` |
 | `OTPVerificationScreen(title, subtitle, phone, onOTPCompleted)` | `OTPVerificationScreen(title, subtitle, namespace, onOTPCompleted, onResend)` |
 

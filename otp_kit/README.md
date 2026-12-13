@@ -1,7 +1,7 @@
-# OTP Module
+# otp_kit
 
 Production-ready OTP (One-Time Password) input + resend cooldown for Flutter.
-Internal module of `client_app` — not published to pub.
+A `flutter_kits` package, consumed as a git dependency; not published to pub.
 
 ## What's in here
 
@@ -18,7 +18,7 @@ Internal module of `client_app` — not published to pub.
 
 Single import for everything:
 ```dart
-import 'package:client_app/core/otp_module/otp_module.dart';
+import 'package:otp_kit/otp_kit.dart';
 ```
 
 ## Quick start

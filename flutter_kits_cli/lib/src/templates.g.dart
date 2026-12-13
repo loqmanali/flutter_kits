@@ -342,9 +342,9 @@ import 'package:widget_kit/widget_kit.dart';
 ///    the navigator. Without it toasts are silently dropped rather than
 ///    throwing, so the bug looks like "toasts don't work".
 ///  * **The theme extensions** — `AppButton` reads `AppButtonThemeExtension`
-///    and nothing else. Leave it out and every button uses widget_kit's
-///    built-in brand red. Run `fkit theme --primary <hex>` to generate a real
-///    one, then swap it in for the defaults below.
+///    and nothing else. Leave it out and every button takes its colours from
+///    the ColorScheme. Run `fkit theme --primary <hex>` to generate one, then
+///    swap it in for the defaults below.
 class App extends StatelessWidget {
   const App({super.key});
 
@@ -366,7 +366,7 @@ class App extends StatelessWidget {
   ThemeData _theme(Brightness brightness) {
     final base = ThemeData(
       brightness: brightness,
-      colorSchemeSeed: const Color(0xFF104C65),
+      colorSchemeSeed: const Color(0xFF1565C0),
       useMaterial3: true,
     );
 
@@ -712,10 +712,10 @@ import 'package:widget_kit/widget_kit.dart';
 ///   theme: ThemeData.light().copyWith(
 ///     extensions: [
 ///       appButtonTheme(
-///         primary: const Color(0xFF104C65),
+///         primary: const Color(0xFF1565C0),
 ///         onPrimary: Colors.white,
-///         tonal: const Color(0xFFDEE6E9),
-///         onTonal: const Color(0xFF0D3E53),
+///         tonal: const Color(0xFFDEE9F6),
+///         onTonal: const Color(0xFF11539D),
 ///       ),
 ///     ],
 ///   ),
