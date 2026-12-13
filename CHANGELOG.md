@@ -8,8 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [4.0.0] — 2026-12-13
 
-The repository's history was restarted at this release: it is the first tag, and
-earlier changes are not listed here.
+Release tags start over at this version: earlier tags were removed, and earlier
+changes are not listed here.
 
 ### Requirements
 
