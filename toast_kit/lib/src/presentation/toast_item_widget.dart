@@ -213,17 +213,19 @@ class _ToastItemWidgetState extends State<ToastItemWidget>
 
     return FadeTransition(
       opacity: _visibility,
-      child: SizeTransition(
-        sizeFactor: _visibility,
-        // Without this, SizeTransition's un-animated (horizontal) axis
-        // takes the full width its parent offers and centers the child in
-        // it — silently overriding whatever start/center/end alignment the
-        // placement chose. `1` makes it hug the child's own width instead.
-        fixedCrossAxisSizeFactor: 1,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 0),
-          child: content,
+      // Not a `SizeTransition`: it clips to the card's rectangle, which cuts
+      // off the card's shadow. An `Align` with a height factor grows and
+      // shrinks the same way without clipping. `widthFactor: 1` keeps the
+      // toast its own width, so the placement's alignment still applies.
+      child: AnimatedBuilder(
+        animation: _visibility,
+        builder: (context, child) => Align(
+          alignment: AlignmentDirectional.centerStart,
+          widthFactor: 1,
+          heightFactor: _visibility.value,
+          child: child,
         ),
+        child: content,
       ),
     );
   }
