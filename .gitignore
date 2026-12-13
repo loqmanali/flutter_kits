@@ -6,3 +6,14 @@ build/
 pubspec_overrides.yaml
 .flutter-plugins-dependencies
 pubspec.lock
+**/test/failures/
+.claude/
+.kilo/
+node_modules/
+coverage/
+*.log
+.env*
+*.jks
+*.keystore
+key.properties
+local.properties
