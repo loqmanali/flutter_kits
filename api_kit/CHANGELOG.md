@@ -1,3 +1,12 @@
+## 2.0.1
+
+### Fixed
+
+- A 401 with no stored token no longer fires `onLogout`.
+- A late 401 for a request sent with an earlier token (or an explicit `Authorization`) is passed to the caller; it no longer refreshes or signs out the current session.
+- A throwing `onLogout` or `clearAuthData` no longer leaves requests hanging.
+- Requests queued behind a failed refresh are rejected with their own `requestOptions`.
+
 ## 2.0.0
 
 **BREAKING.** Flutter 3.50 / Dart 3.14 migration (monorepo release 2.1.0).

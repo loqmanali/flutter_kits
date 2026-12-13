@@ -11,7 +11,9 @@ import '../adapters/api_kit_runtime.dart';
 /// - `tokenStorage` — for reading/saving tokens.
 /// - `onRefreshToken` — to exchange a refresh token (or access token, for
 ///   Sanctum-style flows) for a new access token.
-/// - `onLogout` — invoked when refresh fails or no usable token is stored.
+/// - `onLogout` — invoked when refresh fails. A 401 with no stored token, or
+///   for a request whose Authorization is not the stored one, is only passed
+///   on to the caller.
 /// - `skipUserAuthEndpoints` — paths that must NOT have the user token added.
 /// - `skipRefreshEndpoints` — paths that must NOT trigger refresh on 401.
 ///
@@ -83,15 +85,20 @@ class AuthInterceptor extends Interceptor {
       return handler.next(err);
     }
 
+    final foreign = await _isNotFromThisSession(err.requestOptions);
+
+    // Behind a running refresh a request just waits for its outcome. No await
+    // may come between this check and `_isRefreshing = true` below.
+    if (_isRefreshing) {
+      _pendingRequests.add((options: err.requestOptions, handler: handler));
+      return;
+    }
+    if (foreign) return handler.next(err);
+
     final refresh = ApiKitRuntime.onRefreshToken;
     if (refresh == null) {
       await _handleLogout();
       return handler.next(err);
-    }
-
-    if (_isRefreshing) {
-      _pendingRequests.add((options: err.requestOptions, handler: handler));
-      return;
     }
 
     _isRefreshing = true;
@@ -153,6 +160,23 @@ class AuthInterceptor extends Interceptor {
     }
   }
 
+  /// Whether this 401 says nothing about the stored session: nobody is signed
+  /// in, or the request went out with another Authorization (an earlier token,
+  /// or an explicit per-request one). Such a 401 must not sign anyone out.
+  Future<bool> _isNotFromThisSession(RequestOptions options) async {
+    try {
+      final storage = ApiKitRuntime.tokenStorage;
+      final access = await storage.getAccessToken();
+      if (access != null && access.isNotEmpty) {
+        return options.headers['Authorization'] != 'Bearer $access';
+      }
+      final refresh = await storage.getRefreshToken();
+      return refresh == null || refresh.isEmpty;
+    } catch (_) {
+      return false; // unreadable storage: let the refresh path handle it
+    }
+  }
+
   Future<Response<dynamic>> _retryRequest(
     RequestOptions requestOptions,
   ) async {
@@ -194,13 +218,19 @@ class AuthInterceptor extends Interceptor {
 
   void _rejectPendingRequests(DioException error) {
     for (final request in _pendingRequests) {
-      request.handler.next(error);
+      request.handler.next(error.copyWith(requestOptions: request.options));
     }
     _pendingRequests.clear();
   }
 
+  /// Never throws: a failing callback must not leave this request, or the ones
+  /// queued behind it, waiting forever.
   Future<void> _handleLogout() async {
-    await ApiKitRuntime.tokenStorage.clearAuthData();
-    await ApiKitRuntime.onLogout?.call();
+    try {
+      await ApiKitRuntime.tokenStorage.clearAuthData();
+      await ApiKitRuntime.onLogout?.call();
+    } catch (e) {
+      ApiKitRuntime.logPrint?.call('api_kit: logout failed: $e');
+    }
   }
 }
