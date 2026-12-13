@@ -1,0 +1,19 @@
+name: dev_log_kit_example
+description: Demonstrates dev_log_kit.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dev_log_kit:
+    path: ../
+  dio: ^5.11.0
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

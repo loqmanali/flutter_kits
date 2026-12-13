@@ -1,0 +1,25 @@
+name: dev_log_kit
+description: >-
+  Tester log for internal builds: records HTTP calls (through a Dio adapter),
+  uncaught errors and app events in a bounded in-memory store, masks
+  credentials, and shares the log as a text file. No state-management
+  dependency.
+version: 0.1.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.7
+  dio: ^5.11.0
+  material_ui: ^1.11.1
+  share_plus: ^13.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
