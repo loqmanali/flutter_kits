@@ -15,19 +15,39 @@ DOCS.page({
 <p class="lede">
   A <code>TextFormField</code> with an outlined decoration already built, every
   visual property resolvable from your theme, and validation that runs once the
-  user has actually touched the field. Type in the preview below and then clear
-  it — that is the default <code>onUserInteraction</code> behaviour.
+  user has actually touched the field. The preview below is a real input, and the
+  error appears the way <code>onUserInteraction</code> makes it appear.
 </p>
 
-<div class="ui demo">
+<div class="ui demo" data-play
+     data-head="AppTextFormField(|  labelText: 'Email',|  hintText: 'you@example.com',"
+     data-tail="  onChanged: (value) {},|)">
   <div class="ui-tabs">
     <button data-tab="t1" data-on>Preview</button>
     <button data-tab="k1">Code</button>
   </div>
   <div class="ui-panes">
     <div data-pane="t1" data-on>
+      <div class="controls">
+        <label>Keyboard
+          <select data-prop data-code="keyboardType: TextInputType.$">
+            <option value="emailAddress" selected>emailAddress</option>
+            <option value="text" data-omit>text</option>
+            <option value="phone">phone</option>
+            <option value="number">number</option>
+          </select>
+        </label>
+        <label>Lines
+          <select data-prop data-name="lines" data-code="maxLines: $">
+            <option value="1" data-omit selected>1</option>
+            <option value="4" data-class="multiline">4</option>
+          </select>
+        </label>
+        <label><input type="checkbox" data-prop data-code="obscureText: true" data-disables="lines"> Obscured</label>
+        <label><input type="checkbox" data-prop data-class="disabled" data-code="enabled: false"> Disabled</label>
+      </div>
       <div class="stage">
-        <div class="tf" data-live data-required>
+        <div class="tf" data-live data-required data-target>
           <div class="box">
             <span class="label">Email</span>
             <input type="email" placeholder="you@example.com" aria-label="Email">
@@ -37,15 +57,17 @@ DOCS.page({
       </div>
     </div>
     <div data-pane="k1">
-<pre><code>AppTextFormField(
-  labelText: 'Email',
-  hintText: 'you@example.com',
-  keyboardType: TextInputType.emailAddress,
-  onChanged: (value) =&gt; setState(() =&gt; _email = value),
-)</code></pre>
+      <pre data-out></pre>
     </div>
   </div>
 </div>
+
+<p class="ui-muted">
+  Type in the field, then clear it. The controls drive the snippet under
+  <strong>Code</strong> as well as the preview. <strong>Lines</strong> greys out
+  while <strong>Obscured</strong> is on, because Flutter asserts that an
+  obscured field is single-line.
+</p>
 
 <div class="callout tip">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.4.9 1 .9 1.6v.5h5.2v-.5c0-.6.3-1.2.9-1.6A6 6 0 0012 3z"/></svg>

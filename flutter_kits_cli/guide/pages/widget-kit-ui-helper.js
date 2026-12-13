@@ -342,13 +342,6 @@ if (confirmed ?? false) await deleteAccount();</code></pre>
   type: ToastificationType.success,
 );
 
-UIHelper.showToast(
-  title: 'Could not save',
-  description: 'Check your connection and try again.',
-  type: ToastificationType.error,
-  duration: const Duration(seconds: 4),
-);
-
 // The snackbar entry point maps SnackBarType onto the same toasts.
 UIHelper.showSnackBar(
   context,
@@ -375,6 +368,48 @@ UIHelper.showSnackBar(
       The same is true of <code>showSnackBarMoveToCart</code>, whose
       <code>icon</code> and colour arguments are also inert.
     </p>
+  </div>
+</div>
+
+<h3>Build one</h3>
+<p>Set the options and press <strong>Show toast</strong>.</p>
+
+<div class="ui demo" data-play
+     data-head="UIHelper.showToast(|  title: 'Saved',"
+     data-tail=");">
+  <div class="ui-tabs">
+    <button data-tab="u5" data-on>Preview</button>
+    <button data-tab="v5">Code</button>
+  </div>
+  <div class="ui-panes">
+    <div data-pane="u5" data-on>
+      <div class="controls">
+        <label>Type
+          <select data-prop data-code="type: ToastificationType.$">
+            <option value="success" data-class="success" data-omit selected>success</option>
+            <option value="error" data-class="error">error</option>
+            <option value="warning" data-class="warning">warning</option>
+            <option value="info" data-class="info">info</option>
+          </select>
+        </label>
+        <label>Duration
+          <select data-prop data-code="duration: const Duration(seconds: $)">
+            <option value="2" data-omit selected>2s</option>
+            <option value="4">4s</option>
+          </select>
+        </label>
+        <label><input type="checkbox" data-prop data-code="description: 'Check your connection and try again.'"> Description</label>
+        <label><input type="checkbox" data-prop data-code="closeOnClick: true"> Close on click</label>
+      </div>
+      <div class="stage stack">
+        <button type="button" class="ab sm filled" data-toast-from-play>Show toast</button>
+        <div class="toast-host"></div>
+        <span class="toast" data-target hidden></span>
+      </div>
+    </div>
+    <div data-pane="v5">
+      <pre data-out></pre>
+    </div>
   </div>
 </div>
 

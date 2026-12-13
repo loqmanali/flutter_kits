@@ -1213,3 +1213,12 @@ button.ab.loading { pointer-events: none; }
   width: 10px; height: 10px; border-radius: 50%;
   background: var(--t-primary);
 }
+
+/* The description line inside a playground toast. */
+.toast .t-desc { margin-block-start: .2rem; font-size: .8rem; opacity: .85; }
+/* The playground's template toast is a class carrier, never shown. */
+.toast[hidden] { display: none; }
+
+/* A control ruled out by another reads as unavailable, not broken. */
+.controls label.is-off { opacity: .45; }
+.controls select:disabled { cursor: not-allowed; }

@@ -452,6 +452,20 @@ function wirePlaygrounds() {
     }
 
     const render = () => {
+      // Some options cannot hold at once — Flutter asserts that an obscured
+      // field is single-line, for one. A control may name another it rules
+      // out, so the playground can never emit a combination that throws.
+      for (const c of controls) {
+        const ruled = c.dataset.disables;
+        if (!ruled) continue;
+        for (const other of $$(`[data-name="${ruled}"]`, demo)) {
+          const off = c.type === 'checkbox' ? c.checked : false;
+          other.disabled = off;
+          other.closest('label')?.classList.toggle('is-off', off);
+          if (off) other.selectedIndex = 0;
+        }
+      }
+
       if (vocab.size) target.classList.remove(...vocab);
       const lines = [];
 
@@ -530,7 +544,43 @@ function wireLiveDemos() {
     validate();
   }
 
-  // A trigger that shows a toast, which then dismisses itself.
+  // A playground's trigger: fires a toast wearing whatever the controls
+  // currently say, so the button demonstrates the snippet beside it.
+  for (const trigger of $$('[data-toast-from-play]', el.article)) {
+    const demo = trigger.closest('[data-play]');
+    const target = $('[data-target]', demo);
+    const host = $('.toast-host', demo);
+    if (!target || !host) continue;
+
+    trigger.addEventListener('click', () => {
+      const toast = document.createElement('div');
+      toast.className = target.className.replace('toast', 'toast').trim();
+      toast.removeAttribute('hidden');
+
+      const described = $$('input[data-prop]', demo)
+        .some(c => c.checked && (c.dataset.code || '').startsWith('description'));
+
+      toast.innerHTML =
+        `<span class="dot"></span><span class="grow">` +
+        `<span class="t-title">Saved</span>` +
+        (described ? `<div class="t-desc">Check your connection and try again.</div>` : '') +
+        `</span>`;
+      host.appendChild(toast);
+
+      // Match whichever duration the controls are showing.
+      const seconds = Number(
+        $$('select[data-prop]', demo)
+          .map(s => (s.dataset.code || '').includes('Duration') ? s.value : null)
+          .find(Boolean) ?? 2,
+      );
+      setTimeout(() => {
+        toast.classList.add('leaving');
+        toast.addEventListener('transitionend', () => toast.remove(), { once: true });
+      }, seconds * 1000);
+    });
+  }
+
+  // A plain trigger that shows a toast, which then dismisses itself.
   for (const trigger of $$('[data-toast]', el.article)) {
     trigger.addEventListener('click', () => {
       const host = $('.toast-host', trigger.closest('.stage') || el.article);
