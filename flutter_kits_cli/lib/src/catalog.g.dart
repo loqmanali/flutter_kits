@@ -33,6 +33,11 @@ const kCatalog = <Kit>[
     description: 'A pluggable, project-agnostic API networking layer for Flutter',
   ),
   Kit(
+    name: 'calendar_kit',
+    version: '1.0.0',
+    description: 'A project-agnostic calendar / date-picker toolkit for Flutter',
+  ),
+  Kit(
     name: 'carousel_kit',
     version: '2.0.0',
     description: 'A flexible, project-agnostic carousel module for Flutter',
@@ -46,6 +51,11 @@ const kCatalog = <Kit>[
     name: 'confirm_kit',
     version: '2.0.0',
     description: 'A project-agnostic confirmation-dialog toolkit for Flutter',
+  ),
+  Kit(
+    name: 'connectivity_kit',
+    version: '1.0.0',
+    description: 'A correct online/offline signal for Flutter apps - radio changes (connectivity_plus) plus reachability probes against YOUR server first, lifecycle-…',
   ),
   Kit(
     name: 'context_menu_kit',
@@ -106,6 +116,11 @@ const kCatalog = <Kit>[
     name: 'otp_kit',
     version: '4.0.0',
     description: 'A comprehensive, high-performance OTP input solution for Flutter',
+  ),
+  Kit(
+    name: 'picker_sheet_kit',
+    version: '1.0.0',
+    description: 'A project-agnostic "pick one item from a list" bottom-sheet toolkit for Flutter',
   ),
   Kit(
     name: 'quran_madina_kit',

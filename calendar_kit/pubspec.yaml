@@ -1,0 +1,22 @@
+name: calendar_kit
+description: A project-agnostic calendar / date-picker toolkit for Flutter — a month grid with single-date and range selection, a navigable header, tappable date fields, and locale-aware weekday and month names. Themed entirely from the ambient ColorScheme.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+
+  # Locale-aware weekday and month names. Replaces the hard-coded English
+  # DateFormat('MMMM yyyy') and the seven injected weekday strings.
+  intl: ">=0.18.0 <1.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

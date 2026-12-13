@@ -43,6 +43,8 @@ dependency_overrides:
 | `showcase_kit` | Coach-marks / product tour: spotlight cut-out over any widget, pulsing ring, Skip/Prev/Next bubble, optional auto-play — driven by one hook |
 | `confirm_kit` | Confirmation dialogs/sheets: intents (destructive/success/warning/info), 1..N actions with async loading, custom content, `ConfirmKitTheme` |
 | `connectivity_kit` | Correct online/offline signal: radio (connectivity_plus) + probes of your own server first, request-outcome feed, lifecycle-aware, `ensureReachable`, optional banner widgets |
+| `calendar_kit` | Month calendar with single-date and range selection, tappable date fields, locale-aware weekday and month names |
+| `picker_sheet_kit` | "Pick one item from a list" bottom sheets: draggable scaffold, search header, option rows, server typeahead |
 | `selection_kit`, `dropdown_menu_kit`, `context_menu_kit`, `system_ui_kit`, `animation_kit`, `commerce_kit`, `force_update_gate` | Smaller focused kits |
 
 ## Rules

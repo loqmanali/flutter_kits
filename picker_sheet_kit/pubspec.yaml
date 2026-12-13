@@ -1,0 +1,23 @@
+name: picker_sheet_kit
+description: A project-agnostic "pick one item from a list" bottom-sheet toolkit for Flutter — draggable scaffold, search header, title/section headers, option rows, and a server-typeahead sheet. Themed entirely from the ambient ColorScheme.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+
+  # Only for the title bar's "Clear" action, so the button matches every other
+  # button in a host app that already themes widget_kit.
+  widget_kit:
+    path: ../widget_kit
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
