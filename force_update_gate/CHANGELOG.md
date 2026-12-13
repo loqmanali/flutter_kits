@@ -1,3 +1,10 @@
+## 1.0.1
+
+### Fixed
+
+- The update button no longer does nothing when the store cannot be reached (gate, banner and dialog): the new `ForceUpdateConfig.onStoreUnavailable` is called on an empty or unparseable URL and on a refused or failed launch.
+- `showForceUpdateDialog` stays open in that case.
+
 ## 1.0.0
 
 **BREAKING.** Flutter 3.50 / Dart 3.14 migration (monorepo release 2.1.0).

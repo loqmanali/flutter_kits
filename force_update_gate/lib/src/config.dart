@@ -57,6 +57,7 @@ class ForceUpdateConfig {
     this.onUpdateRequired,
     this.onUpdateDismissed,
     this.onStoreOpened,
+    this.onStoreUnavailable,
   });
 
   /// Strings rendered by the default screen / banner / dialog.
@@ -119,6 +120,11 @@ class ForceUpdateConfig {
   /// Invoked when the user taps the "Update" button (before launch).
   final ForceUpdateCallback? onStoreOpened;
 
+  /// Invoked when "Update" could not reach a store: the policy has no usable
+  /// URL, or the platform refused or failed to open it. The update screen may
+  /// be one the user cannot leave, so say so here and offer another way out.
+  final ForceUpdateCallback? onStoreUnavailable;
+
   ForceUpdateConfig copyWith({
     ForceUpdateLabels? labels,
     bool? allowLater,
@@ -137,6 +143,7 @@ class ForceUpdateConfig {
     ForceUpdateCallback? onUpdateRequired,
     ForceUpdateCallback? onUpdateDismissed,
     ForceUpdateCallback? onStoreOpened,
+    ForceUpdateCallback? onStoreUnavailable,
   }) {
     return ForceUpdateConfig(
       labels: labels ?? this.labels,
@@ -157,6 +164,7 @@ class ForceUpdateConfig {
       onUpdateRequired: onUpdateRequired ?? this.onUpdateRequired,
       onUpdateDismissed: onUpdateDismissed ?? this.onUpdateDismissed,
       onStoreOpened: onStoreOpened ?? this.onStoreOpened,
+      onStoreUnavailable: onStoreUnavailable ?? this.onStoreUnavailable,
     );
   }
 }

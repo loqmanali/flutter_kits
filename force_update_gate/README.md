@@ -140,6 +140,7 @@ ForceUpdateGate(
 | `onUpdateRequired` | `null` | Fires once when the gate decides to show. |
 | `onUpdateDismissed` | `null` | Fires when the user taps Later/Skip. |
 | `onStoreOpened` | `null` | Fires when the user taps Update (before launch). |
+| `onStoreUnavailable` | `null` | Fires when Update cannot reach a store (no usable URL, or the launch is refused or fails). |
 
 ---
 

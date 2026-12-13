@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'actions.dart';
 import 'config.dart';
 import 'default_screen.dart';
 import 'dismissal_store.dart';
 import 'in_app_update_helper.dart';
+import 'open_store.dart';
 import 'policy.dart';
 import 'service.dart';
 
@@ -133,10 +133,7 @@ class _ForceUpdateGateState extends State<ForceUpdateGate>
     );
     if (inAppResult == InAppUpdateResult.started) return;
 
-    if (policy.storeUrl.isEmpty) return;
-    final uri = Uri.tryParse(policy.storeUrl);
-    if (uri == null) return;
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+    await openStorePage(policy, widget.config);
   }
 
   Future<bool> _completeFlexible() async {

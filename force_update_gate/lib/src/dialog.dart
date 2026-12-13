@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'config.dart';
 import 'in_app_update_helper.dart';
+import 'open_store.dart';
 import 'service.dart';
 
 /// Imperative API: runs the version check and shows a Material
@@ -99,12 +99,11 @@ Future<bool> showForceUpdateDialog({
                 mode: config.androidInAppUpdateMode,
                 debugLogging: config.debugLogging,
               );
+              // Unreachable store: stay, so the host's message is not the
+              // route popped below.
               if (result != InAppUpdateResult.started &&
-                  policy.storeUrl.isNotEmpty) {
-                final uri = Uri.tryParse(policy.storeUrl);
-                if (uri != null) {
-                  await launchUrl(uri, mode: LaunchMode.externalApplication);
-                }
+                  !await openStorePage(policy, config)) {
+                return;
               }
               if (context.mounted) Navigator.of(context).pop();
             },
