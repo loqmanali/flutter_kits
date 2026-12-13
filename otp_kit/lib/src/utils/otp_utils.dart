@@ -71,11 +71,10 @@ class OTPUtils {
 
   /// Extract an OTP from a text (e.g. an SMS body).
   ///
-  /// Matches an exact-length run of ASCII digits (`0-9`) **and** Arabic-Indic
-  /// digits (`٠-٩`) that isn't surrounded by other digits — so `1234` is
-  /// matched out of `Your code: 1234.`, but `12345` is correctly skipped
-  /// when `length: 4`. Arabic-Indic digits are normalized to ASCII before
-  /// being returned.
+  /// Matches an exact-length run of ASCII (`0-9`), Arabic-Indic (`٠-٩`) or
+  /// Persian (`۰-۹`) digits that isn't surrounded by other digits — so `1234`
+  /// is matched out of `Your code: 1234.`, but `12345` is correctly skipped
+  /// when `length: 4`. The result is always ASCII.
   ///
   /// Returns `null` when no match is found.
   ///
@@ -87,21 +86,26 @@ class OTPUtils {
   /// // → '4279'
   /// ```
   static String? extractOTPFromText(String text, {int length = 4}) {
-    final pattern = RegExp('(?<![0-9٠-٩])([0-9٠-٩]{$length})(?![0-9٠-٩])');
+    final pattern = RegExp(
+      '(?<![0-9٠-٩۰-۹])[0-9٠-٩۰-۹]{$length}(?![0-9٠-٩۰-۹])',
+    );
     final match = pattern.firstMatch(text);
-    if (match == null) return null;
-    final raw = match.group(1)!;
-    // Normalize Arabic-Indic digits (U+0660..U+0669) to ASCII (0..9).
-    final normalized = StringBuffer();
-    for (final code in raw.codeUnits) {
-      if (code >= 0x0660 && code <= 0x0669) {
-        normalized.writeCharCode(0x30 + (code - 0x0660));
-      } else {
-        normalized.writeCharCode(code);
-      }
-    }
-    return normalized.toString();
+    return match == null ? null : toAsciiDigits(match.group(0)!);
   }
+
+  /// Arabic-Indic (`٠-٩`) and Persian (`۰-۹`) digits as ASCII `0-9`;
+  /// everything else unchanged. One code unit for one, so a text selection
+  /// over the value stays valid.
+  ///
+  /// An Arabic keyboard types these, and a filter that only knows `0-9` would
+  /// silently drop every digit of the code.
+  static String toAsciiDigits(String value) =>
+      value.replaceAllMapped(RegExp('[٠-٩۰-۹]'), (match) {
+        final unit = match.input.codeUnitAt(match.start);
+        return String.fromCharCode(
+          0x30 + unit - (unit >= 0x06F0 ? 0x06F0 : 0x0660),
+        );
+      });
 
   /// Check if OTP format is valid
   ///

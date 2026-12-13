@@ -1,4 +1,5 @@
 import '../models/otp_models.dart';
+import '../utils/otp_utils.dart';
 
 /// Caller-overridable error messages used by [OTPValidator].
 ///
@@ -112,8 +113,10 @@ class OTPValidator {
   }
 
   /// Sanitize input value based on input type
+  ///
+  /// Arabic-Indic and Persian digits are converted to ASCII first.
   static String sanitize(String value, OTPInputType inputType) {
-    return value.split('').where((char) {
+    return OTPUtils.toAsciiDigits(value).split('').where((char) {
       return inputType.isValidCharacter(char);
     }).join();
   }

@@ -258,20 +258,6 @@ class _OTPTextFieldState extends ConsumerState<OTPTextField>
     widget.onCompleted?.call(value);
   }
 
-  List<TextInputFormatter> get _formatters => [
-    switch (_config.inputType) {
-      OTPInputType.numeric => FilteringTextInputFormatter.digitsOnly,
-      OTPInputType.alphabetic => FilteringTextInputFormatter.allow(
-        RegExp('[a-zA-Z]'),
-      ),
-      OTPInputType.alphanumeric => FilteringTextInputFormatter.allow(
-        RegExp('[a-zA-Z0-9]'),
-      ),
-      OTPInputType.any => FilteringTextInputFormatter.deny(RegExp(r'[\n\r]')),
-    },
-    LengthLimitingTextInputFormatter(_config.length),
-  ];
-
   /// Horizontal wiggle for the error shake; returns to 0 at both ends so the
   /// row never rests off-center.
   double get _shakeDx {
@@ -384,7 +370,9 @@ class _OTPTextFieldState extends ConsumerState<OTPTextField>
                       enableInteractiveSelection: false,
                       showCursor: false,
                       autofillHints: const [AutofillHints.oneTimeCode],
-                      inputFormatters: _formatters,
+                      inputFormatters: _config.inputType.inputFormatters(
+                        _config.length,
+                      ),
                       style: const TextStyle(
                         color: Colors.transparent,
                         fontSize: 1,

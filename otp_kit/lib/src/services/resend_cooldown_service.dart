@@ -16,6 +16,7 @@ class ResendCooldownService {
   String _attemptsKey(String namespace) => 'otp.$namespace.attempts';
   String _longCooldownKey(String namespace) =>
       'otp.$namespace.longCooldownEndsAt';
+  String _cooldownKey(String namespace) => 'otp.$namespace.cooldownEndsAt';
 
   Future<int> readAttempts(String namespace) async {
     final prefs = await _ensure();
@@ -28,14 +29,15 @@ class ResendCooldownService {
   }
 
   /// Returns the cooldown end-time if one is currently active, else null.
-  /// An expired cooldown is cleaned up and reported as null.
+  /// An expired cooldown is cleaned up, attempt count included, and reported
+  /// as null: the lockout it enforced is over.
   Future<DateTime?> readLongCooldownEnd(String namespace) async {
     final prefs = await _ensure();
     final millis = prefs.getInt(_longCooldownKey(namespace));
     if (millis == null) return null;
     final endsAt = DateTime.fromMillisecondsSinceEpoch(millis);
     if (endsAt.isBefore(DateTime.now())) {
-      await prefs.remove(_longCooldownKey(namespace));
+      await reset(namespace);
       return null;
     }
     return endsAt;
@@ -49,6 +51,32 @@ class ResendCooldownService {
     );
   }
 
+  /// The end of the *short* between-sends cooldown. Persisted for the same
+  /// reason as the long one: without it, leaving the screen and coming back
+  /// hands the user a fresh countdown. An expired value is cleaned up and
+  /// reported as null.
+  Future<DateTime?> readCooldownEnd(String namespace) async {
+    final prefs = await _ensure();
+    final millis = prefs.getInt(_cooldownKey(namespace));
+    if (millis == null) return null;
+    final endsAt = DateTime.fromMillisecondsSinceEpoch(millis);
+    if (endsAt.isBefore(DateTime.now())) {
+      await prefs.remove(_cooldownKey(namespace));
+      return null;
+    }
+    return endsAt;
+  }
+
+  Future<void> writeCooldownEnd(String namespace, DateTime endsAt) async {
+    final prefs = await _ensure();
+    await prefs.setInt(_cooldownKey(namespace), endsAt.millisecondsSinceEpoch);
+  }
+
+  Future<void> clearCooldown(String namespace) async {
+    final prefs = await _ensure();
+    await prefs.remove(_cooldownKey(namespace));
+  }
+
   Future<void> clearLongCooldown(String namespace) async {
     final prefs = await _ensure();
     await prefs.remove(_longCooldownKey(namespace));
@@ -58,5 +86,6 @@ class ResendCooldownService {
     final prefs = await _ensure();
     await prefs.remove(_attemptsKey(namespace));
     await prefs.remove(_longCooldownKey(namespace));
+    await prefs.remove(_cooldownKey(namespace));
   }
 }

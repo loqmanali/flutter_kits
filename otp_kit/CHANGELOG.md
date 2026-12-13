@@ -2,6 +2,20 @@
 
 All notable changes to the OTP Module will be documented in this file.
 
+## 4.0.1
+
+### Fixed
+
+- An expired long cooldown left the attempt count behind, so the first resend after an app restart locked the user out again.
+- The short between-sends cooldown is now persisted; leaving the screen and coming back no longer starts a fresh countdown.
+- A restored countdown never shows more than its phase lasts (device clock set back), and is rounded up to whole seconds.
+- `clear`, `setValue`, `setError` and `setProcessing` no longer throw after the controller is disposed.
+- Arabic-Indic and Persian digits are converted to ASCII instead of being dropped.
+
+### Added
+
+- `OTPUtils.toAsciiDigits` and `OTPInputType.inputFormatters(length)`.
+
 ## 4.0.0
 
 **BREAKING.** Flutter 3.50 / Dart 3.14 migration (monorepo release 2.1.0).

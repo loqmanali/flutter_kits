@@ -77,12 +77,24 @@ class ResendCooldownNotifier extends Notifier<ResendState> {
   /// Restore persisted long-cooldown / attempts, then start the initial
   /// countdown if we're not already locked out.
   Future<void> _bootstrap() async {
-    final attempts = await _service.readAttempts(config.namespace);
+    // Cooldown first: reading an expired one also clears the attempt count.
     final longEnd = await _service.readLongCooldownEnd(config.namespace);
+    final attempts = await _service.readAttempts(config.namespace);
 
     if (longEnd != null) {
       _phaseEndsAt = longEnd;
       _emit(_buildLong(attempts));
+      _start();
+      return;
+    }
+
+    // A cooldown from a send that already happened outlives this screen.
+    // Without this, leaving and coming back handed the user a brand-new
+    // countdown.
+    final cooldownEnd = await _service.readCooldownEnd(config.namespace);
+    if (cooldownEnd != null) {
+      _phaseEndsAt = cooldownEnd;
+      _emit(_buildShort(attempts));
       _start();
       return;
     }
@@ -100,10 +112,9 @@ class ResendCooldownNotifier extends Notifier<ResendState> {
   }
 
   void _tick() {
-    final endsAt = _phaseEndsAt;
-    if (endsAt == null) return;
-    final remaining = endsAt.difference(DateTime.now()).inSeconds;
+    if (_phaseEndsAt == null) return;
     final current = state;
+    final remaining = _remaining(_phaseSeconds(current));
 
     if (remaining > 0) {
       _emit(_rebuild(current, remaining));
@@ -116,6 +127,7 @@ class ResendCooldownNotifier extends Notifier<ResendState> {
       case ShortCooldownResendState():
         _phaseEndsAt = null;
         _ticker?.cancel();
+        unawaited(_service.clearCooldown(config.namespace));
         _emit(
           IdleResendState(
             attemptsUsed: current.attemptsUsed,
@@ -155,29 +167,50 @@ class ResendCooldownNotifier extends Notifier<ResendState> {
       };
 
   TickingResendState _buildTicking(int attemptsUsed) => TickingResendState(
-        remainingSeconds: _remaining(),
+        remainingSeconds: _remaining(config.initialCountdownSeconds),
         attemptsUsed: attemptsUsed,
         maxAttempts: config.maxAttempts,
       );
 
   ShortCooldownResendState _buildShort(int attemptsUsed) =>
       ShortCooldownResendState(
-        remainingSeconds: _remaining(),
+        remainingSeconds: _remaining(config.shortCooldownSeconds),
         attemptsUsed: attemptsUsed,
         maxAttempts: config.maxAttempts,
       );
 
   LongCooldownResendState _buildLong(int attemptsUsed) =>
       LongCooldownResendState(
-        remainingSeconds: _remaining(),
+        remainingSeconds: _remaining(config.longCooldownSeconds),
         attemptsUsed: attemptsUsed,
         maxAttempts: config.maxAttempts,
       );
 
-  int _remaining() {
+  int _phaseSeconds(ResendState phase) => switch (phase) {
+        LongCooldownResendState() => config.longCooldownSeconds,
+        ShortCooldownResendState() => config.shortCooldownSeconds,
+        TickingResendState() ||
+        IdleResendState() =>
+          config.initialCountdownSeconds,
+      };
+
+  /// Seconds left in a phase that lasts [phaseSeconds], never more.
+  ///
+  /// An end-time further out than a whole phase was worked out under a clock
+  /// that has since been set back; counting down from it would lock the button
+  /// for far longer than the phase. The end is pulled in to one full phase
+  /// from now instead.
+  int _remaining(int phaseSeconds) {
     final endsAt = _phaseEndsAt;
     if (endsAt == null) return 0;
-    return endsAt.difference(DateTime.now()).inSeconds.clamp(0, 1 << 31);
+    final now = DateTime.now();
+    final latest = now.add(Duration(seconds: phaseSeconds));
+    final capped = endsAt.isAfter(latest) ? latest : endsAt;
+    _phaseEndsAt = capped;
+    // Rounded up: a countdown that has just started reads its full length,
+    // not one second short because a few microseconds have passed.
+    final millis = capped.difference(now).inMilliseconds;
+    return ((millis + 999) ~/ 1000).clamp(0, phaseSeconds);
   }
 
   void _emit(ResendState next) {
@@ -201,9 +234,11 @@ class ResendCooldownNotifier extends Notifier<ResendState> {
       _phaseEndsAt = endsAt;
       _emit(_buildLong(newAttempts));
     } else {
-      _phaseEndsAt = DateTime.now().add(
+      final endsAt = DateTime.now().add(
         Duration(seconds: config.shortCooldownSeconds),
       );
+      await _service.writeCooldownEnd(config.namespace, endsAt);
+      _phaseEndsAt = endsAt;
       _emit(_buildShort(newAttempts));
     }
     _start();

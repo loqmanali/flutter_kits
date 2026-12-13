@@ -1,4 +1,7 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../utils/otp_utils.dart';
 
 /// Configuration class for OTP TextField
 ///
@@ -324,6 +327,25 @@ extension OTPInputTypeExtension on OTPInputType {
         return TextInputType.text;
     }
   }
+
+  /// Formatters for a text field holding a code of [length] characters.
+  List<TextInputFormatter> inputFormatters(int length) => [
+    // Before the charset filter, which knows only ASCII digits.
+    TextInputFormatter.withFunction(
+      (_, next) => next.copyWith(text: OTPUtils.toAsciiDigits(next.text)),
+    ),
+    switch (this) {
+      OTPInputType.numeric => FilteringTextInputFormatter.digitsOnly,
+      OTPInputType.alphabetic => FilteringTextInputFormatter.allow(
+        RegExp('[a-zA-Z]'),
+      ),
+      OTPInputType.alphanumeric => FilteringTextInputFormatter.allow(
+        RegExp('[a-zA-Z0-9]'),
+      ),
+      OTPInputType.any => FilteringTextInputFormatter.deny(RegExp(r'[\n\r]')),
+    },
+    LengthLimitingTextInputFormatter(length),
+  ];
 
   /// Validate if character is allowed for this input type
   bool isValidCharacter(String char) {

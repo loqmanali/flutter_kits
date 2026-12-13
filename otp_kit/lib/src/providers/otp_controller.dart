@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../models/otp_models.dart';
+import '../utils/otp_utils.dart';
 import '../validators/otp_validator.dart';
 
 /// OTP Controller using Riverpod 3.0
@@ -35,6 +36,7 @@ class OTPController extends Notifier<OTPState> {
   /// when a user types in a specific OTP field.
   void updateDigit(int index, String value) {
     if (index < 0 || index >= state.digits.length) return;
+    value = OTPUtils.toAsciiDigits(value);
 
     // Validate character based on input type
     if (value.isNotEmpty &&
@@ -98,6 +100,7 @@ class OTPController extends Notifier<OTPState> {
   ///
   /// Useful for paste functionality or auto-fill
   void setValue(String value) {
+    if (!ref.mounted) return;
     // Sanitize input based on input type
     final sanitized = OTPValidator.sanitize(value, config.inputType);
 
@@ -132,6 +135,7 @@ class OTPController extends Notifier<OTPState> {
 
   /// Clear all OTP fields
   void clear() {
+    if (!ref.mounted) return;
     state = OTPState.initial(config.length);
   }
 
@@ -154,7 +158,12 @@ class OTPController extends Notifier<OTPState> {
   }
 
   /// Set error state
+  ///
+  /// [setValue], [setProcessing], [setError] and [clear] may be called after an
+  /// await (a verify request, a clipboard read). By then this autoDispose
+  /// controller may be gone, so they are no-ops once disposed.
   void setError(String errorMessage) {
+    if (!ref.mounted) return;
     // Clear all fields if configured to do so
     if (config.clearOnError) {
       state = OTPState.error(errorMessage, length: config.length);
@@ -192,6 +201,7 @@ class OTPController extends Notifier<OTPState> {
 
   /// Set processing state (e.g., during API verification)
   void setProcessing(bool isProcessing) {
+    if (!ref.mounted) return;
     state = state.copyWith(isProcessing: isProcessing);
   }
 
