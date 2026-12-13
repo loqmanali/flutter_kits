@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Ingredient Drop Animation
+/// Drop In Animation
 ///
-/// Animates an ingredient dropping from above with bounce effect.
-class IngredientDropAnimation extends StatefulWidget {
-  /// The ingredient widget to animate
+/// Animates a widget dropping from above with a bounce effect.
+class DropInAnimation extends StatefulWidget {
+  /// The widget to animate
   final Widget child;
 
   /// Duration of the drop animation
@@ -19,7 +19,7 @@ class IngredientDropAnimation extends StatefulWidget {
   /// Callback when animation completes
   final VoidCallback? onComplete;
 
-  const IngredientDropAnimation({
+  const DropInAnimation({
     super.key,
     required this.child,
     this.duration = const Duration(milliseconds: 500),
@@ -29,11 +29,11 @@ class IngredientDropAnimation extends StatefulWidget {
   });
 
   @override
-  State<IngredientDropAnimation> createState() =>
-      _IngredientDropAnimationState();
+  State<DropInAnimation> createState() =>
+      _DropInAnimationState();
 }
 
-class _IngredientDropAnimationState extends State<IngredientDropAnimation>
+class _DropInAnimationState extends State<DropInAnimation>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _dropAnimation;

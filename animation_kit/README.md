@@ -8,7 +8,7 @@ A comprehensive Flutter animation package that provides reusable animation widge
 - **Animation Providers**: Riverpod-based state management for animations
 - **Staggered Animations**: Built-in support for list and grid staggered animations
 - **Micro-animations**: Small, delightful animations for buttons, cards, and other UI elements
-- **Burger-specific Animations**: Custom animations designed for Burger Republic app
+- **Effects**: Stack drop, drop in, ride across and confetti
 - **Gesture Animations**: Animations triggered by user gestures (tap, swipe, drag)
 - **Lottie Integration**: Support for Lottie animations
 - **Custom Animation Builder**: Create complex multi-step animation sequences
@@ -22,7 +22,10 @@ Add this to your package's `pubspec.yaml`:
 ```yaml
 dependencies:
   animation_kit:
-    path: lib/packages/animation_kit
+    git:
+      url: https://github.com/loqmanali/flutter_kits.git
+      path: animation_kit
+      ref: <tag or commit SHA>
 ```
 
 Then run:
@@ -161,8 +164,7 @@ animation_kit/
 ├── data/               # Data sources and repositories
 ├── domain/              # Use cases and business logic
 ├── presentation/         # Widgets and providers
-├── config/              # Global configuration
-└── examples/            # Example implementations
+└── config/              # Global configuration
 ```
 
 ### Core Layer
@@ -191,7 +193,7 @@ animation_kit/
   - Transitions: Fade, slide, scale, rotation
   - Micro-animations: Pulse, shake, bounce, heartbeat
   - Staggered: List view, grid view
-  - Burger-specific: Custom animations for Burger Republic
+  - Effects: Stack drop, drop in, ride across, confetti
   - Gesture: Tap, swipe, drag
   - Lottie: Lottie animation support
 
@@ -241,14 +243,12 @@ animation_kit/
 | `reverse`    | Animate items from last to first  |
 | `fromCenter` | Animate items from center outward |
 
-## Burger-specific Animations
+## Effects
 
-Animation Kit includes custom animations designed specifically for the Burger Republic app:
-
-- **Burger Stack Animation**: Stack burger ingredients with animation
-- **Ingredient Drop Animation**: Drop ingredients with physics-based animation
-- **Delivery Ride Animation**: Animate delivery vehicle movement
-- **Order Confetti**: Celebrate order completion with confetti
+- **StackDropAnimation**: stack widgets on top of each other, one after another
+- **DropInAnimation**: drop a widget in from above with a bounce
+- **RideAcrossAnimation**: move a widget across the screen with a small bounce
+- **ConfettiAnimation**: falling confetti
 
 ## Examples
 
@@ -256,9 +256,6 @@ See the `examples/` directory for complete examples:
 
 - `basic_animations.dart`: Basic animation usage
 - `staggered_lists.dart`: Staggered list and grid examples
-- `burger_animations.dart`: Burger-specific animations
-- `gesture_animations.dart`: Gesture-triggered animations
-- `animation_sequences.dart`: Multi-step animation sequences
 
 ## Configuration
 
@@ -320,8 +317,4 @@ Contributions are welcome! Please follow these guidelines:
 
 ## License
 
-This package is part of the Burger Republic project.
-
-## Support
-
-For issues, questions, or suggestions, please contact the development team.
+MIT, see the repository's [LICENSE](../LICENSE).

@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Delivery Ride Animation
+/// Ride Across Animation
 ///
-/// Animates a delivery vehicle moving across the screen.
-class DeliveryRideAnimation extends StatefulWidget {
-  /// The delivery vehicle widget
-  final Widget vehicle;
+/// Moves a widget across the screen with a small bounce.
+class RideAcrossAnimation extends StatefulWidget {
+  /// The widget that rides across
+  final Widget child;
 
   /// Duration of the ride animation
   final Duration duration;
@@ -21,9 +21,9 @@ class DeliveryRideAnimation extends StatefulWidget {
   /// Callback when animation completes
   final VoidCallback? onComplete;
 
-  const DeliveryRideAnimation({
+  const RideAcrossAnimation({
     super.key,
-    required this.vehicle,
+    required this.child,
     this.duration = const Duration(seconds: 2),
     this.repeat = false,
     this.autoPlay = true,
@@ -31,10 +31,10 @@ class DeliveryRideAnimation extends StatefulWidget {
   });
 
   @override
-  State<DeliveryRideAnimation> createState() => _DeliveryRideAnimationState();
+  State<RideAcrossAnimation> createState() => _RideAcrossAnimationState();
 }
 
-class _DeliveryRideAnimationState extends State<DeliveryRideAnimation>
+class _RideAcrossAnimationState extends State<RideAcrossAnimation>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _slideAnimation;
@@ -92,7 +92,7 @@ class _DeliveryRideAnimationState extends State<DeliveryRideAnimation>
             _slideAnimation.value * MediaQuery.of(context).size.width / 2,
             -bounce,
           ),
-          child: widget.vehicle,
+          child: widget.child,
         );
       },
     );

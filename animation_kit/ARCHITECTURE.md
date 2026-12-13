@@ -62,11 +62,11 @@ animation_kit/
 │   │   │   ├── staggered_fade_in.dart
 │   │   │   ├── staggered_list_view.dart
 │   │   │   └── staggered_grid_view.dart
-│   │   ├── burger_specific/      # Burger Republic animations
-│   │   │   ├── burger_stack_animation.dart
-│   │   │   ├── ingredient_drop_animation.dart
-│   │   │   ├── delivery_ride_animation.dart
-│   │   │   └── order_confetti.dart
+│   │   ├── effects/              # One-off effects
+│   │   │   ├── stack_drop_animation.dart
+│   │   │   ├── drop_in_animation.dart
+│   │   │   ├── ride_across_animation.dart
+│   │   │   └── confetti_animation.dart
 │   │   ├── gesture/              # Gesture-triggered animations
 │   │   │   ├── tap_animation.dart
 │   │   │   ├── swipe_animation.dart
@@ -86,7 +86,6 @@ animation_kit/
 ├── examples/                        # Example implementations
 │   ├── basic_animations.dart
 │   ├── staggered_lists.dart
-│   ├── burger_animations.dart
 │   ├── gesture_animations.dart
 │   └── animation_sequences.dart
 ├── test/                           # Tests
@@ -187,12 +186,12 @@ The presentation layer contains widgets and providers for UI.
 - **StaggeredListView**: List view with staggered animations
 - **StaggeredGridView**: Grid view with staggered animations
 
-**Burger-specific:**
+**Effects:**
 
-- **BurgerStackAnimation**: Stack burger ingredients with animation
-- **IngredientDropAnimation**: Drop ingredients with physics
-- **DeliveryRideAnimation**: Animate delivery vehicle
-- **OrderConfetti**: Celebrate order completion
+- **StackDropAnimation**: Stack widgets one after another
+- **DropInAnimation**: Drop a widget in with a bounce
+- **RideAcrossAnimation**: Move a widget across the screen
+- **ConfettiAnimation**: Falling confetti
 
 **Gesture:**
 

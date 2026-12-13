@@ -2,10 +2,10 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-/// Order Confetti Animation
+/// Confetti Animation
 ///
-/// Displays confetti animation for order celebrations.
-class OrderConfetti extends StatefulWidget {
+/// Displays falling confetti for celebrations.
+class ConfettiAnimation extends StatefulWidget {
   /// Number of confetti particles
   final int particleCount;
 
@@ -21,7 +21,7 @@ class OrderConfetti extends StatefulWidget {
   /// Callback when animation completes
   final VoidCallback? onComplete;
 
-  const OrderConfetti({
+  const ConfettiAnimation({
     super.key,
     this.particleCount = 50,
     this.duration = const Duration(seconds: 2),
@@ -38,10 +38,10 @@ class OrderConfetti extends StatefulWidget {
   });
 
   @override
-  State<OrderConfetti> createState() => _OrderConfettiState();
+  State<ConfettiAnimation> createState() => _ConfettiAnimationState();
 }
 
-class _OrderConfettiState extends State<OrderConfetti>
+class _ConfettiAnimationState extends State<ConfettiAnimation>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late List<_ConfettiParticle> _particles;

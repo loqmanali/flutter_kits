@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Burger Stack Animation
+/// Stack Drop Animation
 ///
-/// Animates burger ingredients stacking on top of each other.
-class BurgerStackAnimation extends StatefulWidget {
-  /// List of ingredient widgets to stack
-  final List<Widget> ingredients;
+/// Animates widgets stacking on top of each other, one after another.
+class StackDropAnimation extends StatefulWidget {
+  /// The widgets to stack
+  final List<Widget> children;
 
   /// Duration of the stacking animation
   final Duration duration;
 
-  /// Delay between each ingredient
+  /// Delay between each child
   final Duration staggerDelay;
 
   /// Whether to auto-play the animation
@@ -19,9 +19,9 @@ class BurgerStackAnimation extends StatefulWidget {
   /// Callback when animation completes
   final VoidCallback? onComplete;
 
-  const BurgerStackAnimation({
+  const StackDropAnimation({
     super.key,
-    required this.ingredients,
+    required this.children,
     this.duration = const Duration(milliseconds: 300),
     this.staggerDelay = const Duration(milliseconds: 100),
     this.autoPlay = true,
@@ -29,10 +29,10 @@ class BurgerStackAnimation extends StatefulWidget {
   });
 
   @override
-  State<BurgerStackAnimation> createState() => _BurgerStackAnimationState();
+  State<StackDropAnimation> createState() => _StackDropAnimationState();
 }
 
-class _BurgerStackAnimationState extends State<BurgerStackAnimation>
+class _StackDropAnimationState extends State<StackDropAnimation>
     with TickerProviderStateMixin {
   late List<AnimationController> _controllers;
   late List<Animation<double>> _animations;
@@ -48,7 +48,7 @@ class _BurgerStackAnimationState extends State<BurgerStackAnimation>
 
   void _initAnimations() {
     _controllers = List.generate(
-      widget.ingredients.length,
+      widget.children.length,
       (index) => AnimationController(
         vsync: this,
         duration: widget.duration,
@@ -92,7 +92,7 @@ class _BurgerStackAnimationState extends State<BurgerStackAnimation>
   Widget build(BuildContext context) {
     return Stack(
       alignment: Alignment.center,
-      children: List.generate(widget.ingredients.length, (index) {
+      children: List.generate(widget.children.length, (index) {
         return AnimatedBuilder(
           animation: _animations[index],
           builder: (context, child) {
@@ -100,7 +100,7 @@ class _BurgerStackAnimationState extends State<BurgerStackAnimation>
               offset: Offset(0, -50 * (1 - _animations[index].value)),
               child: Opacity(
                 opacity: _animations[index].value,
-                child: widget.ingredients[index],
+                child: widget.children[index],
               ),
             );
           },

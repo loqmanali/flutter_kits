@@ -11,7 +11,7 @@
 /// - **Lottie Integration**: Lottie animation widget with controller
 /// - **Gesture Animations**: Swipe, drag, tap animations
 /// - **Stagger Animations**: Staggered list/grid views
-/// - **Burger Specific**: Burger stack, ingredient drop, confetti, delivery ride
+/// - **Effects**: Stack drop, drop in, confetti, ride across
 /// - **Animation Sequences**: Multi-step animations
 /// - **State Management**: Riverpod providers for animation state
 /// - **Clean Architecture**: Following clean architecture patterns
@@ -68,11 +68,11 @@ export 'domain/usecases/reset_animation_usecase.dart';
 export 'domain/usecases/stop_animation_usecase.dart';
 // Presentation mixins
 export 'presentation/mixins/animation_mixin.dart';
-// Burger specific
-export 'presentation/widgets/burger_specific/burger_stack_animation.dart';
-export 'presentation/widgets/burger_specific/delivery_ride_animation.dart';
-export 'presentation/widgets/burger_specific/ingredient_drop_animation.dart';
-export 'presentation/widgets/burger_specific/order_confetti.dart';
+// Effects
+export 'presentation/widgets/effects/confetti_animation.dart';
+export 'presentation/widgets/effects/drop_in_animation.dart';
+export 'presentation/widgets/effects/ride_across_animation.dart';
+export 'presentation/widgets/effects/stack_drop_animation.dart';
 // Gesture animations
 export 'presentation/widgets/gesture/drag_animation.dart';
 export 'presentation/widgets/gesture/swipe_animation.dart';
