@@ -34,9 +34,10 @@ class WooAdminSection extends StatelessWidget {
           ),
           SizedBox(height: 16),
           Callout(
-            title: 'Not yet tried against a real store',
+            title: 'Tried on a test store only',
             child: Text(
-              'Nothing in this admin client has been tried against a real store.',
+              'Every typed call was tried against a local WooCommerce 10.6.1 '
+              'store on WordPress 7.1.4. Other versions were not tried.',
             ),
           ),
           SizedBox(height: 32),
@@ -52,6 +53,12 @@ class WooAdminSection extends StatelessWidget {
                 'set, so an update leaves the rest alone.',
               ),
               CodeBlock(kAdminOrdersSnippet),
+              WooParagraph(
+                'couponLines replaces the coupons. The other line lists only add '
+                'and change: remove a line item with quantity 0, a fee or '
+                'shipping line with AdminFeeLine.remove or '
+                'AdminShippingLine.remove.',
+              ),
             ],
           ),
           WooSection(
@@ -77,7 +84,8 @@ class WooAdminSection extends StatelessWidget {
             title: 'Rules of the models',
             children: [
               WooBullets([
-                'Prices are the store\'s decimal strings, never a double.',
+                'Prices are the store\'s decimal strings, never a double, '
+                    'except a line item\'s price, which is sent as a number.',
                 'Dates are the strings sent; each has a _gmt twin.',
                 'Every resource model keeps raw, the whole object as sent.',
                 'Resources: products, variations, orders, order notes, refunds, '

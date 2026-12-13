@@ -32,6 +32,8 @@ extension JsonRead on JsonMap {
   /// A plain-text value that may hold HTML entities.
   String text(String key) => unescapeHtml(string(key));
 
+  String? optText(String key) => this[key] == null ? null : text(key);
+
   bool flag(String key) => this[key] == true;
 
   JsonMap? optMap(String key) => switch (this[key]) {

@@ -1,5 +1,6 @@
 // spec: WOO-10, WOO-6
 import 'package:woocommerce_kit/src/core/page.dart';
+import 'package:woocommerce_kit/src/core/slug_segment.dart';
 import 'package:woocommerce_kit/src/store/models/product.dart';
 import 'package:woocommerce_kit/src/store/models/product_query.dart';
 import 'package:woocommerce_kit/src/store/store_client.dart';
@@ -15,8 +16,6 @@ extension ProductsApi on WooStoreClient {
 
   /// Takes a slug as typed or already percent-encoded, as the API sends
   /// non-Latin ones.
-  Future<Product> productBySlug(String slug) => fetch(
-    'products/${Uri.encodeComponent(Uri.decodeComponent(slug))}',
-    Product.fromJson,
-  );
+  Future<Product> productBySlug(String slug) =>
+      fetch('products/${slugSegment(slug)}', Product.fromJson);
 }

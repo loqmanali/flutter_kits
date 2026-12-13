@@ -25,7 +25,14 @@ class CartItem {
       permalink = json.string('permalink'),
       images = json.list('images', ProductImage.fromJson),
       variation = json.list('variation', VariationAttribute.fromJson),
-      itemData = json.maps('item_data'),
+      // A cart sends a list, an order an object keyed by meta id.
+      itemData = switch (json['item_data']) {
+        final JsonMap byId => [
+          for (final entry in byId.values)
+            asJsonMap(entry, 'an entry of "item_data"'),
+        ],
+        _ => json.maps('item_data'),
+      },
       prices = json.object('prices', ProductPrices.fromJson),
       totals = json.object('totals', LineTotals.fromJson),
       catalogVisibility = json.string('catalog_visibility'),

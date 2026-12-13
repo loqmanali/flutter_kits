@@ -82,7 +82,9 @@ class WooShopperSection extends StatelessWidget {
               WooParagraph(
                 'placeOrder sends paymentData to the gateway as it is; each '
                 'gateway defines its own keys. Money is Money(minorUnits, '
-                'currency), never a double.',
+                'currency), never a double. With expectedTotal the kit first '
+                'sends the addresses to the cart and places nothing if the total '
+                'differs.',
               ),
               CodeBlock(kShopperCheckoutSnippet),
               CodeBlock(kShopperOrderSnippet),

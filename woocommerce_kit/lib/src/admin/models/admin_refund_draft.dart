@@ -7,7 +7,8 @@ import 'package:woocommerce_kit/src/admin/models/admin_shipping_line.dart';
 ///
 /// [apiRefund] defaults to true on the server: the payment gateway is then asked
 /// to pay the money back. Stores below WooCommerce 11.1.0 silently drop
-/// [computeTotals] and create a refund of 0.00 from quantities alone.
+/// [computeTotals]: with quantities alone, 10.6.1 creates a refund of no money,
+/// whose `amount` is empty.
 class AdminRefundDraft implements AdminDraft {
   const AdminRefundDraft({
     this.amount,

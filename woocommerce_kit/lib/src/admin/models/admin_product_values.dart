@@ -1,4 +1,5 @@
 import 'package:woocommerce_kit/src/admin/models/admin_draft.dart';
+import 'package:woocommerce_kit/src/core/html_entities.dart';
 import 'package:woocommerce_kit/src/core/json_read.dart';
 
 /// A category, tag or brand of a product, written by its [id].
@@ -7,7 +8,7 @@ class AdminTermRef implements AdminDraft {
 
   AdminTermRef.fromJson(JsonMap json)
     : id = json.optInt('id'),
-      name = json.optString('name'),
+      name = json.optText('name'),
       slug = json.optString('slug');
 
   final int? id;
@@ -36,7 +37,10 @@ class AdminProductAttribute implements AdminDraft {
       position = json.optInt('position'),
       visible = json['visible'] == null ? null : json.flag('visible'),
       variation = json['variation'] == null ? null : json.flag('variation'),
-      options = json['options'] == null ? null : json.strings('options');
+      // wc/v3 sends the names of global terms entity-encoded.
+      options = json['options'] == null
+          ? null
+          : [for (final term in json.strings('options')) unescapeHtml(term)];
 
   final int? id;
   final String? name;
@@ -63,7 +67,7 @@ class AdminAttributeOption implements AdminDraft {
   AdminAttributeOption.fromJson(JsonMap json)
     : id = json.optInt('id'),
       name = json.optString('name'),
-      option = json.optString('option');
+      option = json.optText('option');
 
   final int? id;
   final String? name;

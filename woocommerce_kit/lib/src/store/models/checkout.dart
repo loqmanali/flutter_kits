@@ -9,7 +9,7 @@ class Checkout {
       status = json.string('status'),
       orderKey = json.string('order_key'),
       orderNumber = json.optString('order_number'),
-      customerNote = json.string('customer_note'),
+      customerNote = json.text('customer_note'),
       customerId = json.optInt('customer_id') ?? 0,
       billingAddress = json.object('billing_address', WooAddress.fromJson),
       shippingAddress = json.object('shipping_address', WooAddress.fromJson),

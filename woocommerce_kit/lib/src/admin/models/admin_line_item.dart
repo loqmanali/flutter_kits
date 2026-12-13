@@ -2,6 +2,7 @@ import 'package:woocommerce_kit/src/admin/models/admin_draft.dart';
 import 'package:woocommerce_kit/src/admin/models/admin_meta.dart';
 import 'package:woocommerce_kit/src/core/json_read.dart';
 
+/// To take a line off an order send its [id] with a [quantity] of 0.
 class AdminLineItem implements AdminDraft {
   const AdminLineItem({
     this.id,

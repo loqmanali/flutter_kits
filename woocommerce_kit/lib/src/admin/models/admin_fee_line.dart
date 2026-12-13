@@ -11,7 +11,20 @@ class AdminFeeLine implements AdminDraft {
     this.total,
     this.metaData,
   }) : totalTax = null,
-       taxes = const [];
+       taxes = const [],
+       _remove = false;
+
+  /// Takes the line [id] off the order in `updateOrder`; `feeLines: []` removes
+  /// nothing.
+  const AdminFeeLine.remove(int this.id)
+    : name = null,
+      taxClass = null,
+      taxStatus = null,
+      total = null,
+      metaData = null,
+      totalTax = null,
+      taxes = const [],
+      _remove = true;
 
   AdminFeeLine.fromJson(JsonMap json)
     : id = json.optInt('id'),
@@ -23,8 +36,10 @@ class AdminFeeLine implements AdminDraft {
           ? null
           : json.list('meta_data', AdminMeta.fromJson),
       totalTax = json.optString('total_tax'),
-      taxes = json.maps('taxes');
+      taxes = json.maps('taxes'),
+      _remove = false;
 
+  final bool _remove;
   final int? id;
   final String? name;
   final String? taxClass;
@@ -37,12 +52,15 @@ class AdminFeeLine implements AdminDraft {
   final List<JsonMap> taxes;
 
   @override
-  Map<String, Object?> toJson() => {
-    'id': ?id,
-    'name': ?name,
-    'tax_class': ?taxClass,
-    'tax_status': ?taxStatus,
-    'total': ?total,
-    'meta_data': ?draftListJson(metaData),
-  };
+  Map<String, Object?> toJson() => _remove
+      // A null name is how the server is told to drop the line.
+      ? {'id': id, 'name': null}
+      : {
+          'id': ?id,
+          'name': ?name,
+          'tax_class': ?taxClass,
+          'tax_status': ?taxStatus,
+          'total': ?total,
+          'meta_data': ?draftListJson(metaData),
+        };
 }

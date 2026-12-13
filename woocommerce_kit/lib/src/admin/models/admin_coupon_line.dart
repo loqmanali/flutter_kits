@@ -3,8 +3,9 @@ import 'package:woocommerce_kit/src/admin/models/admin_meta.dart';
 import 'package:woocommerce_kit/src/core/json_read.dart';
 
 class AdminCouponLine implements AdminDraft {
-  const AdminCouponLine({this.id, this.code, this.metaData})
-    : discount = null,
+  const AdminCouponLine({this.code, this.metaData})
+    : id = null,
+      discount = null,
       discountTax = null;
 
   AdminCouponLine.fromJson(JsonMap json)
@@ -16,17 +17,16 @@ class AdminCouponLine implements AdminDraft {
       discount = json.optString('discount'),
       discountTax = json.optString('discount_tax');
 
-  final int? id;
   final String? code;
   final List<AdminMeta>? metaData;
 
-  // Read-only: never sent.
+  // Read-only: never sent. The server refuses a coupon line that has an id.
+  final int? id;
   final String? discount;
   final String? discountTax;
 
   @override
   Map<String, Object?> toJson() => {
-    'id': ?id,
     'code': ?code,
     'meta_data': ?draftListJson(metaData),
   };

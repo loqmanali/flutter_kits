@@ -1,7 +1,8 @@
 import 'package:woocommerce_kit/src/core/json_read.dart';
 
 /// A billing or shipping address. When sent, only the fields that are not null
-/// are included. [email] belongs to billing addresses.
+/// are included. The Store API sends the fields entity-encoded; they are read
+/// decoded. [email] belongs to billing addresses.
 class WooAddress {
   const WooAddress({
     this.firstName,
@@ -18,17 +19,17 @@ class WooAddress {
   });
 
   WooAddress.fromJson(JsonMap json)
-    : firstName = json.optString('first_name'),
-      lastName = json.optString('last_name'),
-      company = json.optString('company'),
-      address1 = json.optString('address_1'),
-      address2 = json.optString('address_2'),
-      city = json.optString('city'),
-      state = json.optString('state'),
-      postcode = json.optString('postcode'),
-      country = json.optString('country'),
-      email = json.optString('email'),
-      phone = json.optString('phone');
+    : firstName = json.optText('first_name'),
+      lastName = json.optText('last_name'),
+      company = json.optText('company'),
+      address1 = json.optText('address_1'),
+      address2 = json.optText('address_2'),
+      city = json.optText('city'),
+      state = json.optText('state'),
+      postcode = json.optText('postcode'),
+      country = json.optText('country'),
+      email = json.optText('email'),
+      phone = json.optText('phone');
 
   final String? firstName;
   final String? lastName;

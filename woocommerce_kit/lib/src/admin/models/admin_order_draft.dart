@@ -6,8 +6,13 @@ import 'package:woocommerce_kit/src/admin/models/admin_meta.dart';
 import 'package:woocommerce_kit/src/admin/models/admin_shipping_line.dart';
 import 'package:woocommerce_kit/src/store/models/address.dart';
 
-/// [createdVia] can only be set on creation. [setPaid] moves the order to
-/// `processing` and reduces stock.
+/// [createdVia] can only be set on creation. [setPaid] marks the order paid and
+/// reduces stock; the gateway decides the status (`processing`, or `completed`
+/// for cash on delivery).
+///
+/// [couponLines] replaces the coupons, so `[]` removes them. The other line lists
+/// only add and change: see `AdminLineItem`, `AdminFeeLine.remove` and
+/// `AdminShippingLine.remove`.
 class AdminOrderDraft implements AdminDraft {
   const AdminOrderDraft({
     this.parentId,

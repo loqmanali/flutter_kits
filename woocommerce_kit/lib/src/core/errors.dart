@@ -50,7 +50,8 @@ final class WooValidationException extends WooException {
   final Map<String, Object?> params;
 }
 
-/// 409: the cart changed under you, or the confirmed total no longer matches.
+/// 409: the cart changed under you, or the confirmed total no longer matches
+/// (then [statusCode] is null when the kit itself noticed it).
 final class WooConflictException extends WooException {
   const WooConflictException(
     super.message, {

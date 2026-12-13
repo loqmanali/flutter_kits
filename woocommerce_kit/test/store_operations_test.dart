@@ -161,7 +161,6 @@ final _cases = <_Case>[
       paymentMethod: 'cod',
       paymentData: {'token': 'abc', 'save': true},
       customerNote: 'Ring twice',
-      expectedTotal: const Money(3240, Currency(code: 'USD', minorUnit: 2)),
     ),
     'POST',
     'checkout',
@@ -174,7 +173,6 @@ final _cases = <_Case>[
         {'key': 'save', 'value': true},
       ],
       'customer_note': 'Ring twice',
-      'expected_total': '3240',
     },
   ),
   (

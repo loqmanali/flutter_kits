@@ -33,10 +33,11 @@ class WooKitOverview extends StatelessWidget {
           ),
           SizedBox(height: 16),
           Callout(
-            title: 'Not yet tried against a real store',
+            title: 'Pre-release',
             child: Text(
-              'Nothing in this kit has been tried against a real store. It is '
-              'pre-release (0.1.0-dev): the API may change.',
+              'Tried only against a local test store (WooCommerce 10.6.1, '
+              'WordPress 7.1.4, no online gateway). It is 0.1.0-dev: the API '
+              'may change.',
             ),
           ),
           SizedBox(height: 32),

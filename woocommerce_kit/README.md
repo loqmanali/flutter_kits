@@ -6,6 +6,11 @@ Pure-Dart WooCommerce client. No Flutter import; the only dependency is `dio`.
 `store.dart` for shopper apps (no keys) and `admin.dart` for the store owner or a
 server (`wc/v3`, consumer key and secret).
 
+Every typed operation was tried against a throwaway local store running
+WooCommerce 10.6.1 on WordPress 7.1.4 (cash on delivery and bank transfer, no
+online gateway, HTTPS faked by a test-only plugin). Other versions were not
+tried; what is said below about "10.6.1" was seen there.
+
 ```yaml
 dependencies:
   woocommerce_kit:
@@ -75,12 +80,19 @@ and no nonce is needed. Implement `CartTokenStore` with secure storage to keep
 the cart across app starts, and `write(null)` on sign-out.
 
 While there is no token yet, await one cart call before starting others, or each
-of them opens its own cart.
+of them opens its own cart. A store refuses a write without a valid token (the
+first call, or after the token expired) and hands out a new one; the kit then
+sends that call once more. An expired token's cart is gone.
 
 ## Payments
 
 `placeOrder` sends `paymentData` to the gateway as it is; each gateway plugin
 defines its own keys. When `paymentResult.redirectUrl` is not empty, open it.
+
+10.6.1 ignores `expected_total`, so with `expectedTotal` the kit first sends the
+addresses to the cart and compares its total, and throws a
+`WooConflictException` without ordering when they differ. A change between those
+two requests is only caught by a store that checks the field itself.
 
 ## Known limits
 
@@ -91,6 +103,10 @@ defines its own keys. When `paymentResult.redirectUrl` is not empty, open it.
   `price_html`, stock availability text, weight or dimensions.
 - Stock status counts of collection data and the checkout `PUT` are not typed.
 - No retry on rate limiting (429).
+- 10.6.1 ignores `ProductQuery.related`, and sends no `summary`,
+  `global_unique_id` or `is_password_protected`: those read as empty or false.
+- The Store API sends addresses and the customer note entity-encoded with curly
+  quotes. The kit decodes the entities; the quotes stay curly.
 - On the web the store must expose `Cart-Token` and the `X-WP-*` headers to your
   origin.
 
@@ -122,13 +138,24 @@ await admin.updateOrder(orders.items.first.id,
 
 - **Keys** go as HTTP Basic. A plain `http` base URL is refused unless
   `allowInsecure: true` (local development; WooCommerce documents OAuth 1.0a over
-  http, so it may still answer 401). The OAuth and query-string key methods are
-  not supported.
-- **Prices** are the store's decimal strings, never a `double`.
+  http, and 10.6.1 answered 401 to Basic over plain http). The OAuth and
+  query-string key methods are not supported.
+- **Prices** are the store's decimal strings, never a `double`. The exception is
+  a line item's `price`, which the store sends as a number (the unit price after
+  discounts, not padded to two decimals).
 - **Updates** send only what the draft sets. Clear a value with `''`, `[]` or `0`.
+  On 10.6.1 `categories: []` leaves the default category, and brands are cleared
+  with `[AdminTermRef(id: 0)]`, not `[]`.
+- **Order lines.** `couponLines` replaces the coupons. The other lists only add
+  and change: remove a line item with `quantity: 0`, a fee or shipping line with
+  `AdminFeeLine.remove(id)` or `AdminShippingLine.remove(id)`.
+- **Paid orders.** `setPaid` gives `processing`, or `completed` for cash on
+  delivery.
 - **Delete** moves products, orders and coupons to the trash unless
   `force: true`; everything else is removed for good, as are batch deletions.
 - **Batches** (up to 100 objects) succeed even when items fail: check `errors`.
+- **Errors by status.** 10.6.1 answers 404 to reading a missing product but 400
+  to updating one, and 500 to a refund larger than what is left.
 - **Dates** on models are the strings sent; each has a `_gmt` twin.
 - Every resource model has `raw`, the whole object. Not typed: order actions, refund
   preview, product duplication, customer downloads; use `request`.

@@ -1,5 +1,6 @@
 // spec: WOO-10, WOO-6
 import 'package:woocommerce_kit/src/core/page.dart';
+import 'package:woocommerce_kit/src/core/slug_segment.dart';
 import 'package:woocommerce_kit/src/store/models/term.dart';
 import 'package:woocommerce_kit/src/store/models/term_query.dart';
 import 'package:woocommerce_kit/src/store/store_client.dart';
@@ -13,8 +14,6 @@ extension BrandsApi on WooStoreClient {
         query: query.toQuery(),
       );
 
-  Future<CatalogTerm> brand(String idOrSlug) => fetch(
-    'products/brands/${Uri.encodeComponent(Uri.decodeComponent(idOrSlug))}',
-    CatalogTerm.fromJson,
-  );
+  Future<CatalogTerm> brand(String idOrSlug) =>
+      fetch('products/brands/${slugSegment(idOrSlug)}', CatalogTerm.fromJson);
 }

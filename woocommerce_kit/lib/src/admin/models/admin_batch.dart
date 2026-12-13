@@ -59,7 +59,12 @@ extension AdminBatchCall on WooAdminClient {
             errors.add(
               AdminBatchError(
                 operation: operation,
-                id: item.optInt('id'),
+                // A variation batch names a refused deletion as
+                // `{id, product_id, force}`.
+                id: switch (item['id']) {
+                  final JsonMap key => key.optInt('id'),
+                  _ => item.optInt('id'),
+                },
                 code: error.string('code'),
                 message: error.text('message'),
               ),
