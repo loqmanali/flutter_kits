@@ -66,7 +66,7 @@ class Adaptive {
   /// True when the tablet layout should be used: a big screen, or a phone
   /// rotated to landscape (where the phone layout usually doesn't fit).
   /// This is what [AdaptiveLayout] branches on.
-  bool get shouldUseTabletLayout => isLandscape || shortestSide > _phoneBreakpoint;
+  bool get shouldUseTabletLayout => isLandscape || shortestSide >= _phoneBreakpoint;
 
   /// Alias kept for call-site readability: `isLandscapeOrTablet` reads better
   /// in feature code than `shouldUseTabletLayout`.

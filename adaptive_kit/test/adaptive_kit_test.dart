@@ -39,6 +39,13 @@ void main() {
       expect(Adaptive.i.isDesktop, isTrue);
     });
 
+    test('a shortest side of exactly 600 is a tablet everywhere', () {
+      Adaptive.i.update(
+          width: 600, height: 960, orientation: Orientation.portrait);
+      expect(Adaptive.i.isTablet, isTrue);
+      expect(Adaptive.i.shouldUseTabletLayout, isTrue);
+    });
+
     test('phone landscape uses the tablet layout', () {
       Adaptive.i.update(width: 844, height: 390, orientation: Orientation.landscape);
       expect(Adaptive.i.isPhone, isTrue);
