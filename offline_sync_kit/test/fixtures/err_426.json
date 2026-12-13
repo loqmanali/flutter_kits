@@ -1,0 +1,22 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "pull",
+        "query": {
+            "entity": "notes"
+        },
+        "headers": {
+            "X-Sync-Contract": "99"
+        }
+    },
+    "response": {
+        "status": 426,
+        "body": {
+            "success": false,
+            "message": "The sync protocol version this app uses is not supported by the server. Update the app or try again later.",
+            "errors": {
+                "code": "unsupported_contract"
+            }
+        }
+    }
+}

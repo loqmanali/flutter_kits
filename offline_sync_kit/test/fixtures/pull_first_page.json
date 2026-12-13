@@ -1,0 +1,39 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "pull",
+        "query": {
+            "entity": "notes",
+            "limit": 2
+        },
+        "headers": {}
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "message": "Sync data ready.",
+            "data": {
+                "entity": "notes",
+                "changes": [
+                    {
+                        "id": 1,
+                        "title": "note 1",
+                        "row_version": "0",
+                        "updated_at": "2026-12-01T10:00:00.000000Z"
+                    },
+                    {
+                        "id": 2,
+                        "title": "note 2",
+                        "row_version": "0",
+                        "updated_at": "2026-12-01T10:00:01.000000Z"
+                    }
+                ],
+                "deleted": [],
+                "next_cursor": "djI6MTc5NjExOTIwMToyOjA6MTc5NjExOTUwMA",
+                "has_more": true,
+                "server_time": "2026-12-01T10:05:00.000000Z"
+            }
+        }
+    }
+}

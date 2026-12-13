@@ -1,0 +1,28 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "scope",
+        "query": {
+            "entity": "notes"
+        },
+        "headers": {}
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "message": "Mobile sync scope manifest.",
+            "data": {
+                "entity": "notes",
+                "scope_revision": "3bd482e70bc1c8b6b9b9965d50326c5dce3cb8cfb2a312baff1bd2b113caa0ab",
+                "ids": [
+                    1,
+                    2,
+                    3
+                ],
+                "count": 3,
+                "server_time": "2026-12-01T10:05:00.000000Z"
+            }
+        }
+    }
+}

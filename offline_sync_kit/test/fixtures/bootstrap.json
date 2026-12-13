@@ -1,0 +1,41 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "bootstrap",
+        "query": {},
+        "headers": {}
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "server_time": "2026-12-01T10:05:00.000000Z",
+                "enabled_modules": [
+                    "notes"
+                ],
+                "contract_version": 1,
+                "datasets": {
+                    "notes": {
+                        "readable": true,
+                        "writable": false,
+                        "scoped": true,
+                        "schema": "sha1:62608d5a37a3c2546bcc075b873c7ec764822969"
+                    }
+                },
+                "feature_flags": {
+                    "offline_sync_enabled": true
+                },
+                "sync_config": {
+                    "batch_size": 100,
+                    "pull_batch_size": 100,
+                    "pull_min_interval_seconds": 30,
+                    "cursor_ttl_days": 30
+                },
+                "cursors": {
+                    "notes": "djI6MDowOjA6MA"
+                }
+            }
+        }
+    }
+}

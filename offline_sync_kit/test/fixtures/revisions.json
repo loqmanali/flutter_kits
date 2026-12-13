@@ -1,0 +1,27 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "revisions",
+        "query": {
+            "data": 1,
+            "entities": "notes"
+        },
+        "headers": {}
+    },
+    "response": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "message": "Mobile sync scope revisions.",
+            "data": {
+                "revisions": {
+                    "notes": "3bd482e70bc1c8b6b9b9965d50326c5dce3cb8cfb2a312baff1bd2b113caa0ab"
+                },
+                "server_time": "2026-12-01T10:05:00.000000Z",
+                "data_revisions": {
+                    "notes": "v1:1796119202:3:0"
+                }
+            }
+        }
+    }
+}

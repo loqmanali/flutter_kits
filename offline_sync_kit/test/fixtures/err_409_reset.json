@@ -1,0 +1,22 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "pull",
+        "query": {
+            "entity": "notes",
+            "cursor": "djI6MToxOjA6MTc5NTk5NjgwMA"
+        },
+        "headers": {}
+    },
+    "response": {
+        "status": 409,
+        "body": {
+            "success": false,
+            "message": "The server data was reset. Clear the local copy and sync again from the start.",
+            "errors": {
+                "code": "reset_required",
+                "reset_at": 1796040000
+            }
+        }
+    }
+}

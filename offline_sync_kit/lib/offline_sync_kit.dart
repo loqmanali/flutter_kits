@@ -1,0 +1,34 @@
+/// Pure-Dart offline-sync client (read path).
+library;
+
+export 'src/contract/dataset_contract.dart';
+export 'src/contract/pull_page.dart';
+export 'src/contract/scope_manifest.dart';
+export 'src/contract/sync_flags.dart';
+export 'src/contract/sync_handshake.dart';
+export 'src/contract/sync_id_kind.dart';
+export 'src/contract/sync_revisions.dart';
+export 'src/engine/sync_engine.dart';
+export 'src/engine/sync_environment.dart';
+export 'src/engine/sync_outcome.dart';
+export 'src/errors/sync_error_code.dart';
+export 'src/errors/sync_exceptions.dart';
+export 'src/queue/pull_queue.dart';
+export 'src/queue/queue_state.dart';
+export 'src/registry/dataset_handler.dart';
+export 'src/registry/dataset_spec.dart';
+export 'src/replica/closed_store_signal.dart';
+export 'src/replica/emission_gate.dart';
+export 'src/replica/engine_replica.dart';
+export 'src/replica/failure_tally.dart';
+export 'src/replica/replica_freshness.dart';
+export 'src/replica/replica_reader.dart';
+export 'src/replica/replica_snapshot.dart';
+export 'src/replica/replica_status.dart';
+export 'src/store/completeness.dart';
+export 'src/store/in_memory_sync_store.dart';
+export 'src/store/scope_state.dart';
+export 'src/store/setting_keys.dart';
+export 'src/store/sync_store.dart';
+export 'src/transport/sync_client.dart';
+export 'src/transport/sync_transport.dart';

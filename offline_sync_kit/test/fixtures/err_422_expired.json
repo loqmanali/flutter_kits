@@ -1,0 +1,21 @@
+{
+    "request": {
+        "method": "GET",
+        "path": "pull",
+        "query": {
+            "entity": "notes",
+            "cursor": "djI6MToxOjA6MTc5MDgxMjgwMA"
+        },
+        "headers": {}
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "success": false,
+            "message": "The sync position has expired. Sync again from the start.",
+            "errors": {
+                "code": "cursor_expired"
+            }
+        }
+    }
+}
