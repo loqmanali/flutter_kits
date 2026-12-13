@@ -133,6 +133,11 @@ const kCatalog = <Kit>[
     description: 'FCM + local notifications behind one init() call, with unified tap routing across foreground/background/terminated states.',
   ),
   Kit(
+    name: 'offline_sync_kit',
+    version: '0.5.0-dev',
+    description: 'Pure-Dart read-path client for an offline-sync wire contract: handshake, per-dataset pull with cursors and tombstones, scope reconcile, typed errors',
+  ),
+  Kit(
     name: 'otp_kit',
     version: '4.0.1',
     description: 'A comprehensive, high-performance OTP input solution for Flutter',

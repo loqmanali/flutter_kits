@@ -11,6 +11,7 @@ licence that could not be established; do not assume you may redistribute them.
 |---|---|---|---|
 | Phone field and country table | `widget_kit/lib/src/inputs/phone_field/` | MIT | established |
 | Pull-to-refresh | `widget_kit/lib/src/effects/refresh_trigger/` | BSD-3-Clause | established |
+| Monotone curve tangents (d3-shape) | `chart_kit/lib/src/chart_kit_shapes.dart` | ISC | established |
 | Guide icons (Tabler) | `flutter_kits_cli/guide/theme-icons.css` | MIT | established |
 | Flutter template files and icons | platform folders of the examples, `docs/web/` | BSD-3-Clause | established |
 | CLI guide page shell | `flutter_kits_cli/guide/index.html`, `docs.css`, `docs.js` | none recorded | **unverified** |
@@ -91,6 +92,28 @@ Redistribution and use in source and binary forms, with or without modification,
 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+## d3-shape
+
+The tangent formulas of `chart_kit`'s monotone curve, in
+`chart_kit/lib/src/chart_kit_shapes.dart`, are ported from
+[d3-shape](https://github.com/d3/d3-shape)'s `src/curve/monotone.js`.
+
+```text
+Copyright 2010-2026 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
 ```
 
 ## Guide icons

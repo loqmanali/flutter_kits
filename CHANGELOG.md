@@ -11,6 +11,11 @@
 
 - **dev_log_kit** 0.1.0 (new): tester log for internal builds that records HTTP calls, errors and events and masks credentials; see its README.
 
+- **chart_kit** 1.0.0 (new): CustomPainter charts with touch, tooltips, zoom and pan; see its README.
+- **chip_kit** 1.0.0 (new): accessible chip and single-choice group; see its README.
+- **photo_kit** 1.0.0 (new): photo picker field with preview and undo; see its README.
+- **google_maps_kit** 0.1.0 (new): centre-pin location picker and static map preview; see its README.
+- **offline_sync_kit** 0.5.0-dev (new): pure-Dart read-path client for an offline-sync wire contract; see its README.
 - **connectivity_kit** 1.0.0 (new): online/offline signal that probes the app's own server first; see its README.
 - **calendar_kit** 1.0.0 (new): month calendar, range selection and date fields; see its README.
 - **picker_sheet_kit** 1.0.0 (new): bottom-sheet item pickers, extracted from widget_kit and extended; see its README.

@@ -182,7 +182,7 @@ class App extends StatelessWidget {
 
 <h2>Where to go next</h2>
 <ul>
-  <li><a href="#/kits">Adding and removing kits</a> — the other 19 kits, and how to pin them.</li>
+  <li><a href="#/kits">Adding and removing kits</a> — the other kits, and how to pin them.</li>
   <li><a href="#/snippets">Using snippets</a> — a complete OTP screen, an async button, a confirm dialog.</li>
   <li><a href="#/reference">Command reference</a> — every flag.</li>
 </ul>

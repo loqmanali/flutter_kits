@@ -13,8 +13,9 @@ dependencies:
 ```
 
 `v3.0.0` does not contain `calendar_kit`, `picker_sheet_kit`,
-`connectivity_kit` or `dev_log_kit`, nor the changes under *Unreleased* in the
-[CHANGELOG](CHANGELOG.md). Until the next release is tagged, pin a commit SHA to
+`connectivity_kit`, `dev_log_kit`, `chart_kit`, `chip_kit`, `photo_kit`,
+`google_maps_kit` or `offline_sync_kit`, nor the changes under *Unreleased* in
+the [CHANGELOG](CHANGELOG.md). Until the next release is tagged, pin a commit SHA to
 use them.
 
 While actively developing a kit alongside an app, override locally (keep the
@@ -52,6 +53,11 @@ dependency_overrides:
 | `toast_kit` | Queued, deduplicated, themeable toasts with an occlusion-safe auto-dismiss timer |
 | `adaptive_kit` | Phone / tablet / desktop layout: breakpoints, adaptive builder and layout widgets |
 | `dev_log_kit` | Tester log for internal builds: HTTP calls, errors and events, with credentials masked |
+| `chart_kit` | CustomPainter charts (line, bar, range, pie/donut, radar, scatter/bubble, candlestick) with axes, touch, tooltips, zoom and pan |
+| `chip_kit` | One accessible chip and a single-choice group built on it, coloured by the ambient theme |
+| `photo_kit` | Photo picker field: capped thumbnail grid, camera/gallery sheet, full-screen preview, undo bar |
+| `google_maps_kit` | Centre-pin location picker and static map preview over `google_maps_flutter` |
+| `offline_sync_kit` | Pure-Dart read-path client for an offline-sync wire contract, with Drift and Dio implementations |
 | `flutter_kits_cli` | `fkit`: list and add kits, generate theme, snippet and component files |
 | `selection_kit`, `dropdown_menu_kit`, `context_menu_kit`, `system_ui_kit`, `animation_kit`, `commerce_kit`, `force_update_gate` | Smaller focused kits |
 
