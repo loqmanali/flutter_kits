@@ -1,6 +1,9 @@
 include: package:lints/recommended.yaml
 
 analyzer:
+  # A Flutter app with its own pubspec: the package itself needs no Flutter.
+  exclude:
+    - example/**
   language:
     strict-casts: true
     strict-inference: true

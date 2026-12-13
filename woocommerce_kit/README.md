@@ -11,39 +11,169 @@ WooCommerce 10.6.1 on WordPress 7.1.4 (cash on delivery and bank transfer, no
 online gateway, HTTPS faked by a test-only plugin). Other versions were not
 tried; what is said below about "10.6.1" was seen there.
 
+## Getting started
+
+### 1. Add the dependency
+
 ```yaml
 dependencies:
   woocommerce_kit:
     git:
       url: https://github.com/loqmanali/flutter_kits.git
       path: woocommerce_kit
-      ref: <tag or commit> # not in v4.0.0
+      ref: v4.0.0
 ```
 
-A console example is in [example/](example/main.dart):
-`dart run example/main.dart https://your-store.example`.
+`v4.0.0` has the library; the Flutter app in [example/](example/lib/main.dart)
+was added after it, so run that from `main`.
 
-## Use
+### 2. Prepare the store
+
+- **Permalinks:** WordPress → Settings → Permalinks, anything but "Plain".
+  `https://your-store.example/wp-json/` must answer with JSON.
+- **HTTPS.** The admin client refuses plain `http`, and a cart token or order
+  key sent over it can be read on the way.
+- **Payment gateway:** it must support the Store API (the block checkout). Cash
+  on delivery and bank transfer do; check an online gateway's plugin.
+- **CORS, web apps only:** the store, or a proxy in front of it, must allow your
+  origin and the `Cart-Token`, `Content-Type` and `Authorization` request
+  headers, and expose `Cart-Token`, `X-WP-Total` and `X-WP-TotalPages`.
+
+### 3. Shopper flow (no keys)
 
 ```dart
 import 'package:woocommerce_kit/store.dart';
 
 final store = WooStoreClient(
   baseUrl: 'https://example.com/shop', // the site, subdirectory included
-  cartTokens: MySecureTokenStore(),    // default: in memory
-  headers: () async => {'X-My-Login': await session()}, // optional
+  cartTokens: MySecureTokenStore(), // default: in memory
 );
+```
 
-final page = await store.products(const ProductQuery(perPage: 20));
-var cart = await store.cart();
-cart = await store.addCartItem(page.items.first.id);
+`MySecureTokenStore` is yours. It keeps the cart across app starts:
+
+```dart
+class MySecureTokenStore implements CartTokenStore {
+  @override
+  Future<String?> read() async => null; // read from secure storage
+
+  @override
+  Future<void> write(String? token) async {
+    // save to secure storage; null means delete it
+  }
+}
+```
+
+Browse, fill the cart, order:
+
+```dart
+final page = await store.products(const ProductQuery(page: 1, perPage: 20));
+
+var cart = await store.cart(); // await this first: it brings the token
+cart = await store.addCartItem(page.items.first.id, quantity: 1);
+cart = await store.updateCartItem(cart.items.first.key, quantity: 2);
+cart = await store.applyCoupon('welcome'); // a coupon of your store
+
+const address = WooAddress(
+  firstName: 'Test',
+  lastName: 'Shopper',
+  address1: '1 Example Street',
+  city: 'Sample City',
+  state: 'CA',
+  postcode: '90000',
+  country: 'US',
+  email: 'shopper@example.com',
+  phone: '000-0000',
+);
 final placed = await store.placeOrder(
-  billingAddress: billing,
-  shippingAddress: shipping,
-  paymentMethod: cart.paymentMethods.first,
+  billingAddress: address,
+  shippingAddress: address,
+  paymentMethod: 'cod', // one of cart.paymentMethods
   expectedTotal: cart.totals?.totalPrice,
 );
 ```
+
+`store.removeCartItem(key)` and `store.removeCoupon(code)` undo. Keep
+`placed.orderKey` secret; `store.order(placed.orderId, key: placed.orderKey,
+billingEmail: 'shopper@example.com')` reads a guest order later.
+
+### 4. Get admin keys
+
+In wp-admin: **WooCommerce → Settings → Advanced → REST API → Add key**. Choose
+the user and Read/Write (or Read), and copy both values: the secret is shown
+once.
+
+The keys can read and change the whole store. Keep them on your server, or in
+secure storage on the store owner's own device, typed in by the owner. Never put
+them in a shopper app, in the source, in `--dart-define` or in a log. Revoke a
+leaked key on the same page.
+
+### 5. Admin flow
+
+```dart
+import 'package:woocommerce_kit/admin.dart';
+
+final admin = WooAdminClient(
+  baseUrl: 'https://example.com/shop',
+  consumerKey: key,
+  consumerSecret: secret,
+);
+
+final orders = await admin.orders(const AdminOrderQuery(status: ['processing']));
+if (orders.items.isNotEmpty) {
+  await admin.updateOrder(
+    orders.items.first.id,
+    const AdminOrderDraft(status: 'completed'),
+  );
+}
+final products = await admin.products(const AdminProductQuery(perPage: 20));
+```
+
+### 6. Handle errors
+
+Every failed call throws a `WooException`. It is sealed, so a `switch` over it
+is checked for missing cases:
+
+```dart
+String messageFor(WooException error) => switch (error) {
+  WooNetworkException(:final timedOut) => timedOut ? 'Timed out' : 'Offline',
+  WooAuthException() => 'Not allowed',
+  WooNotFoundException() => 'Not found',
+  WooValidationException(:final params) => '${error.message} $params',
+  WooConflictException() => 'The cart changed, check the total',
+  WooServerException() => 'The store has a problem',
+  WooRequestException(:final statusCode) => 'Failed ($statusCode)',
+  WooUnreadableResponseException() => 'Not a WooCommerce answer',
+};
+```
+
+After a `WooConflictException`, `error.cart` (import `store.dart`) is the new
+cart to show, or null when the error carried none. A client given a bad
+`baseUrl` throws `ArgumentError` or `FormatException` instead.
+
+### 7. Run the example
+
+A small Flutter app: a shop, and an owner screen that asks for keys at run time.
+No platform folders are committed, so create the one you need:
+
+```bash
+cd woocommerce_kit/example
+flutter create --platforms=web .   # or android, ios, macos
+flutter pub get
+flutter run -d chrome --dart-define=WOO_BASE_URL=https://your-store.example
+```
+
+- Delete `test/widget_test.dart` if `flutter create` adds it: it tests the
+  template app.
+- On the web the store needs the CORS settings above; without them every call
+  is a `WooNetworkException`. A mobile or desktop run needs none.
+- macOS also needs `com.apple.security.network.client` set to true in
+  `macos/Runner/DebugProfile.entitlements` and `Release.entitlements`; an
+  Android release build needs the `INTERNET` permission in
+  `android/app/src/main/AndroidManifest.xml`.
+- `flutter test` uses a fake HTTP adapter and needs no store.
+
+## Store API calls
 
 | Area | Calls |
 |---|---|
@@ -55,10 +185,10 @@ final placed = await store.placeOrder(
 - **Money** is `Money(minorUnits, currency)`, never a `double`.
 - **Text.** Names are decoded from HTML entities. Descriptions, summaries and
   review bodies are HTML and are left as sent.
-- **Errors** are one sealed `WooException`: network (`timedOut`), auth, not
-  found, validation (`params`), conflict (`cart`), server, other request,
-  unreadable response. Their text holds no cart token, order key, password,
-  payment data or app header.
+- **Errors** are one sealed `WooException`. Their text holds no cart token, order
+  key, password, payment data or app header.
+- **Your own headers:** `headers: () async => {'X-My-Login': await session()}`
+  on the client.
 
 ## Variable products
 
@@ -112,19 +242,7 @@ two requests is only caught by a store that checks the field itself.
 
 ## Admin (`wc/v3`)
 
-```dart
-import 'package:woocommerce_kit/admin.dart';
-
-final admin = WooAdminClient(
-  baseUrl: 'https://example.com/shop',
-  consumerKey: key,       // from secure configuration, never from a shopper app
-  consumerSecret: secret,
-);
-
-final orders = await admin.orders(const AdminOrderQuery(status: ['processing']));
-await admin.updateOrder(orders.items.first.id,
-    const AdminOrderDraft(status: 'completed'));
-```
+Setup and a first call are in steps 4 and 5 above.
 
 | Resource | Calls |
 |---|---|

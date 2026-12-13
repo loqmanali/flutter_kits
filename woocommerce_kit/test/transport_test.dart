@@ -7,6 +7,15 @@ import 'support/fake_store.dart';
 import 'support/fixtures.dart';
 
 void main() {
+  test('a malformed baseUrl is refused without quoting it', () {
+    expect(
+      () => WooStoreClient(baseUrl: 'http://['),
+      throwsA(
+        isA<ArgumentError>().having((e) => '$e', 'text', isNot(contains('['))),
+      ),
+    );
+  });
+
   late FakeStore server;
   setUp(() => server = FakeStore());
 

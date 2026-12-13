@@ -25,8 +25,9 @@ class WooTransport {
   final Dio _dio;
 
   static String _rootOf(String baseUrl, String namespace) {
-    final uri = Uri.parse(baseUrl);
-    if (!(uri.isScheme('http') || uri.isScheme('https')) ||
+    final uri = Uri.tryParse(baseUrl);
+    if (uri == null ||
+        !(uri.isScheme('http') || uri.isScheme('https')) ||
         uri.host.isEmpty ||
         uri.hasQuery ||
         uri.hasFragment) {
