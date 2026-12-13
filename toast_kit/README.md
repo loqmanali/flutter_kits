@@ -28,7 +28,7 @@ gets stuck either.
 - **Accessible by default** — `Semantics(liveRegion: true)`, a screen reader
   keeps a timed toast up until dismissed (mirrors `SnackBar`), and
   `MediaQuery.disableAnimationsOf` skips all motion.
-- **No third-party dependencies.** Flutter SDK only.
+- **No third-party dependencies.** Flutter SDK and `material_ui` only.
 
 ## Install
 
