@@ -40,12 +40,12 @@ class HttpLogError {
     required this.method,
     required this.uri,
     required this.duration,
-    required this.error,
+    Object? error,
     this.statusCode,
     this.headers = const {},
     this.body,
     this.stackTrace,
-  });
+  }) : error = error ?? const _NoError();
 
   final String method;
   final Uri uri;
@@ -53,6 +53,19 @@ class HttpLogError {
   final Duration duration;
   final Map<String, dynamic> headers;
   final Object? body;
+
+  /// The thrown value. A placeholder when none was given, so that reading this
+  /// stays non-null; use [cause] to tell the two apart.
   final Object error;
   final StackTrace? stackTrace;
+
+  /// [error], or null when none was given.
+  Object? get cause => error is _NoError ? null : error;
+}
+
+class _NoError {
+  const _NoError();
+
+  @override
+  String toString() => 'no error';
 }

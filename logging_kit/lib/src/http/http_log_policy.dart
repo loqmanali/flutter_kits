@@ -42,9 +42,12 @@ class HttpLogPolicy {
   /// appending a `… N more lines not printed` marker.
   final int maxBodyLines;
 
-  /// Maximum number of characters read from the raw body *before* any
-  /// JSON decoding/pretty-printing is attempted, so a huge response is
-  /// never fully parsed or formatted just to be logged.
+  /// Maximum number of characters of a String (or other non-collection) body
+  /// that are printed. The cut is made after redaction. A body too large to
+  /// redact (200,000 characters) is omitted instead.
+  ///
+  /// A body that is already a Map/List is not cut by characters; it is
+  /// pretty-printed and capped by [maxBodyLines].
   final int maxBodyChars;
 
   /// When request/response bodies are logged at all.
@@ -59,6 +62,10 @@ class HttpLogPolicy {
   /// HTTP status code carried as `statusCode`, not `code`) is unaffected —
   /// only a field literally named `code` (as in an OTP/verification code)
   /// is redacted.
+  ///
+  /// The match lowercases the key first, so camelCase fields must be listed
+  /// lower-cased (`refreshToken` is `refreshtoken`). Email and phone are not
+  /// redacted by default; add them to [redactKeys] if your app needs it.
   static const Set<String> defaultRedactKeys = {
     'password',
     'password_confirmation',
@@ -77,5 +84,22 @@ class HttpLogPolicy {
     'authorization',
     'cookie',
     'set-cookie',
+    'confirm_password',
+    'old_password',
+    'accesstoken',
+    'refreshtoken',
+    'legacyaccesstoken',
+    'actiontoken',
+    'pushtoken',
+    'pushfid',
+    'voiptoken',
+    'fcmtoken',
+    'newpassword',
+    'oldpassword',
+    'currentpassword',
+    'confirmpassword',
+    'passwordconfirmation',
+    'passwordhash',
+    'cardnumber',
   };
 }

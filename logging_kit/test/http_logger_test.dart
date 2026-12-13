@@ -27,8 +27,10 @@ void main() {
         },
       };
 
-      final redacted = redactHttpValue(body, HttpLogPolicy.defaultRedactKeys)
-          .toString();
+      final redacted = redactHttpValue(
+        body,
+        HttpLogPolicy.defaultRedactKeys,
+      ).toString();
 
       expect(redacted, isNot(contains('secret1')));
       expect(redacted, isNot(contains('secret2')));
@@ -38,8 +40,8 @@ void main() {
 
     test('does not redact a status-code-shaped key named differently', () {
       final body = {'statusCode': 404, 'code': 'abc'};
-      final redacted = redactHttpValue(body, HttpLogPolicy.defaultRedactKeys)
-          as Map;
+      final redacted =
+          redactHttpValue(body, HttpLogPolicy.defaultRedactKeys) as Map;
       expect(redacted['statusCode'], 404); // untouched: not an exact match
       expect(redacted['code'], '***'); // exact match on the documented list
     });
@@ -155,5 +157,174 @@ void main() {
 
       expect(captured, isEmpty);
     });
+  });
+
+  group('default redact keys', () {
+    test('cover camelCase and confirm/old password spellings', () {
+      const keys = [
+        'accessToken',
+        'refreshToken',
+        'legacyAccessToken',
+        'actionToken',
+        'pushToken',
+        'pushFid',
+        'voipToken',
+        'fcmToken',
+        'newPassword',
+        'oldPassword',
+        'currentPassword',
+        'passwordHash',
+        'confirmPassword',
+        'passwordConfirmation',
+        'cardNumber',
+        'confirm_password',
+        'old_password',
+      ];
+      final out = redactHttpValue({
+        for (final k in keys) k: 'leak-$k',
+      }, HttpLogPolicy.defaultRedactKeys).toString();
+
+      expect(out, isNot(contains('leak-')));
+    });
+
+    test('leave email and phone readable', () {
+      final out = redactHttpValue({
+        'email': 'a@b.c',
+        'phone': '555',
+      }, HttpLogPolicy.defaultRedactKeys);
+      expect(out, {'email': 'a@b.c', 'phone': '555'});
+    });
+  });
+
+  test('redactQueryString keeps a pair whose key is not decodable', () {
+    for (final text in ['width: 100%;x=1', '%FF=1']) {
+      expect(redactQueryString(text, HttpLogPolicy.defaultRedactKeys), text);
+    }
+  });
+
+  group('formatHttpBody with a decoded Map/List over maxBodyChars', () {
+    const policy = HttpLogPolicy(maxBodyChars: 100, maxBodyLines: 10);
+
+    test('pretty-prints, redacts and caps by lines', () {
+      final out = formatHttpBody({
+        'password': 'hunter2',
+        'items': List.generate(60, (i) => i),
+      }, policy);
+
+      expect(out, isNot(contains('hunter2')));
+      expect(out.split('\n'), hasLength(11));
+      expect(out, endsWith('more lines not printed'));
+    });
+
+    test('does not throw on a value JSON cannot encode', () {
+      final out = formatHttpBody([DateTime.utc(2026), 'x' * 200], policy);
+      expect(out, contains('2026-01-01'));
+    });
+  });
+
+  test('HttpLogError without an error logs only the summary line', () {
+    final errors = <Object?>[];
+    AppLogger.setLogHandler((level, message, error, stackTrace) {
+      captured.add(message);
+      errors.add(error);
+    });
+
+    HttpLogger.logError(
+      HttpLogError(
+        method: 'GET',
+        uri: Uri.parse('https://api.example.com/x'),
+        statusCode: 500,
+        duration: Duration.zero,
+      ),
+    );
+
+    expect(captured, ['✗ 500 GET /x · 0ms']);
+    expect(errors, [null]);
+  });
+
+  group('a String body over maxBodyChars', () {
+    const policy = HttpLogPolicy(maxBodyChars: 60);
+    String format(String body) => formatHttpBody(body, policy);
+
+    test('that is JSON is redacted before it is cut', () {
+      final out = format(
+        '{"password":"hunter2","a":{"accessToken":"tok123"},'
+        '"pad":"${'x' * 200}"}',
+      );
+
+      expect(out, isNot(contains('hunter2')));
+      expect(out, isNot(contains('tok123')));
+      expect(out, contains('***'));
+      expect(out, endsWith('…'));
+    });
+
+    test('that is form-encoded is redacted before it is cut', () {
+      final out = format(
+        'password=hunter2&access%5Ftoken=tok123&pad=${'x' * 200}',
+      );
+
+      expect(out, isNot(contains('hunter2')));
+      expect(out, isNot(contains('tok123')));
+      expect(out, startsWith('password=***&'));
+    });
+
+    test('that is neither is redacted by key', () {
+      for (final body in [
+        '{"password": "hunter2", "pin": 8642, broken ${'x' * 200}',
+        '{"note":"a", "token": "hunter2 and a tail that never clos',
+        "data: {'refreshToken': 'hunter2'} ${'x' * 200}",
+        'note: hi password=hunter2\nAuthorization: Bearer hunter2',
+        'user[password]=hunter2&pad=${'x' * 200}',
+      ]) {
+        final out = format(body);
+        expect(out, isNot(contains('hunter2')), reason: body);
+        expect(out, isNot(contains('8642')), reason: body);
+      }
+    });
+
+    test('keeps names that only contain a redacted key', () {
+      expect(
+        format('statusCode: 404, error_code=7'),
+        'statusCode: 404, error_code=7',
+      );
+    });
+
+    test('too large to redact is omitted', () {
+      final out = format('password=hunter2&pad=${'x' * 300000}');
+
+      expect(out, isNot(contains('hunter2')));
+      expect(out, contains('omitted'));
+      expect(out.length, lessThan(100));
+    });
+  });
+
+  test('a short plain-text body is redacted by key too', () {
+    expect(
+      formatHttpBody('login failed, token: hunter2', const HttpLogPolicy()),
+      'login failed, token: ***',
+    );
+  });
+
+  test('logResponse does not throw on a body JSON cannot encode', () {
+    final cyclic = <Object?>[];
+    cyclic.add(cyclic);
+    for (final body in <Object>[
+      {'at': DateTime.utc(2026)},
+      Object(),
+      cyclic,
+    ]) {
+      HttpLogger.logResponse(
+        HttpLogResponse(
+          method: 'GET',
+          uri: Uri.parse('https://api.example.com/x'),
+          statusCode: 200,
+          duration: Duration.zero,
+          body: body,
+        ),
+        policy: const HttpLogPolicy(bodies: HttpLogBodies.never),
+      );
+    }
+
+    expect(captured, List.filled(3, '← 200 GET /x · 0ms'));
   });
 }

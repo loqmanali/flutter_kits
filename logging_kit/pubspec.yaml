@@ -5,7 +5,7 @@ description: >-
   dart:developer. Depends ONLY on flutter (foundation) — none of widget_kit's
   heavy deps. Extracted from widget_kit's internal logger. See plan.md §16
   decision 7 + Principle P6 (one shared logger, no print()).
-version: 0.1.0
+version: 0.1.1
 publish_to: none
 
 environment:
