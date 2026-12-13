@@ -77,7 +77,8 @@ class _FailingWriteAdapter implements StorageAdapter {
 
   @override
   Future<bool> clear({Set<String>? allowList}) async {
-    _data.removeWhere((key, _) => allowList == null || !allowList.contains(key));
+    _data
+        .removeWhere((key, _) => allowList == null || !allowList.contains(key));
     return true;
   }
 
@@ -141,5 +142,30 @@ void main() {
     expect(ok, isTrue);
     expect(AppStorage.instance.getAccessTokenSync(), 'good-token');
     expect(await AppStorage.instance.getAccessToken(), 'good-token');
+  });
+
+  test('logout removes the session keys and keeps device-level ones', () async {
+    await AppStorage.initializeWithAdapter(_FailingWriteAdapter());
+    final storage = AppStorage.instance;
+    const session = {
+      StorageKeys.accessToken,
+      StorageKeys.refreshToken,
+      StorageKeys.userId,
+      StorageKeys.userEmail,
+      StorageKeys.isLoggedIn,
+      StorageKeys.lastSyncTime,
+    };
+    const kept = {
+      StorageKeys.hasSeenOnboarding,
+      StorageKeys.themeMode,
+      StorageKeys.languageCode,
+    };
+    for (final key in {...session, ...kept}) {
+      await storage.setString(key, 'x');
+    }
+
+    expect(StorageKeys.clearableOnLogout, session);
+    expect(await storage.performLogout(), isTrue);
+    expect(await storage.getKeys(), kept);
   });
 }

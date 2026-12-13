@@ -6,8 +6,8 @@
 /// - Built-in adapters: [SharedPrefsAdapter] and [HiveAdapter] (with optional
 ///   AES-256 encryption).
 /// - Plug your own [StorageAdapter] for tests or alternative backends.
-/// - [StorageKeys] + [LocalStorageRepository] provide the app-specific layer
-///   (auth tokens, onboarding, settings, devices).
+/// - [StorageKeys] + [LocalStorageRepository] provide common app keys and
+///   helpers (auth tokens, onboarding, settings, preferences).
 ///
 /// Quick start:
 /// ```dart

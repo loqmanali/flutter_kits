@@ -1,3 +1,39 @@
+## 3.0.0
+
+**BREAKING.** Keys and helpers that belonged to one health app are removed. The
+generic key/value, auth, onboarding, settings, preference and app-state API is
+unchanged. Values already on a device are not deleted; an app that still needs
+them should declare the same key strings itself.
+
+### Removed: `StorageKeys`
+
+- `introTermsAccepted`, `introWelcomeSeen`, `introProfileSetupDone`, `introGoalsSetupDone`
+- `introProfileName`, `introProfileGender`, `introProfileAgeGroup`
+- `introGoalSystolic`, `introGoalDiastolic`, `introGoalWeight`, `introGoalWeightUnit`, `introGoalStepsPerDay`
+- `healthGoalsDirty`, `healthGoalsSyncedAt`, `introProfileDirty`, `introProfileSyncedAt`
+- `savedDevices`, `savedDevicesV2`, `deviceReadings`, `devicesSelectedCategory`, `selectedDeviceFilter`
+- `geminiOcrDailyCount`, `geminiOcrTotalCount`, `geminiOcrLastResetDate`, `geminiOcrQuotaConfig`, `geminiOcrPromptConfigs`
+
+### Removed: `AppStorage`
+
+- `saveDevices`, `getDevices`, `saveDeviceReadings`, `getDeviceReadings`
+
+### Removed: `LocalStorageRepository`
+
+- `setIntroTermsAccepted`, `hasAcceptedIntroTerms`, `setIntroWelcomeSeen`, `hasSeenIntroWelcome`
+- `setIntroProfileSetupDone`, `hasCompletedIntroProfileSetup`, `setIntroGoalsSetupDone`, `hasCompletedIntroGoalsSetup`
+- `saveIntroProfileDraft`, `readIntroProfileDraft`, `saveIntroGoalsDraft`, `readIntroGoalsDraft`
+- `setHealthGoalsDirty`, `isHealthGoalsDirty`, `setHealthGoalsSyncedAt`, `getHealthGoalsSyncedAt`
+- `setIntroProfileDirty`, `isIntroProfileDirty`, `setIntroProfileSyncedAt`, `getIntroProfileSyncedAt`
+- `saveDevices`, `getDevices`, `saveDeviceReadings`, `getDeviceReadings`
+
+### Changed behaviour
+
+- `performLogout` / `clearAuthData` no longer remove the removed keys; they
+  still remove the auth keys and `lastSyncTime`.
+- `StorageInspector.getUsageSummary` walks `StorageKeys.allKeys` only, without
+  the former built-in list of feature keys (`insights_*`, `user_profile`, ...).
+
 ## 2.0.0
 
 **BREAKING.** Flutter 3.50 / Dart 3.14 migration (monorepo release 2.1.0).

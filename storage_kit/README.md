@@ -7,11 +7,10 @@ AES-256 encryption), zero domain assumptions — drop it into any project.
 
 ## Why
 
-Most apps end up with a thin wrapper around `SharedPreferences` that quickly
-grows app-specific helpers (`saveAuthTokens`, `saveProfile`, …). When you
-start a new project you either copy the wrapper and rip out the
-project-specific parts, or rewrite it. `storage_kit` keeps the boring,
-reusable part as a package and leaves the domain helpers to your app.
+Most apps end up with a thin wrapper around `SharedPreferences`. `storage_kit`
+keeps the boring, reusable part as a package: the key/value facade, plus the
+keys and helpers nearly every app needs. Anything specific to your domain stays
+in your app.
 
 ## What's in the box
 
@@ -21,6 +20,10 @@ reusable part as a package and leaves the domain helpers to your app.
 - `HiveAdapter` — backed by [`hive_ce`](https://pub.dev/packages/hive_ce)
   (community fork of the original `hive`, which is no longer maintained).
   Supports AES-256 encryption via a passphrase.
+- `StorageKeys` — common key names (auth, onboarding, settings, preferences,
+  app state), with `clearableOnLogout`.
+- `LocalStorageRepository` — injectable facade with the same helpers as
+  `AppStorage`, plus a legal-document cache.
 - `StorageType` — enum for picking a backend at init time.
 - `StorageInspector` — debug utility for measuring storage usage; takes the
   set of keys to inspect as a parameter (you supply them, the package
@@ -91,34 +94,35 @@ await s.reload();
 await s.close();
 ```
 
-## Build your own domain layer
-
-The package deliberately doesn't ship helpers like `saveAuthTokens` or
-`saveSettings` — those belong to your app. The recommended pattern is to put
-your keys and convenience methods in your project, on top of `AppStorage`:
+## Built-in helpers
 
 ```dart
-// in your app: lib/core/storage/app_storage_keys.dart
-class AppStorageKeys {
-  static const accessToken = 'access_token';
-  static const refreshToken = 'refresh_token';
-  static const userId = 'user_id';
+await s.saveAuthTokens(accessToken: access, refreshToken: refresh);
+s.getAccessTokenSync();          // for interceptors
+await s.setOnboardingCompleted();
+await s.saveThemeMode('dark');
+await s.saveLocale('ar');
+await s.performLogout();         // removes StorageKeys.clearableOnLogout only
+```
 
-  static const clearableOnLogout = {accessToken, refreshToken, userId};
-}
+`performLogout` keeps onboarding, settings and preferences.
 
-// in your app: lib/core/storage/auth_storage.dart
-extension AuthStorage on AppStorage {
-  Future<void> saveAuthTokens(String access, String refresh) async {
-    await setString(AppStorageKeys.accessToken, access);
-    await setString(AppStorageKeys.refreshToken, refresh);
-  }
+## Build your own domain layer
 
-  Future<String?> getAccessToken() => getString(AppStorageKeys.accessToken);
+Put keys and helpers that only your app has in your project, on top of
+`AppStorage`:
 
-  Future<bool> logout() => clear(allowList: {/* keys to keep */});
+```dart
+// in your app: lib/core/storage/cart_storage.dart
+extension CartStorage on AppStorage {
+  static const _cartKey = 'cart_items';
+
+  Future<bool> saveCart(List<String> ids) => setStringList(_cartKey, ids);
+  Future<List<String>?> getCart() => getStringList(_cartKey);
 }
 ```
+
+`performLogout` does not know your keys; remove them in your own logout.
 
 ## StorageInspector
 

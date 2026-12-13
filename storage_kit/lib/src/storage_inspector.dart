@@ -28,8 +28,7 @@ class StorageUsageSummary {
 ///
 /// Three ways to use it:
 ///
-/// 1. No-args — walk every key in [StorageKeys.allKeys] plus a few known
-///    feature-specific keys (insights, profile, settings):
+/// 1. No-args — walk every key in [StorageKeys.allKeys]:
 ///    ```dart
 ///    final summary = await StorageInspector.getUsageSummary();
 ///    ```
@@ -48,29 +47,9 @@ class StorageUsageSummary {
 class StorageInspector {
   StorageInspector._();
 
-  /// Feature-area keys that are written outside of [StorageKeys] (insights,
-  /// profile, settings stores). Listed here so the default summary still
-  /// surfaces them.
-  static const Set<String> _extraTrackedKeys = {
-    'insights_weekly_trends',
-    'insights_health_score',
-    'insights_goals',
-    'insights_last_updated',
-    'user_profile',
-    'user_goals',
-    'user_achievements',
-    'profile_last_updated',
-    'app_settings',
-    'settings_last_updated',
-  };
-
-  /// Walks [StorageKeys.allKeys] plus a built-in set of feature-area keys.
-  ///
-  /// Equivalent to the legacy `StorageInspector.getUsageSummary()` call.
-  static Future<StorageUsageSummary> getUsageSummary() {
-    final keys = {...StorageKeys.allKeys, ..._extraTrackedKeys};
-    return getUsageSummaryForKeys(keys: keys);
-  }
+  /// Walks [StorageKeys.allKeys].
+  static Future<StorageUsageSummary> getUsageSummary() =>
+      getUsageSummaryForKeys(keys: StorageKeys.allKeys);
 
   /// Inspects only the [keys] passed in.
   ///

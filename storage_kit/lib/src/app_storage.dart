@@ -11,8 +11,8 @@ import 'storage_type.dart';
 ///
 /// Exposes a single uniform API over multiple backends
 /// ([SharedPrefsAdapter], [HiveAdapter]) and adds a thin layer of
-/// app-specific convenience methods (auth tokens, onboarding flags,
-/// settings, device payloads) so feature code doesn't have to repeat
+/// convenience methods (auth tokens, onboarding flags, settings,
+/// preferences) so feature code doesn't have to repeat
 /// the same encode/decode and key-management boilerplate.
 ///
 /// Usage:
@@ -317,42 +317,7 @@ class AppStorage {
   /// Gets locale/language code.
   Future<String?> getLocale() => getString(StorageKeys.languageCode);
 
-  // ==================== Health Devices ====================
-
-  /// Saves devices list as JSON.
-  Future<bool> saveDevices(List<Map<String, dynamic>> devices) {
-    final json = jsonEncode(devices);
-    return setString(StorageKeys.savedDevices, json);
-  }
-
-  /// Gets devices list.
-  Future<List<Map<String, dynamic>>?> getDevices() async {
-    final json = await getString(StorageKeys.savedDevices);
-    if (json == null) return null;
-    try {
-      final list = jsonDecode(json) as List;
-      return list.cast<Map<String, dynamic>>();
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Saves device readings as JSON.
-  Future<bool> saveDeviceReadings(Map<String, dynamic> readings) {
-    final json = jsonEncode(readings);
-    return setString(StorageKeys.deviceReadings, json);
-  }
-
-  /// Gets device readings.
-  Future<Map<String, dynamic>?> getDeviceReadings() async {
-    final json = await getString(StorageKeys.deviceReadings);
-    if (json == null) return null;
-    try {
-      return jsonDecode(json) as Map<String, dynamic>;
-    } catch (_) {
-      return null;
-    }
-  }
+  // ==================== Sync ====================
 
   /// Saves last sync timestamp.
   Future<bool> saveLastSyncTime(DateTime dateTime) => setString(
